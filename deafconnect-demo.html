@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Deaf Connect — Interactive prototype demo</title>
+  <link rel="stylesheet" href="./deafconnect-demo.css">
+</head>
+<body>
+  <main class="demo-stage" aria-label="Deaf Connect interactive prototype simulation">
+    <div class="demo-context"><span>DEAF CONNECT</span><p id="demo-caption">Find care in your own words.</p></div>
+    <div class="phone-wrap"><div id="demo-phone" class="demo-phone" data-state="home" aria-live="polite"></div></div>
+    <nav class="demo-controls" aria-label="Demo controls">
+      <button id="demo-reset" type="button">Replay</button>
+      <button id="demo-ai" type="button">AI booking</button>
+      <button id="demo-talk" type="button">Shared conversation</button>
+      <span>Interactive concept · example data</span>
+    </nav>
+  </main>
+  <script src="./deafconnect-demo.js"></script>
+</body>
+</html>

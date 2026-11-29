@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkillSwap by Aurora Sun: a mobile-first peer-learning product, from user research and booking design to the released web app and final Vision Video." />
+  <title>SkillSwap - Aurora Sun</title>
+  <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./skillswap.css" />
+    <link rel="stylesheet" href="./related-projects.css" />
+<link rel="alternate" hreflang="en" href="./case-skillswap.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./case-skillswap-zh.html" />
+    <link rel="stylesheet" href="./portfolio-language.css" />
+    <script src="./portfolio-language.js" defer></script>
+  </head>
+<body class="content-page case-page skillswap-case">
+  <a class="ss-skip" href="#overview">Skip to case study</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="header-back-link" href="./work.html#skillswap" data-cursor="back to work">Back</a>
+    <a class="brand" href="./index.html">aurora sun</a>
+    <nav class="page-nav" aria-label="Main navigation"><a href="./index.html">home</a><a href="./work.html" aria-current="page">work</a><a href="./playground.html">playground</a><a href="./about.html">about</a><span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="overview problem research impact ss-iteration-findings ss-findings-title design ss-demo-description ss-features ss-feature-title ss-feature-preview ss-feature-question ss-feature-community ss-feature-discovery ss-feature-profile ss-feature-offer ss-feature-review ss-feature-sessions ss-feature-messages vision-film ss-film-title skillswap-vision-video ss-film-credits ss-screen-map ss-release-sequence-title ss-release-screens related-projects-title ss-artifact-dialog">
+    <a href="./case-skillswap.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
+    <a href="./case-skillswap-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
+  </span></nav>
+  </header>
+  <nav class="case-rail" aria-label="SkillSwap case navigation">
+    <a class="active" href="#overview" data-case-link="overview" data-label="Overview" aria-label="Overview"><span></span></a>
+    <a href="#problem" data-case-link="problem" data-label="Problem" aria-label="Problem"><span></span></a>
+    <a href="#research" data-case-link="research" data-label="Research" aria-label="Research"><span></span></a>
+    <a href="#impact" data-case-link="impact" data-label="Testing" aria-label="Testing"><span></span></a>
+    <a href="#design" data-case-link="design" data-label="Revisions &amp; Features" aria-label="Revisions and features"><span></span></a>
+    <a href="#vision-film" data-case-link="film" data-label="Vision Video" aria-label="Vision Video"><span></span></a>
+    <a href="#ss-screen-map" data-case-link="screen-map" data-label="All Screens" aria-label="All screens"><span></span></a>
+  </nav>
+  <main class="case-shell ss-shell">
+    <section id="overview" class="case-section ss-cover" data-case-section="overview">
+      <p class="kicker">Mobile UI/UX Design · Product Development · Peer Learning</p>
+      <h1><em>SkillSwap</em> turns a stuck moment<br class="ss-desktop-break" /> into shared progress.</h1>
+      <p class="case-lead">Find a little help. Share what you know. Keep learning together.</p>
+      <dl class="ss-meta" aria-label="Project details">
+        <div><dt>My Role</dt><dd>Mobile UI/UX Designer &amp; Developer</dd></div>
+        <div><dt>Design Scope</dt><dd>Mobile app redesign &amp; visual system</dd></div>
+        <div><dt>Team</dt><dd>Aurora Sun, Judy Gao &amp; Jiumo Li</dd></div>
+        <div><dt>Release</dt><dd>Browser MVP · November 15, 2026</dd></div>
+        <div><dt>Timeline</dt><dd>September–November 2026</dd></div>
+      </dl>
+      <div class="ss-release-links"><a class="ss-text-link" href="./skillswap-engineering-notes.html" target="_blank" rel="noreferrer">Read the engineering notes <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="case-section ss-overview" data-case-section="overview">
+      <div class="ss-intro-art">
+        <svg class="ss-orbit" viewBox="0 0 520 620" aria-hidden="true"><path d="M76 498C-12 276 143-14 350 55s210 310 32 434S80 663 36 554"/><path d="m31 539 5 23 22-12"/></svg>
+        <span class="ss-float-label ss-float-ask" aria-hidden="true">Need a hand?</span>
+        <figure class="ss-hero-device"><div class="ss-phone"><div class="ss-device-screen"><img src="./assets/skillswap/capture-2026-11-13/home-current.jpg" width="440" height="956" alt="SkillSwap mobile Home designed by Aurora, with visual peer offers and community activity" fetchpriority="high" /></div></div><figcaption>Mobile UI/UX: Aurora Sun · November 13 browser build</figcaption></figure>
+        <span class="ss-float-label ss-float-give" aria-hidden="true">Give one back.</span>
+      </div>
+      <div class="ss-overview-copy">
+        <p class="kicker">Overview</p>
+        <article><h2>The Context</h2><p>You know where your project is stuck. Finding the right person, explaining the question and agreeing on a time can still feel like a project of its own.</p><p>SkillSwap connects questions, skill offers, profiles and booking in one experience. The same student can receive help today and share a skill tomorrow.</p></article>
+        <article><h2>What I Did</h2><p>After professor feedback shifted the project from a web concept to a phone app, I redesigned <strong>the complete mobile UI/UX and visual system</strong>, from question publishing and discovery to profiles, booking and messages. I also selected the mobile color palette.</p><p>I implemented matching, profile and booking features and added multi-community publishing. For release, I reviewed integration, rehearsed the two-account booking and message flow, and packaged the tested build.</p>
+          <a class="button-link" href="https://skillswap-beta-review.onrender.com/" target="_blank" rel="noopener noreferrer">Try SkillSwap</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="problem" class="case-section ss-problem" data-case-section="problem" data-ss-reveal>
+      <p class="kicker">One Core Problem</p>
+      <h2>You’re stuck on <em>one tiny thing.</em><br />Finding help shouldn’t become another project.</h2>
+      <div class="ss-friction-path">
+        <svg viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true"><path d="M20 75C180-22 250 159 412 71S700 23 980 70"/></svg>
+        <ol><li><span class="ss-pin">01</span><h3>Find someone.</h3><p>Large headings and tall cards pushed useful people down the screen.</p></li><li><span class="ss-pin">02</span><h3>Agree on the ask.</h3><p>Strict preference matching turned useful alternatives into dead ends.</p></li><li><span class="ss-pin">03</span><h3>Know it’s confirmed.</h3><p>A listed time, a request and a confirmed session needed different meanings.</p></li></ol>
+      </div>
+      <p class="ss-note">Inputs: instructor feedback, team testing records and engineering walkthroughs.</p>
+    </section>
+
+    <section id="research" class="case-section ss-process" data-case-section="research">
+      <div class="ss-section-title" data-ss-reveal><p class="kicker">Research &amp; Direction</p><h2>From a web concept<br />to a mobile app.</h2><p>My teammates created the initial hand-drawn, low-fidelity web sketches. After professor feedback, we shifted to a phone app. I redesigned the mobile UI/UX in Figma and selected the colors and visual system.</p></div>
+      <p class="ss-research-input-note"><span class="ss-small-label">Research inputs</span>Class personas, instructor critique and the original team concept framed three questions: how students find relevant help, judge an offer and agree on a focused session. The task-based tests below examined those assumptions.</p>
+      <div class="ss-artifact-wall" data-ss-reveal>
+        <figure class="ss-artifact ss-artifact-flow"><button type="button" data-ss-lightbox data-full-src="./assets/skillswap/figma-wireframes.png" data-caption="Original hand-drawn web concept by teammates: five low-fidelity desktop screens connected by red flow arrows. FigJam 53:326. This preceded the shift to a phone app." aria-label="Enlarge the original web concept sketches by teammates"><img src="./assets/skillswap/figma-wireframes.png" alt="Five hand-drawn SkillSwap desktop web concept screens by teammates, connected by red flow arrows" loading="lazy" width="1200" height="1201" /><span class="ss-enlarge" aria-hidden="true">↗</span></button><figcaption><span>01 / Original web concept</span>Hand-drawn desktop flows by teammates.</figcaption></figure>
+        <figure class="ss-artifact ss-artifact-wire"><button type="button" data-ss-lightbox data-full-src="./assets/skillswap/figma-ui-process.png" data-caption="Mobile app Foundations: five colors selected by Aurora Sun, DM Sans and Instrument Serif, spacing and corner rules. Design node 21:11. Mobile UI/UX and visual system: Aurora Sun." aria-label="Enlarge Aurora’s mobile app visual system"><img src="./assets/skillswap/figma-ui-process.png" alt="Aurora’s SkillSwap mobile visual system with selected colors, typography, spacing and corner specifications" loading="lazy" width="1440" height="1125" /><span class="ss-enlarge" aria-hidden="true">↗</span></button><figcaption><span>02 / Mobile app redesign</span>I selected the colors and built the mobile visual system.</figcaption></figure>
+      </div>
+      <div class="ss-process-notes" data-ss-reveal><div><span class="ss-small-label">Mobile design ownership</span><p><strong>The complete mobile app UI/UX redesign and visual system are by me.</strong> I shaped the mobile flow, hierarchy, screen layouts, colors and interaction details.</p></div><div><span class="ss-small-label">Team concept &amp; testing</span><p>Teammates created the earlier web sketches. Judy and Jiumo later tested the experience and shared revision feedback, which I used alongside technical checks.</p></div></div>
+
+      <figure class="ss-early-overview" data-ss-reveal>
+        <div class="ss-overview-heading"><span class="ss-small-label">03 / Earlier mobile prototype</span><p>The first connected screens, kept as part of the design record.</p></div>
+        <button type="button" data-ss-lightbox data-full-src="./assets/skillswap/early-mobile-overview.png" data-caption="Earlier mobile prototype: Home, Recommendations and Peer Profile. Mobile UI/UX: Aurora Sun. This three-screen design overview is historical process work, separate from the current browser build." aria-label="Enlarge the earlier three-screen mobile overview"><img src="./assets/skillswap/early-mobile-overview.png" width="1290" height="914" alt="Earlier mobile prototype showing Home, Recommendations and Peer Profile together" loading="lazy" /><span class="ss-overview-enlarge" aria-hidden="true">↗</span></button>
+        <figcaption>Home / Recommendations / Peer Profile · Earlier mobile design overview · UI/UX: Aurora Sun</figcaption>
+      </figure>
+      <a class="ss-text-link" href="./assets/skillswap/release-2026-11-15/process-book-selection.pdf" target="_blank" rel="noreferrer">Read the team’s Process Book excerpt <span aria-hidden="true">↗</span></a>
+      <span class="ss-note">7 pages · PDF · 2.2 MB</span>
+    </section>
+
+    <section id="impact" class="case-section ss-impact" data-case-section="impact">
+      <div class="ss-section-title" data-ss-reveal><p class="kicker">Testing &amp; Findings</p><h2>What worked.<br /><em>What needed to change.</em></h2><p>Participants tried managing a published offer, comparing helpers, sending or revising a request, and understanding its status. I compared the team’s human-session reports with separate AI-assisted functional checks and engineering verification.</p></div>
+      <div class="ss-research" data-ss-research data-ss-reveal>
+        <div class="ss-research-heading"><p class="kicker">Human insight × AI-assisted checks</p><h3>The flow could pass.<br /><em>People could still need help.</em></h3><p>Comparing the evidence showed where functional reliability and first-use clarity diverged.</p></div>
+        <div class="ss-research-controls" role="group" aria-label="Explore testing evidence"><button type="button" data-study="human" aria-pressed="true">01 · Human sessions</button><button type="button" data-study="automation" aria-pressed="false">02 · AI-assisted checks</button><button type="button" data-study="model" aria-pressed="false">03 · Local-model pilot</button></div>
+        <div class="ss-research-panels">
+          <article data-study-panel data-state="human"><span class="ss-small-label">Three documented human-session records</span><h4>Where people lost the next step.</h4><p>J01 (October 26) completed A–B with assistance. J02 (October 31) attempted A–F, with mixed task boundaries and an inconclusive conflict scenario. A November 1 supplement records J03’s partial, assisted session.</p><p class="ss-note">Repeated findings concerned owned activity, public previews, booking terms and current versus replaced requests. Different task coverage and assistance prevent a pooled unaided success rate.</p></article>
+          <article data-study-panel data-state="automation" hidden><span class="ss-small-label">F01 · October 31 · Six scoped checks passed</span><h4>Verify what happened after the click.</h4><p>A deterministic Playwright walkthrough reported saved availability, reviewed booking differences, status display, pending revision, acceptance and conflict recovery. It also found duplicated conflict feedback.</p><p class="ss-note">AI-assisted functional verification with persona-informed analysis. Known routes and prepared fixtures; no autonomous persona agent or human comprehension measurement.</p></article>
+          <article data-study-panel data-state="model" hidden><span class="ss-small-label">LM Studio + Docker · October 31</span><h4>A model connection, with limits recorded.</h4><p>I verified the local Gemma API, structured tool calls and Docker-to-host connectivity. The host JSON adapter exposed a response-format incompatibility; a completed MatrAIx user session was not established.</p><p class="ss-note">The five class personas informed analysis. They are not five executed simulated users.</p></article>
+        </div>
+        <p class="ss-research-takeaway"><span>Design decision ↗</span> Make current activity, booking terms and recovery easier to find—then verify the data rules separately.</p>
+        <a class="ss-text-link" href="./skillswap-engineering-notes.html#research">Read the human / AI-assisted comparison ↗</a>
+      </div>
+      <section class="ss-iteration-findings" id="ss-iteration-findings" aria-labelledby="ss-findings-title" data-ss-reveal>
+        <p class="kicker">From Findings to Revisions</p>
+        <h3 id="ss-findings-title">Evidence shaped<br /><em>the next version.</em></h3>
+        <p>The next revision focused on making owned activity easier to find, reviewing session terms clearly and separating a request from a confirmed session.</p>
+        <ol class="ss-findings-chain">
+          <li><div class="ss-finding-title"><span>01</span><h4>Make your own work easy to find.</h4></div><div><span class="ss-small-label">Observed · J01 + J02</span><p>People searched session areas for their own offers and struggled to check what others could see.</p></div><div><span class="ss-small-label">What changed</span><p>I brought My Questions and My Offers into one activity hub and added a direct View public offer action beside the saved offer.</p></div><div><span class="ss-small-label">What we checked</span><p>Technical checks covered owned-offer access, public readback and keeping unsaved edits private.</p></div></li>
+          <li><div class="ss-finding-title"><span>02</span><h4>Separate the terms from the action.</h4></div><div><span class="ss-small-label">Observed · J01 + J02</span><p>Session length, hourly rate and total competed for attention. J02 read the price inside Send request as a possible charge.</p></div><div><span class="ss-small-label">What changed</span><p>I separated the reviewed terms, removed price from the action label and made Send → Pending → Helper responds explicit.</p></div><div><span class="ss-small-label">What we checked</span><p>Functional checks verified reviewed pricing, scope consent and the saved Pending request. Sending makes no payment.</p></div></li>
+          <li><div class="ss-finding-title"><span>03</span><h4>Keep the current request in focus.</h4></div><div><span class="ss-small-label">Observed · J01 + J02</span><p>Replaced records competed visually with the current request, making the actionable version harder to identify.</p></div><div><span class="ss-small-label">What changed</span><p>I separated Pending, Confirmed and Offer history, preserved prior terms and linked replaced records to the updated request.</p></div><div><span class="ss-small-label">What we checked</span><p>Regression checks keep records in distinct groups and only the latest replacement Pending, while retaining earlier history.</p></div></li>
+        </ol>
+        <figure class="ss-iteration-proof">
+          <div><figure><div class="ss-phone"><div class="ss-device-screen"><img src="./assets/skillswap/capture-2026-11-13/history-before.jpg" width="440" height="956" alt="Earlier request list with current and replaced records given similar prominence" loading="lazy" /></div></div><figcaption>Before · Current and replaced mixed together</figcaption></figure><figure><div class="ss-phone"><div class="ss-device-screen"><img src="./assets/skillswap/capture-2026-11-13/history-after.jpg" width="440" height="956" alt="An intermediate repair prioritizing the current request with history collapsed" loading="lazy" /></div></div><figcaption>Repair · Current first, history on demand</figcaption></figure></div>
+          <figcaption>One intermediate revision: October 31 sources, re-captured November 13 with matching fictional fixtures. The later activity hub separates these destinations further.</figcaption>
+        </figure>
+        <p class="ss-note">These checks verify behavior, not improved independent usability. A fresh participant retest is still needed to measure whether the revised flow requires less help. <a href="https://github.com/ziygao20/Skill-Swap/blob/develop/docs/sprint-3/session-1-judy-AB-report.md" target="_blank" rel="noreferrer">J01 report ↗</a> · <a href="https://github.com/ziygao20/Skill-Swap/blob/develop/docs/sprint-3/session-2-judy-AF-report.md" target="_blank" rel="noreferrer">J02 report ↗</a></p>
+      </section>
+      <div class="ss-tools-spread" data-ss-reveal>
+        <div><p class="kicker">On My Desk</p><h3>Build. Inspect.<br /><em>Leave a trail.</em></h3><p>Local model experiments in LM Studio, source review in GitHub Desktop, and dated evidence kept the iteration process inspectable.</p><a class="ss-text-link" href="./skillswap-engineering-notes.html#tools">Open the tools &amp; iteration notes ↗</a></div>
+        <figure class="ss-tool-photo ss-tool-model"><button type="button" data-ss-lightbox data-full-src="./assets/skillswap/lmstudio-local-api.jpg" data-caption="LM Studio · October 31 local API setup. Connectivity and tool-call checks passed; this is not a completed persona trial."><img src="./assets/skillswap/lmstudio-local-api.jpg" alt="LM Studio local model and API running" loading="lazy" width="2400" height="1520" /><span aria-hidden="true">↗</span></button><figcaption>01 / Local model &amp; API experiment · Oct 31</figcaption></figure>
+        <figure class="ss-tool-photo ss-tool-git"><button type="button" data-ss-lightbox data-full-src="./assets/skillswap/github-desktop-integration.jpg" data-caption="GitHub Desktop · PR #10 integration history, including earlier mobile UI and booking revisions."><img src="./assets/skillswap/github-desktop-integration.jpg" alt="GitHub Desktop showing merged SkillSwap revisions" loading="lazy" width="2138" height="1438" /><span aria-hidden="true">↗</span></button><figcaption>02 / Reviewed changes &amp; merge history</figcaption></figure>
+      </div>
+      <figure class="ss-quality" aria-label="Build-specific engineering checks" data-ss-quality data-build="nov15" data-ss-reveal>
+        <div class="ss-quality-header"><div class="ss-quality-caption"><span class="ss-small-label">Recorded engineering checks</span><strong data-build-label>November 15, 2026 · Final MVP</strong></div><div class="ss-build-tabs" role="group" aria-label="Choose a verification build"><button type="button" data-build="oct18" aria-pressed="false">Oct 18</button><button type="button" data-build="nov01" aria-pressed="false">Nov 1</button><button type="button" data-build="nov15" aria-pressed="true">Nov 15</button></div></div>
+        <div class="ss-chart-row"><div class="ss-chart-label"><h3>Source checks</h3><span><strong data-source-count>158</strong> passed</span></div><div class="ss-bar-track"><i data-source-bar style="width:98.75%" aria-hidden="true"></i></div><div class="ss-chart-axis" aria-hidden="true"><span>0</span><span>80</span><span>160</span></div></div>
+        <div class="ss-chart-row"><div class="ss-chart-label"><h3>HTTP / database groups</h3><span><strong data-api-count>37</strong> passed</span></div><div class="ss-bar-track ss-api-track"><i data-api-bar style="width:92.5%" aria-hidden="true"></i></div><div class="ss-chart-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span></div></div>
+        <p class="ss-note">All 158 source checks and 37 backend checks passed on the November 15 release. The suites changed between builds. <a href="./assets/evidence/skillswap-checks.txt">Read the dated test evidence.</a></p>
+      </figure>
+      <details class="ss-details"><summary>What the evidence establishes</summary><div><p><strong>November 15 · Schema 9.</strong> On Render and on a clean local macOS launch, a requester found a helper through a secondary community tag. The helper accepted a 30-minute exchange. Both users still saw confirmation and two messages after refreshing. Nine guest, sign-in and registration screen/width combinations fit at 320, 390 and 1280 CSS pixels. The final release still needs a fresh participant study, physical-device checks and a complete assistive-technology review.</p><p><strong>October 18:</strong> 121 source tests and 14 local HTTP/PGlite groups passed, alongside TypeScript and JavaScript exports. Two-account browser walkthroughs covered saved availability, explicit preference consent, pending replacement, helper acceptance, history and persistence.</p><p><strong>November 1:</strong> my review recorded 148 source tests and 27 local backend groups passing. It logged a missing direct chat handoff and inaccurate confirmed-overlap wording for follow-up; those records do not establish their later closure.</p><p>Human sessions included assistance and partial task coverage. Physical native-device behavior, full accessibility conformance and production concurrency remain outside these dated checks.</p><a class="ss-text-link" href="./skillswap-engineering-notes.html" target="_blank" rel="noreferrer">Explore the dated evidence in my notebook ↗</a></div></details>
+
+
+
+
+    </section>
+
+    <section id="design" class="case-section ss-experience" data-case-section="design">
+      <div class="ss-section-title" data-ss-reveal><p class="kicker">Revisions in the Interface</p><h2>Turn findings<br /><em>into clearer next steps.</em></h2></div>
+
+
+
+
+      <div class="ss-evolution" data-ss-evolution data-evolution="compact" data-ss-reveal>
+        <div class="ss-evolution-copy"><span class="ss-chapter">01 / Design evolution</span><h3>Less reading.<br /><em>More people.</em></h3><p>I reduced introductory copy, made helper cards smaller and brought imagery, skills and profile links into the main flow.</p>
+          <div class="ss-evolution-tabs" role="group" aria-label="Explore interface iterations"><button type="button" data-evolution="early" aria-pressed="false"><span>01</span> Earlier interface <span aria-hidden="true">↗</span></button><button type="button" data-evolution="compact" aria-pressed="true"><span>02</span> People first <span aria-hidden="true">↗</span></button><button type="button" data-evolution="community" aria-pressed="false"><span>03</span> Community discovery <span aria-hidden="true">↗</span></button></div>
+          <div class="ss-evolution-comment" aria-live="polite"><p data-evolution-copy data-state="early" hidden>Large introductory copy competed with the people and questions students came to see.</p><p data-evolution-copy data-state="compact">Search, creation and compact peer offers now have distinct entry points.</p><p data-evolution-copy data-state="community" hidden>Visual community covers help students recognize where a question or skill belongs.</p></div>
+        </div>
+        <div class="ss-evolution-stage"><span class="ss-stage-orbit" aria-hidden="true"></span><div class="ss-phone ss-evolution-device"><div class="ss-device-screen ss-evolution-phone" aria-label="SkillSwap interface iterations at a consistent phone viewport"><img data-evolution-image data-state="early" src="./assets/skillswap/capture-2026-11-13/home-historical.jpg" width="440" height="956" alt="Earlier SkillSwap mobile Home with a large introductory panel" loading="lazy" hidden /><img data-evolution-image data-state="compact" src="./assets/skillswap/capture-2026-11-13/home-current.jpg" width="440" height="956" alt="Revised SkillSwap mobile Home with compact visual peer offers" loading="lazy" /><img data-evolution-image data-state="community" src="./assets/skillswap/capture-2026-11-13/communities-current.jpg" width="440" height="956" alt="SkillSwap mobile community discovery with visual covers" loading="lazy" hidden /></div></div><div class="ss-note ss-capture-caption" aria-live="polite"><p class="ss-note" data-evolution-caption data-state="early" hidden>October 9 build · Re-captured November 13<br />Mobile UI/UX &amp; responsive capture: Aurora</p><p class="ss-note" data-evolution-caption data-state="compact">November 13 build · Fresh responsive capture<br />Mobile UI/UX &amp; capture: Aurora</p><p class="ss-note" data-evolution-caption data-state="community" hidden>November 13 build · Fresh responsive capture<br />Mobile UI/UX &amp; capture: Aurora</p></div></div>
+      </div>
+
+      <div class="ss-booking-story" data-ss-reveal><span class="ss-chapter">02 / Interaction + logic</span><h3>Sending is a request.<br /><em>Accepting is a commitment.</em></h3><p>A student can review supported changes to the time, duration or terms without rewriting the original question. Confirmation still requires the helper’s decision.</p></div>
+      <div class="ss-booking-theatre" data-ss-booking data-state="idle" data-ss-reveal>
+        <div class="ss-people"><div class="ss-person"><span aria-hidden="true">M</span><div><strong>Maya</strong><small>Requester</small></div></div><div class="ss-exchange-line" aria-hidden="true"><span></span></div><div class="ss-person"><span aria-hidden="true">A</span><div><strong>Alex</strong><small>Helper</small></div></div></div>
+        <div class="ss-session-ticket"><span class="ss-small-label">Fictional walkthrough</span><h4>One focused Figma question.</h4><p>30 minutes · Online · Terms reviewed before sending</p><strong class="ss-status" data-book-state>Ready to request</strong></div>
+        <ol class="ss-state-line" aria-label="Request lifecycle"><li data-book-step data-step="request" class="is-active" aria-current="step"><span></span>Review</li><li data-book-step data-step="pending"><span></span>Pending</li><li data-book-step data-step="confirmed"><span></span>Confirmed</li></ol>
+        <div class="ss-book-actions"><button type="button" data-book-action="request">Send request <span aria-hidden="true">↗</span></button><button type="button" data-book-action="accept" disabled>Accept as helper</button><button type="button" data-book-action="cancel" disabled>Cancel session</button><button type="button" class="ss-reset" data-book-action="reset" disabled>Reset ↺</button></div>
+        <p class="ss-book-explanation" data-book-description aria-live="polite">Conceptual demo: send a request, then accept as the helper. No real booking is created.</p>
+      </div>
+      <div class="ss-proof-pair" data-ss-reveal><div><p class="kicker">Earlier browser walkthrough</p><h3>That distinction carries<br />into the product.</h3><p>This November 13 recording follows helper acceptance and the requester’s confirmation. Behind it, the API rechecks both people’s confirmed sessions, preserves reviewed terms and retains request history.</p><p class="ss-note" id="ss-demo-description">10-second browser recording · November 13 · fictional accounts · mobile UI/UX &amp; capture: Aurora · Codex-assisted</p><a class="ss-text-link" href="./skillswap-engineering-notes.html" target="_blank" rel="noreferrer">Explore the booking rules ↗</a></div><div class="ss-video-phone"><div class="ss-device-screen"><video controls muted loop playsinline preload="metadata" poster="./assets/skillswap/capture-2026-11-13/poster.jpg" aria-label="Working Beta acceptance and confirmation" aria-describedby="ss-demo-description"><source src="./assets/skillswap/capture-2026-11-13/acceptance-demo.mp4" type="video/mp4" /><track kind="captions" src="./assets/skillswap/capture-2026-11-13/acceptance-demo.vtt" srclang="en" label="Interface actions" default /></video></div></div></div>
+
+      <div class="ss-system-heading" data-ss-reveal><span class="ss-chapter">03 / Systems thinking</span><h3>One request.<br /><em>Connected all the way through.</em></h3><p>I connected interface decisions to the ERD and booking API. Explore each layer to see how the behavior is supported.</p></div>
+      <div class="ss-system" data-ss-system data-active="client" data-ss-reveal>
+        <div class="ss-system-canvas"><svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="ss-system-track" d="M160 85C160 340 500-25 500 200S840 60 840 315"/><path class="ss-system-signal" d="M160 85C160 340 500-25 500 200S840 60 840 315"/><circle cx="160" cy="85" r="58"/><circle cx="500" cy="200" r="72"/><circle cx="840" cy="315" r="58"/></svg><button class="ss-system-node ss-node-client" type="button" data-system="client" aria-pressed="true"><span>01</span> Experience <small>React Native + Expo</small></button><button class="ss-system-node ss-node-api" type="button" data-system="api" aria-pressed="false"><span>02</span> Behavior <small>Node.js API</small></button><button class="ss-system-node ss-node-data" type="button" data-system="database" aria-pressed="false"><span>03</span> Memory <small>Relational data</small></button></div>
+        <div class="ss-system-readout" aria-live="polite"><article data-system-panel data-state="client"><span class="ss-small-label">The experience layer</span><h4>A clear interface, across the flow.</h4><p>React Native, Expo Router and TypeScript connect discovery, profiles and requests. Browser delivery uses React Native for Web. Account-scoped drafts stay separate from shared records.</p></article><article data-system-panel data-state="api" hidden><span class="ss-small-label">The behavior layer</span><h4>Protect the terms people reviewed.</h4><p>The API checks the actor, current question and offered terms. Stable retry keys prevent duplicate requests. Acceptance rechecks both participants’ confirmed sessions before creating a session.</p></article><article data-system-panel data-state="database" hidden><span class="ss-small-label">The memory layer</span><h4>Change a request without erasing its history.</h4><p>Versioned questions, availability and request snapshots preserve time, duration and price. One user can ask and help. The local package uses PGlite. The hosted browser release uses PostgreSQL. Schema 9 connects conversations to their context and keeps confirmed time changes subject to the other participant’s consent.</p></article></div>
+        <div class="ss-record-ribbon"><span>Question version</span><i aria-hidden="true">→</i><span>Pending request</span><i aria-hidden="true">→</i><span>Confirmed session</span></div>
+        <button class="ss-text-link ss-erd-trigger" type="button" data-ss-lightbox data-full-src="./assets/skillswap/schema9-erd.svg" data-caption="Final schema 9 · November 15. The migrated database contains 27 application tables, 180 columns and 49 foreign keys.">Explore the final ERD <span aria-hidden="true">↗</span></button><button class="ss-text-link ss-erd-trigger" type="button" data-ss-lightbox data-full-src="./assets/skillswap/figma-flow.png" data-caption="Mobile / Booking prototype, Figma node 174:3254. UI/UX design: Aurora Sun.">View the Figma booking screen ↗</button>
+      </div>
+
+      <section class="ss-feature-section" id="ss-features" aria-labelledby="ss-feature-title">
+        <div class="ss-feature-heading" data-ss-reveal><p class="kicker">Features &amp; Design Decisions</p><h3 id="ss-feature-title">Every step has<br /><em>a reason to be here.</em></h3><p>What each feature helps a student do, and why I designed it that way.</p></div>
+        <div class="ss-feature-guide" data-ss-features>
+          <figure class="ss-feature-stage" aria-label="Selected feature screen">
+            <div class="ss-phone ss-feature-phone"><div class="ss-device-screen" id="ss-feature-preview">
+              <img data-feature-image data-state="question" src="./assets/skillswap/features-2026-11-13/question.jpg" width="440" height="956" alt="Question publishing with goal, attempted steps and desired outcome" loading="lazy" />
+              <img data-feature-image data-state="community" src="./assets/skillswap/features-2026-11-13/community.jpg" width="440" height="956" alt="Community discovery and posts organized by skill tags" loading="lazy" hidden />
+              <img data-feature-image data-state="discovery" src="./assets/skillswap/features-2026-11-13/discovery.jpg" width="440" height="956" alt="Compact helper discovery and recommendations" loading="lazy" hidden />
+              <img data-feature-image data-state="profile" src="./assets/skillswap/features-2026-11-13/profile.jpg" width="440" height="956" alt="Profile editor with portfolio and social-link fields" loading="lazy" hidden />
+              <img data-feature-image data-state="offer" src="./assets/skillswap/features-2026-11-13/offer.jpg" width="440" height="956" alt="Skill offer editor with availability and session durations" loading="lazy" hidden />
+              <img data-feature-image data-state="review" src="./assets/skillswap/features-2026-11-13/review.jpg" width="440" height="956" alt="Session scope review and explicit consent" loading="lazy" hidden />
+              <img data-feature-image data-state="sessions" src="./assets/skillswap/features-2026-11-13/sessions.jpg" width="440" height="956" alt="Confirmed session list with agreed details" loading="lazy" hidden />
+              <img data-feature-image data-state="messages" src="./assets/skillswap/features-2026-11-13/messages.jpg" width="440" height="956" alt="Private conversation between fictional student accounts" loading="lazy" hidden />
+            </div></div>
+            <figcaption><strong data-feature-label>01 / Ask a focused question.</strong><span>Mobile UI/UX: Aurora · Responsive browser capture</span></figcaption>
+          </figure>
+          <div class="ss-feature-articles">
+            <article class="ss-feature-entry" id="ss-feature-question" data-feature-entry="question">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">01</span><button type="button" data-feature-select="question" aria-controls="ss-feature-preview" aria-label="View question publishing with goal, attempted steps and desired outcome" aria-pressed="true" aria-current="true">View screen <span aria-hidden="true">↗</span></button></div>
+              <h4>Ask a focused question.</h4><p>A goal, what you have tried and a clear outcome turn a stuck moment into a question. Account-scoped drafts let you return before publishing.</p><p class="ss-feature-reason"><span>Why I designed it this way</span>A little structure gives helpers useful context without asking the learner to write a long brief.</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/question.jpg" data-ss-lightbox data-caption="Question publishing with goal, attempted steps and desired outcome. November 13 responsive browser capture with fictional data. Mobile UI/UX: Aurora Sun." aria-label="Enlarge question publishing with goal, attempted steps and desired outcome"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/question.jpg" width="440" height="956" alt="Question publishing with goal, attempted steps and desired outcome" loading="lazy" /></div></div></a><figcaption>01 / Question publishing with goal, attempted steps and desired outcome</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-community" data-feature-entry="community">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">02</span><button type="button" data-feature-select="community" aria-controls="ss-feature-preview" aria-label="View community discovery and posts organized by skill tags" aria-pressed="false">View screen <span aria-hidden="true">↗</span></button></div>
+              <h4>Follow the skill, not one category.</h4><p>A question or skill offer can appear in one to five communities with an optional photo. Community covers can rotate through post photos, and posts sharing a secondary tag can lead to a match.</p><p class="ss-feature-reason"><span>Why I designed it this way</span>Student projects cross disciplines. Tags support that overlap; visual covers make communities easier to recognize.</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/community.jpg" data-ss-lightbox data-caption="Community discovery and posts organized by skill tags. November 13 responsive browser capture with fictional data. Mobile UI/UX: Aurora Sun." aria-label="Enlarge community discovery and posts organized by skill tags"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/community.jpg" width="440" height="956" alt="Community discovery and posts organized by skill tags" loading="lazy" /></div></div></a><figcaption>02 / Community discovery and posts organized by skill tags</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-discovery" data-feature-entry="discovery">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">03</span><button type="button" data-feature-select="discovery" aria-controls="ss-feature-preview" aria-label="View compact helper discovery and recommendations" aria-pressed="false">View screen <span aria-hidden="true">↗</span></button></div>
+              <h4>Compare people quickly.</h4><p>Search and compact peer cards bring skills, portraits and session terms into view. Recommendations also show useful alternatives when preferences differ.</p><p class="ss-feature-reason"><span>Why I designed it this way</span>Large introductions used to push people down the page. Clear differences help users assess an alternative before changing their request.</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/discovery.jpg" data-ss-lightbox data-caption="Compact helper discovery and recommendations. November 13 responsive browser capture with fictional data. Mobile UI/UX: Aurora Sun." aria-label="Enlarge compact helper discovery and recommendations"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/discovery.jpg" width="440" height="956" alt="Compact helper discovery and recommendations" loading="lazy" /></div></div></a><figcaption>03 / Compact helper discovery and recommendations</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-profile" data-feature-entry="profile">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">04</span><button type="button" data-feature-select="profile" aria-controls="ss-feature-preview" aria-label="View profile editor with portfolio and social-link fields" aria-pressed="false">View screen <span aria-hidden="true">↗</span></button></div>
+              <h4>See the person behind the skill.</h4><p>A profile combines an introduction, offered skills and optional portfolio or social links. A student can seek help and offer help from the same account.</p><p class="ss-feature-reason"><span>Why I designed it this way</span>A name alone says little about someone’s work. Examples and links give students more context before they reach out.</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/profile.jpg" data-ss-lightbox data-caption="Profile editor with portfolio and social-link fields. November 13 responsive browser capture with fictional data. Mobile UI/UX: Aurora Sun." aria-label="Enlarge profile editor with portfolio and social-link fields"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/profile.jpg" width="440" height="956" alt="Profile editor with portfolio and social-link fields" loading="lazy" /></div></div></a><figcaption>04 / Profile editor with portfolio and social-link fields</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-offer" data-feature-entry="offer">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">05</span><button type="button" data-feature-select="offer" aria-controls="ss-feature-preview" aria-label="View skill offer editor with availability and session durations" aria-pressed="false">View screen <span aria-hidden="true">↗</span></button></div>
+              <h4>Make your help specific.</h4><p>Helpers publish focused skill offers with durations, dates and a time zone, or attach an existing offer to another student’s question. Earlier booking terms remain in history when availability changes.</p><p class="ss-feature-reason"><span>Why I designed it this way</span>Specific offers set expectations early. Explicit availability makes a proposed session easier to judge and avoids treating old terms as current.</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/offer.jpg" data-ss-lightbox data-caption="Skill offer editor with availability and session durations. November 13 responsive browser capture with fictional data. Mobile UI/UX: Aurora Sun." aria-label="Enlarge skill offer editor with availability and session durations"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/offer.jpg" width="440" height="956" alt="Skill offer editor with availability and session durations" loading="lazy" /></div></div></a><figcaption>05 / Skill offer editor with availability and session durations</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-review" data-feature-entry="review">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">06</span><button type="button" data-feature-select="review" aria-controls="ss-feature-preview" aria-label="View session scope review and explicit consent" aria-pressed="false">View screen <span aria-hidden="true">↗</span></button></div>
+              <h4>Review the ask before sending.</h4><p>The review brings scope, time, time zone, duration and exchange or price terms together. Supported preference changes require the requester’s review; SkillSwap does not collect payment.</p><p class="ss-feature-reason"><span>Why I designed it this way</span>A useful match may need a different time or duration. Reviewing those differences keeps the original question intact and makes consent explicit.</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/review.jpg" data-ss-lightbox data-caption="Session scope review and explicit consent. November 13 responsive browser capture with fictional data. Mobile UI/UX: Aurora Sun." aria-label="Enlarge session scope review and explicit consent"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/review.jpg" width="440" height="956" alt="Session scope review and explicit consent" loading="lazy" /></div></div></a><figcaption>06 / Session scope review and explicit consent</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-sessions" data-feature-entry="sessions">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">07</span><button type="button" data-feature-select="sessions" aria-controls="ss-feature-preview" aria-label="View confirmed session list with agreed details" aria-pressed="false">View screen <span aria-hidden="true">↗</span></button></div>
+              <h4>Know what is actually confirmed.</h4><p>Requests stay Pending until the helper accepts. Session activity separates current plans from history, supports pending revisions and cancellation, and checks both people’s calendars at acceptance.</p><p class="ss-feature-reason"><span>Why I designed it this way</span>Sending a request should not look like a reservation. Clear states and preserved history make changes easier to understand and recover from.</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/sessions.jpg" data-ss-lightbox data-caption="Confirmed session list with agreed details. November 13 responsive browser capture with fictional data. Mobile UI/UX: Aurora Sun." aria-label="Enlarge confirmed session list with agreed details"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/sessions.jpg" width="440" height="956" alt="Confirmed session list with agreed details" loading="lazy" /></div></div></a><figcaption>07 / Confirmed session list with agreed details</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-messages" data-feature-entry="messages">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">08</span><button type="button" data-feature-select="messages" aria-controls="ss-feature-preview" aria-label="View private conversation between fictional student accounts" aria-pressed="false">View screen <span aria-hidden="true">↗</span></button></div>
+              <h4>Keep the conversation connected.</h4><p>Students can ask about a question or offer before booking. A session conversation keeps replies and booking events together. Either person can propose a new confirmed time, and the other person decides whether to accept it.</p><p class="ss-feature-reason"><span>Why I designed it this way</span>Follow-up questions belong near the people and skills that prompted them. Keeping that context together reduces the need to move between tools.</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/messages.jpg" data-ss-lightbox data-caption="Private conversation between fictional student accounts. November 13 responsive browser capture with fictional data. Mobile UI/UX: Aurora Sun." aria-label="Enlarge private conversation between fictional student accounts"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/messages.jpg" width="440" height="956" alt="Private conversation between fictional student accounts" loading="lazy" /></div></div></a><figcaption>08 / Private conversation between fictional student accounts</figcaption></figure>
+            </article>
+          </div>
+        </div>
+        <details class="ss-details ss-release-scope"><summary>What shipped in the browser release</summary>
+          <div><p>One account can ask for help and offer a skill. Posts have up to five community tags and an optional photo. People can contact each other before booking, keep an offer draft private, review a proposed exchange and message each other in context after acceptance.</p>
+          <p>Changing a confirmed time requires the other person’s consent. Quotes can be displayed for paid help. Money collection, push notifications and in-app calls were deferred.</p>
+          <a class="ss-text-link" href="./skillswap-engineering-notes.html#verification">Review the release checks ↗</a></div>
+        </details>
+        <p class="ss-note ss-feature-source">Screens use prepared fictional data in the November 13 responsive browser build. They illustrate the features and are separate from participant-test evidence. Photos are illustrative stock imagery.</p>
+      </section>
+      <div class="ss-reflection" data-ss-reveal><p class="kicker">What I Took Forward</p><h3>Clarity lives in the interface<br /><em>and its state transitions.</em></h3><p>This project strengthened how I connect hierarchy, wording and interaction design to data relationships, permissions and recovery. A status label becomes credible when the behavior underneath it is correct.</p></div>
+    </section>
+
+    <section id="vision-film" class="case-section ss-release-film" data-case-section="film" aria-labelledby="ss-film-title">
+      <div class="ss-screen-overview-intro">
+        <div><p class="kicker">Vision Video · 1 min 46 sec</p><h2 id="ss-film-title">The night before<br /><em>the presentation.</em></h2></div>
+        <p>Maya’s Figma overlay closes before she can use it. Alex helps her fix the interaction. When he needs another pair of eyes on his presentation, Maya has a skill to offer in return.</p>
+      </div>
+      <figure>
+        <video id="skillswap-vision-video" controls playsinline preload="none" width="1280" height="720" poster="./assets/skillswap/release-film/skillswap-vision-poster.jpg" aria-labelledby="ss-film-title" aria-describedby="ss-film-credits">
+          <source src="./assets/skillswap/release-film/skillswap-vision.mp4" type="video/mp4" />
+          <track kind="captions" src="./assets/skillswap/release-film/skillswap-vision.en.vtt" srclang="en" label="English" />
+        </video>
+        <figcaption id="ss-film-credits"><span>Script · Aurora Sun<br />Voiceover, app demos &amp; final edit · Judy Gao<br />Maya and Alex screen captures, rough cut &amp; sound · Jiumo Li</span><span>English narration and on-screen captions<br /><a href="./assets/skillswap/release-film/skillswap-vision.mp4">Open the film in its own player ↗</a> · <a href="./assets/skillswap/credits.txt">Media credits</a></span></figcaption>
+      </figure>
+    </section>
+
+    <section id="ss-screen-map" class="case-section ss-screen-overview" data-case-section="screen-map" data-ss-reveal>
+        <div class="ss-screen-overview-intro"><div><p class="kicker">The Final Interface</p><h2>The whole experience,<br /><em>in one view.</em></h2></div><div><p>The final walkthrough follows a booking across two accounts. The November 13 atlas below it shows the wider product across 32 screens and workflow states.</p><a class="ss-text-link" href="#ss-features">Revisit the features &amp; design decisions <span aria-hidden="true">↑</span></a></div></div>
+      <div class="ss-release-sequence" aria-labelledby="ss-release-sequence-title">
+        <div class="ss-release-gallery-head"><div><p class="kicker">Final browser release · November 15</p><h3 id="ss-release-sequence-title">One booking, <em>from both sides.</em></h3></div>
+          <div class="ss-gallery-actions" data-release-controls hidden><button type="button" data-release-prev aria-controls="ss-release-screens" aria-label="Previous release screen">←</button><button type="button" data-release-next aria-controls="ss-release-screens" aria-label="Next release screen">→</button></div>
+        </div>
+        <p class="ss-release-intro">These six original screens follow Maya and Priya through the same exchange on the final local browser build. Select a screen to read the interface at full size.</p>
+        <ol id="ss-release-screens" aria-label="Six final screens in booking order" tabindex="0">
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/01-my-sessions.png" data-ss-lightbox data-caption="Where do I go? The activity hub gives requests, confirmed sessions and past offers their own destinations." aria-label="Enlarge screen 01 — Where do I go?"><img src="./assets/skillswap/release-2026-11-15/01-my-sessions.png" width="460" height="930" alt="My Sessions with separate destinations for pending requests, confirmed bookings and history" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">01 / 06</span><h4>Where do I go?</h4><p>The activity hub gives requests, confirmed sessions and past offers their own destinations.</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/02-maya-pending.png" data-ss-lightbox data-caption="Maya sends a request. Maya offers a 30-minute skill swap. The request waits for Priya to respond." aria-label="Enlarge screen 02 — Maya sends a request"><img src="./assets/skillswap/release-2026-11-15/02-maya-pending.png" width="460" height="930" alt="Maya’s pending skill-swap request with its time, duration and exchange terms" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">02 / 06</span><h4>Maya sends a request</h4><p>Maya offers a 30-minute skill swap. The request waits for Priya to respond.</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/03-priya-confirmed.png" data-ss-lightbox data-caption="Priya accepts. Only the helper can accept. The server checks both calendars before reserving the time." aria-label="Enlarge screen 03 — Priya accepts"><img src="./assets/skillswap/release-2026-11-15/03-priya-confirmed.png" width="460" height="930" alt="Priya’s helper account showing the confirmed booking after acceptance" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">03 / 06</span><h4>Priya accepts</h4><p>Only the helper can accept. The server checks both calendars before reserving the time.</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/04-maya-confirmed.png" data-ss-lightbox data-caption="Both see the same plan. Maya reopens the session. The confirmed time and agreed exchange are still there." aria-label="Enlarge screen 04 — Both see the same plan"><img src="./assets/skillswap/release-2026-11-15/04-maya-confirmed.png" width="460" height="930" alt="Maya’s requester account showing the same confirmed booking" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">04 / 06</span><h4>Both see the same plan</h4><p>Maya reopens the session. The confirmed time and agreed exchange are still there.</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/05-maya-session-messages.png" data-ss-lightbox data-caption="Talk in context. Both students can return to the session conversation and read their replies after a reload." aria-label="Enlarge screen 05 — Talk in context"><img src="./assets/skillswap/release-2026-11-15/05-maya-session-messages.png" width="460" height="930" alt="Private conversation attached to the session with messages from both fictional students" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">05 / 06</span><h4>Talk in context</h4><p>Both students can return to the session conversation and read their replies after a reload.</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/06-priya-confirmed-list.png" data-ss-lightbox data-caption="Find it again. Priya can find the booking in Confirmed Sessions without searching her messages." aria-label="Enlarge screen 06 — Find it again"><img src="./assets/skillswap/release-2026-11-15/06-priya-confirmed-list.png" width="460" height="930" alt="Priya’s confirmed sessions list showing the saved booking" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">06 / 06</span><h4>Find it again</h4><p>Priya can find the booking in Confirmed Sessions without searching her messages.</p></div>
+            </li>
+        </ol>
+        <p class="ss-note">Responsive Chromium captures · Prepared fictional accounts · Mobile UI, visual system and capture assembly by Aurora Sun.</p>
+      </div>
+        <p class="kicker">Full interface atlas · November 13</p>
+        <figure class="ss-screen-board">
+          <button type="button" data-ss-lightbox data-full-src="./assets/skillswap/screen-overview-2026-11-13.jpg" data-caption="32 main screens and workflow states across discovery, questions, skill sharing, bookings and messaging. November 13, 2026 responsive browser build with fictional data. Mobile UI/UX and visual system: Aurora Sun." aria-label="Enlarge the complete main-flow screen overview"><img src="./assets/skillswap/screen-overview-2026-11-13.jpg" width="2400" height="3173" alt="SkillSwap primary pages shown together across discovery, questions, profiles, skill offers, booking and messaging" loading="lazy" /><span class="ss-overview-enlarge" aria-hidden="true">↗</span></button>
+          <figcaption><span>November 13 browser build · Prepared fictional accounts</span><a href="./assets/skillswap/screen-overview-2026-11-13.jpg" target="_blank" rel="noreferrer">Open the full overview ↗</a><a href="./assets/skillswap/screen-atlas.html" target="_blank" rel="noreferrer">Explore each screen ↗</a></figcaption>
+        </figure>
+      </section>
+    <section class="case-section ss-credit-section" aria-label="My contribution and project credits">
+      <div class="ss-credits" data-ss-reveal><p class="kicker">My Contribution &amp; Credits</p><dl><div><dt>Aurora Sun</dt><dd>Mobile UI/UX and palette, matching, profiles, booking logic and multi-community publishing. I reviewed the final integration, tested and packaged the browser release, and wrote the Vision Video script.</dd></div><div><dt>Teammates</dt><dd>Original hand-drawn, low-fidelity web concept sketches before professor feedback prompted the mobile direction.</dd></div><div><dt>Judy Gao</dt><dd>Usability testing, interface feedback, contextual conversations and confirmed-session changes. Judy supplied early captures, narrated and edited the final Vision Video, and integrated the Process Book.</dd></div><div><dt>Jiumo Li</dt><dd>Testing and design feedback, release documentation and presentation coordination. Jiumo recorded the Maya and Alex walkthrough, assembled the film’s rough cut and worked on sound.</dd></div></dl><p class="ss-tool-line">Figma / React Native &amp; Expo / TypeScript / Node.js / PGlite &amp; PostgreSQL / GitHub &amp; GitHub Desktop / Teamwork / LM Studio &amp; Docker / Codex</p><p class="ss-note">Development was AI-assisted and checked against requirements and recorded evidence. Demo accounts and stock imagery are illustrative. <a href="./assets/skillswap/credits.txt">Media credits</a>.</p></div>
+    </section>
+  </main>
+    <div class="project-related reveal" data-ss-reveal aria-labelledby="related-projects-title">
+          <div class="project-related-heading">
+            <div>
+              <p class="project-related-label">Selected Projects</p>
+              <h2 id="related-projects-title">Choose another story.</h2>
+            </div>
+            <a class="project-related-all" href="./work.html">All work <img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></a>
+          </div>
+          <div class="project-related-grid">
+            <a class="project-related-card" href="./case-plantpal.html" aria-label="Read case study: PlantPal">
+              <div class="project-related-media" style="--project-tint: #edf3ec">
+                <img src="./assets/plantpal-current/home.png" alt="PlantPal home interface" loading="lazy" />
+                <img src="./assets/plantpal-current/garden.png" alt="PlantPal garden interface" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">AI &amp; Plant Care</span>
+                <h3>PlantPal</h3>
+                <p>AI-powered plant identification and everyday care.</p>
+                <span class="project-related-action">Read case study<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./case-nightshift.html" aria-label="Read case study: NightShift">
+              <div class="project-related-media" style="--project-tint: #edf0f6">
+                <img src="./assets/nightshift-ui-clean/plan-notes.png" alt="NightShift sticky note planner" loading="lazy" />
+                <img src="./assets/nightshift-ui-clean/sapling-home.png" alt="NightShift sleep home interface" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">Sleep &amp; UI Design</span>
+                <h3>NightShift</h3>
+                <p>A calmer bedtime routine, explored through UI design.</p>
+                <span class="project-related-action">Read case study<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./case-deafconnect.html" aria-label="Read case study: Deaf Connect">
+              <div class="project-related-media project-related-media-single" style="--project-tint: #eaf3f1">
+                <img src="./assets/deafconnect/mint-v4/interface-overview.webp" alt="Deaf Connect care and booking interfaces" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">Accessible Healthcare</span>
+                <h3>Deaf Connect</h3>
+                <p>Visual-first communication for more accessible care.</p>
+                <span class="project-related-action">Read case study<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./work.html#peloton" aria-label="View project introduction: Peloton Ecosystem">
+              <div class="project-related-media project-related-media-single" style="--project-tint: #eff0ee">
+                <img src="./assets/next-case-previews/peloton-preview.png" alt="Peloton connected fitness ecosystem concept" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">Connected Fitness</span>
+                <h3>Peloton Ecosystem</h3>
+                <p>Connected fitness across app, bike, and studio.</p>
+                <span class="project-related-action">Preview project <small>In progress</small><img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+          </div>
+        </div>
+  <dialog id="ss-artifact-dialog" class="ss-lightbox" aria-label="Design artifact detail"><button type="button" class="ss-dialog-close" data-close-lightbox aria-label="Close design artifact">×</button><img data-lightbox-image alt="" /><p data-lightbox-caption></p><a class="ss-text-link" data-lightbox-original target="_blank" rel="noreferrer">Open full-size artifact ↗</a></dialog>
+  <div class="cursor-hint" aria-hidden="true"></div>
+  <script src="./script.js"></script><script src="./skillswap.js"></script>
+</body>
+</html>

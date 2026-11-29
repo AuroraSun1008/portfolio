@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SkillSwap by Aurora Sun: a mobile-first peer-learning product, from user research and booking design to the released web app and final Vision Video." />
+  <title>SkillSwap｜Aurora Sun</title>
+  <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./skillswap.css" />
+    <link rel="stylesheet" href="./related-projects.css" />
+<link rel="alternate" hreflang="en" href="./case-skillswap.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./case-skillswap-zh.html" />
+    <link rel="stylesheet" href="./portfolio-language.css" />
+    <script src="./portfolio-language.js" defer></script>
+  </head>
+<body class="content-page case-page skillswap-case">
+  <a class="ss-skip" href="#overview">跳至案例正文</a>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="header-back-link" href="./work-zh.html#skillswap" data-cursor="回到工作岗位">返回</a>
+    <a class="brand" href="./index-zh.html">aurora sun</a>
+    <nav class="page-nav" aria-label="主导航"><a href="./index-zh.html">首页</a><a href="./work-zh.html" aria-current="page">作品</a><a href="./playground-zh.html">实验室</a><a href="./about-zh.html">关于</a><span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="overview problem research impact ss-iteration-findings ss-findings-title design ss-demo-description ss-features ss-feature-title ss-feature-preview ss-feature-question ss-feature-community ss-feature-discovery ss-feature-profile ss-feature-offer ss-feature-review ss-feature-sessions ss-feature-messages vision-film ss-film-title skillswap-vision-video ss-film-credits ss-screen-map ss-release-sequence-title ss-release-screens related-projects-title ss-artifact-dialog">
+    <a href="./case-skillswap.html" lang="en" hreflang="en" aria-label="English">EN</a>
+    <a href="./case-skillswap-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
+  </span></nav>
+  </header>
+  <nav class="case-rail" aria-label="SkillSwap 案例导航">
+    <a class="active" href="#overview" data-case-link="overview" data-label="项目概览" aria-label="项目概览"><span></span></a>
+    <a href="#problem" data-case-link="problem" data-label="问题" aria-label="问题"><span></span></a>
+    <a href="#research" data-case-link="research" data-label="研究" aria-label="研究"><span></span></a>
+    <a href="#impact" data-case-link="impact" data-label="测试" aria-label="测试"><span></span></a>
+    <a href="#design" data-case-link="design" data-label="改版与功能" aria-label="改版与功能"><span></span></a>
+    <a href="#vision-film" data-case-link="film" data-label="项目愿景短片" aria-label="项目愿景短片"><span></span></a>
+    <a href="#ss-screen-map" data-case-link="screen-map" data-label="全部界面" aria-label="全部界面"><span></span></a>
+  </nav>
+  <main class="case-shell ss-shell">
+    <section id="overview" class="case-section ss-cover" data-case-section="overview">
+      <p class="kicker">移动端 UI/UX 设计 · 产品开发 · 同伴学习</p>
+      <h1><em>SkillSwap</em> 让一时卡住的难题<br class="ss-desktop-break" /> 有机会和同伴一起解决。</h1>
+      <p class="case-lead">需要时搭把手，有经验时分享，一起继续学下去。</p>
+      <dl class="ss-meta" aria-label="项目信息">
+        <div><dt>我的角色</dt><dd>移动端 UI/UX 设计师与开发者</dd></div>
+        <div><dt>设计范围</dt><dd>移动应用改版与视觉系统</dd></div>
+        <div><dt>团队</dt><dd>Aurora Sun, Judy Gao &amp; Jiumo Li</dd></div>
+        <div><dt>发布</dt><dd>浏览器 MVP · 2026 年 11 月 15 日</dd></div>
+        <div><dt>项目周期</dt><dd>2026 年 9–11 月</dd></div>
+      </dl>
+      <div class="ss-release-links"><a class="ss-text-link" href="./skillswap-engineering-notes.html" target="_blank" rel="noreferrer">查看工程记录 <span aria-hidden="true">↗</span></a></div>
+    </section>
+    <section class="case-section ss-overview" data-case-section="overview">
+      <div class="ss-intro-art">
+        <svg class="ss-orbit" viewBox="0 0 520 620" aria-hidden="true"><path d="M76 498C-12 276 143-14 350 55s210 310 32 434S80 663 36 554"/><path d="m31 539 5 23 22-12"/></svg>
+        <span class="ss-float-label ss-float-ask" aria-hidden="true">需要搭把手？</span>
+        <figure class="ss-hero-device"><div class="ss-phone"><div class="ss-device-screen"><img src="./assets/skillswap/capture-2026-11-13/home-current.jpg" width="440" height="956" alt="Aurora 设计的 SkillSwap 移动首页，展示带图的同伴技能分享与社群动态" fetchpriority="high" /></div></div><figcaption>移动端用户界面/用户体验：Aurora Sun · 11月13日浏览器版本</figcaption></figure>
+        <span class="ss-float-label ss-float-give" aria-hidden="true">也给同伴搭把手。</span>
+      </div>
+      <div class="ss-overview-copy">
+        <p class="kicker">项目概览</p>
+        <article><h2>项目背景</h2><p>你知道项目卡在哪，可找到合适的人、说清问题，再约上时间，本身就像另一个项目。</p><p>SkillSwap 把发问、技能分享、个人资料和预约连在一起。同一个学生今天可以求助，明天也能分享自己的技能。</p></article>
+        <article><h2>我的工作</h2><p>根据老师的反馈，项目从网页概念转向手机应用，我重新设计了 <strong>完整的移动端 UI/UX 与视觉系统</strong>，涵盖发布问题、浏览内容、个人资料、预约和消息。我也确定了移动端配色。</p><p>我实现了匹配、个人资料和预约功能，并加入跨社群发布。发布前，我检查了集成状态，用两个账号走查预约和私信流程，并打包了测试过的版本。</p>
+          <a class="button-link" href="https://skillswap-beta-review.onrender.com/" target="_blank" rel="noopener noreferrer">体验 SkillSwap</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="problem" class="case-section ss-problem" data-case-section="problem" data-ss-reveal>
+      <p class="kicker">一个核心问题</p>
+      <h2>卡住你的可能只是 <em>一个小问题。</em><br />找人帮忙不该变成另一个项目。</h2>
+      <div class="ss-friction-path">
+        <svg viewBox="0 0 1000 130" preserveAspectRatio="none" aria-hidden="true"><path d="M20 75C180-22 250 159 412 71S700 23 980 70"/></svg>
+        <ol><li><span class="ss-pin">01</span><h3>找到合适的人。</h3><p>偏大的标题和卡片，把合适的同伴推到了首屏之外。</p></li><li><span class="ss-pin">02</span><h3>说清楚需要什么帮助。</h3><p>筛选限得太严，原本可用的备选也被排除了。</p></li><li><span class="ss-pin">03</span><h3>知道预约是否已确认。</h3><p>可选时段、预约请求和已确认的交流需要清楚区分。</p></li></ol>
+      </div>
+      <p class="ss-note">输入：讲师的反馈、团队测试记录以及工程测试过程。</p>
+    </section>
+
+    <section id="research" class="case-section ss-process" data-case-section="research">
+      <div class="ss-section-title" data-ss-reveal><p class="kicker">研究与方向</p><h2>从网页版构想<br />到手机应用。</h2><p>我的队友们最初创制了手绘、低保真度的网页草图。在教授们的反馈之后，我们转向了手机应用程序。我在Figma中重新设计了移动设备的用户界面和用户体验，并选择了颜色与视觉系统。</p></div>
+      <p class="ss-research-input-note"><span class="ss-small-label">研究投入</span>“班级角色、讲师的评估以及原始的团队概念提出了三个问题：学生如何找到相关的帮助、如何评估一个提议，以及如何就一个明确的会议目标达成一致。以下的任务型测试对这些问题进行了探讨。”</p>
+      <div class="ss-artifact-wall" data-ss-reveal>
+        <figure class="ss-artifact ss-artifact-flow"><button type="button" data-ss-lightbox data-full-src="./assets/skillswap/figma-wireframes.png" data-caption="队友们原创的手绘网页概念图：五个低保真度的桌面屏幕通过红色箭头连接在一起。图号53:326。这一设计在转向手机应用程序之前就已经存在了。" aria-label="放大队友们原始的网页概念草图"><img src="./assets/skillswap/figma-wireframes.png" alt="队友手绘的五张 SkillSwap 桌面网页概念界面，由红色箭头串起流程" loading="lazy" width="1200" height="1201" /><span class="ss-enlarge" aria-hidden="true">↗</span></button><figcaption><span>01 / 原始网页概念</span>手绘桌面效果由队友们共同打造。</figcaption></figure>
+        <figure class="ss-artifact ss-artifact-wire"><button type="button" data-ss-lightbox data-full-src="./assets/skillswap/figma-ui-process.png" data-caption="移动应用基础：由Aurora Sun、DM Sans和Instrument Serif精选的五种颜色，以及间距和角落规则。设计节点21:11。移动端UI/UX和视觉系统：Aurora Sun。" aria-label="放大奥罗拉的移动应用视觉系统"><img src="./assets/skillswap/figma-ui-process.png" alt="Aurora的SkillSwap移动视觉系统，采用精选的色彩、字体设计、间距和角落规格" loading="lazy" width="1440" height="1125" /><span class="ss-enlarge" aria-hidden="true">↗</span></button><figcaption><span>02 / 移动应用重新设计</span>我选择了颜色，并构建了移动视觉系统。</figcaption></figure>
+      </div>
+      <div class="ss-process-notes" data-ss-reveal><div><span class="ss-small-label">移动设计所有权</span><p><strong>完整的移动应用UI/UX重新设计和视觉系统由我负责。</strong> 我设计了移动流、层次结构、屏幕布局、颜色以及交互细节。</p></div><div><span class="ss-small-label">团队概念与测试</span><p>早期网页草图由队友绘制。Judy 与 Jiumo 后来测试了体验、给出修改反馈，我把这些反馈与技术检查结果一起作为迭代依据。</p></div></div>
+
+      <figure class="ss-early-overview" data-ss-reveal>
+        <div class="ss-overview-heading"><span class="ss-small-label">03 / 早期移动原型</span><p>第一个连接的屏幕，作为设计记录的一部分被保留下来。</p></div>
+        <button type="button" data-ss-lightbox data-full-src="./assets/skillswap/early-mobile-overview.png" data-caption="早期移动原型：首页、推荐功能和用户档案。移动端UI/UX设计：Aurora Sun。这个三屏设计概要是历史性的工作成果，与当前的浏览器版本设计是分开的。" aria-label="放大之前的三屏移动端预览"><img src="./assets/skillswap/early-mobile-overview.png" width="1290" height="914" alt="早期移动原型图，展示了首页、推荐功能和个人资料页面" loading="lazy" /><span class="ss-overview-enlarge" aria-hidden="true">↗</span></button>
+        <figcaption>首页 / 推荐 / 同行简介 · 早期移动设计概述 · 用户界面/用户体验：Aurora Sun</figcaption>
+      </figure>
+      <a class="ss-text-link" href="./assets/skillswap/release-2026-11-15/process-book-selection.pdf" target="_blank" rel="noreferrer">阅读团队的过程手册摘录 <span aria-hidden="true">↗</span></a>
+      <span class="ss-note">7页 · PDF · 2.2 MB</span>
+    </section>
+
+    <section id="impact" class="case-section ss-impact" data-case-section="impact">
+      <div class="ss-section-title" data-ss-reveal><p class="kicker">测试与发现</p><h2>哪些行得通。<br /><em>哪些还要改。</em></h2><p>参与者试着管理已发布的技能服务、比较可提供帮助的同伴、发送或修改请求，并判断请求的状态。我把团队记录的真人测试与单独进行的 AI 辅助功能检查和工程验证作了对照。</p></div>
+      <div class="ss-research" data-ss-research data-ss-reveal>
+        <div class="ss-research-heading"><p class="kicker">人类洞察力 × 人工智能辅助的审核</p><h3>流程通过了检查。<br /><em>用户仍可能需要协助。</em></h3><p>通过比较证据，我们发现功能可靠性和首次使用时的清晰度的差异所在。</p></div>
+        <div class="ss-research-controls" role="group" aria-label="探索测试证据"><button type="button" data-study="human" aria-pressed="true">01 · 人类会话</button><button type="button" data-study="automation" aria-pressed="false">02 · 人工智能辅助的检验</button><button type="button" data-study="model" aria-pressed="false">03 · 本地模型试验</button></div>
+        <div class="ss-research-panels">
+          <article data-study-panel data-state="human"><span class="ss-small-label">三份有记录的人类会话档案</span><h4>人们失去了下一步的方向。</h4><p>J01（10 月 26 日）在协助下完成了 A–B。J02（10 月 31 日）尝试了 A–F，任务边界不尽一致，冲突场景也没有明确结论。11 月 1 日的补充记录显示，J03 在协助下完成了部分测试。</p><p class="ss-note">重复的发现涉及所有权活动、公开预览、预订条款以及当前与替代请求之间的差异。不同的任务覆盖范围和帮助措施可以防止单独尝试时的成功率。</p></article>
+          <article data-study-panel data-state="automation" hidden><span class="ss-small-label">F01 · 10月31日 · 六项检查通过</span><h4>核实点击后发生的情况。</h4><p>一份确定性的剧作家演练报告提到了保存的可用性、审核的预订差异、状态显示、待处理的修订、接受和冲突恢复。报告还发现重复的冲突反馈。</p><p class="ss-note">AI辅助的功能验证，结合角色分析。已知的路线和准备好的固定装置；无需自主角色代理或人类理解度量。</p></article>
+          <article data-study-panel data-state="model" hidden><span class="ss-small-label">LM Studio + Docker · 10月31日</span><h4>模型连接，已记录限制条件。</h4><p>我验证了本地Gemma API、结构化工具调用以及Docker到主机的连接性。主机JSON适配器显示出了响应格式不兼容的问题；因此未能建立完整的MatrAIx用户会话。</p><p class="ss-note">对五个类别的人物进行了分析。这些并非五个实际执行的模拟用户。</p></article>
+        </div>
+        <p class="ss-research-takeaway"><span>设计决策</span> 使当前活动、预订条款和恢复操作更易于查找——然后分别验证数据规则。</p>
+        <a class="ss-text-link" href="./skillswap-engineering-notes.html#research">阅读人类与AI辅助的比较 ↗</a>
+      </div>
+      <section class="ss-iteration-findings" id="ss-iteration-findings" aria-labelledby="ss-findings-title" data-ss-reveal>
+        <p class="kicker">从发现到修订</p>
+        <h3 id="ss-findings-title">用证据指导<br /><em>下一版设计。</em></h3>
+        <p>下一次的修订重点是为查找已拥有的活动提供更好的体验，清晰地说明会话条款，并将请求与已确认的会话区分开来。</p>
+        <ol class="ss-findings-chain">
+          <li><div class="ss-finding-title"><span>01</span><h4>让自己的工作易于查找。</h4></div><div><span class="ss-small-label">观察结果 · J01 + J02</span><p>人们在自己的会话区域搜索自己的优惠信息，并努力查看其他人能看到的内容。</p></div><div><span class="ss-small-label">发生了什么变化</span><p>我将《我的问题与我的提议》整合到一个活动中心中，并在保存的提议旁边添加了直接查看公开提议的功能。</p></div><div><span class="ss-small-label">我们检查的内容</span><p>技术检查涵盖了自有-公开访问、公共回读以及保护未保存的编辑内容。</p></div></li>
+          <li><div class="ss-finding-title"><span>02</span><h4>将术语与动作分开。</h4></div><div><span class="ss-small-label">观察结果 · J01 + J02</span><p>会议时长、每小时收费以及总吸引力的竞争程度。J02在发送请求时查看了可能的收费。</p></div><div><span class="ss-small-label">发生了什么变化</span><p>我分离了被审核的条款，从操作标签中删除了价格，并明确指出了“发送”→“待定”→“助手回复”的流程。</p></div><div><span class="ss-small-label">我们检查的内容</span><p>功能检查已通过，包括价格审核、范围同意以及已保存的待处理请求。发送操作不涉及任何付款。</p></div></li>
+          <li><div class="ss-finding-title"><span>03</span><h4>保持当前请求的关注度。</h4></div><div><span class="ss-small-label">观察结果 · J01 + J02</span><p>被替换的记录在视觉上与当前要求形成了竞争，使得可操作的版本更难被识别。</p></div><div><span class="ss-small-label">发生了什么变化</span><p>我把待确认预约、已确认预约和技能服务历史分开，保留先前的约定，并将被替换的记录关联到更新后的请求。</p></div><div><span class="ss-small-label">我们检查的内容</span><p>回归检查将记录分为不同的组，并且只有最新的替换项被保留，同时也会保留早期的历史记录。</p></div></li>
+        </ol>
+        <figure class="ss-iteration-proof">
+          <div><figure><div class="ss-phone"><div class="ss-device-screen"><img src="./assets/skillswap/capture-2026-11-13/history-before.jpg" width="440" height="956" alt="早期的请求列表，其中当前和已替换的记录被同等重视" loading="lazy" /></div></div><figcaption>以前 · 现在与被替换的部分混合在一起</figcaption></figure><figure><div class="ss-phone"><div class="ss-device-screen"><img src="./assets/skillswap/capture-2026-11-13/history-after.jpg" width="440" height="956" alt="中间级维修，优先处理有历史记录的当前请求，已折叠。" loading="lazy" /></div></div><figcaption>修复 · 当前优先，按需处理历史问题</figcaption></figure></div>
+          <figcaption>一次中间修订：10月31日的资料来源，于11月13日重新捕获，并匹配了虚构的设施。之后的活动中心将这些目的地进一步分开。</figcaption>
+        </figure>
+        <p class="ss-note">这些检查旨在验证行为是否有所改善，而非独立使用体验是否得到提升。仍需要让新参与者重新测试，以衡量修改后的流程是否确实需要更少的帮助。 <a href="https://github.com/ziygao20/Skill-Swap/blob/develop/docs/sprint-3/session-1-judy-AB-report.md" target="_blank" rel="noreferrer">J01报告</a> · <a href="https://github.com/ziygao20/Skill-Swap/blob/develop/docs/sprint-3/session-2-judy-AF-report.md" target="_blank" rel="noreferrer">J02报告</a></p>
+      </section>
+      <div class="ss-tools-spread" data-ss-reveal>
+        <div><p class="kicker">我的书桌上</p><h3>开发、检查，<br /><em>并留下记录。</em></h3><p>在LM Studio中进行本地模型实验，在GitHub Desktop中进行源代码审查，并保留有日期标记的证据，这些都有助于使迭代过程易于检查。</p><a class="ss-text-link" href="./skillswap-engineering-notes.html#tools">打开工具与迭代笔记 ↗</a></div>
+        <figure class="ss-tool-photo ss-tool-model"><button type="button" data-ss-lightbox data-full-src="./assets/skillswap/lmstudio-local-api.jpg" data-caption="LM Studio · 10月31日本地API设置。连接和工具调用检查已通过；这还不是完整的个人试用体验。"><img src="./assets/skillswap/lmstudio-local-api.jpg" alt="LM Studio 本地模型和 API 正在运行" loading="lazy" width="2400" height="1520" /><span aria-hidden="true">↗</span></button><figcaption>01 / 本地模型与API实验 · 10月31日</figcaption></figure>
+        <figure class="ss-tool-photo ss-tool-git"><button type="button" data-ss-lightbox data-full-src="./assets/skillswap/github-desktop-integration.jpg" data-caption="GitHub Desktop · PR #10 的集成历史，包括早期的移动端用户界面和预订功能修改。"><img src="./assets/skillswap/github-desktop-integration.jpg" alt="GitHub Desktop 显示合并后的 SkillSwap 修订版" loading="lazy" width="2138" height="1438" /><span aria-hidden="true">↗</span></button><figcaption>02 / 已审核的变更及合并历史</figcaption></figure>
+      </div>
+      <figure class="ss-quality" aria-label="各版本的工程检查" data-ss-quality data-build="nov15" data-ss-reveal>
+        <div class="ss-quality-header"><div class="ss-quality-caption"><span class="ss-small-label">录制工程检查</span><strong data-build-label>2026 年 11 月 15 日 · 最终 MVP</strong></div><div class="ss-build-tabs" role="group" aria-label="选择验证版本"><button type="button" data-build="oct18" aria-pressed="false">10月18日</button><button type="button" data-build="nov01" aria-pressed="false">11月1日</button><button type="button" data-build="nov15" aria-pressed="true">11月15日</button></div></div>
+        <div class="ss-chart-row"><div class="ss-chart-label"><h3>源码检查</h3><span><strong data-source-count>158</strong> 通过</span></div><div class="ss-bar-track"><i data-source-bar style="width:98.75%" aria-hidden="true"></i></div><div class="ss-chart-axis" aria-hidden="true"><span>0</span><span>80</span><span>160</span></div></div>
+        <div class="ss-chart-row"><div class="ss-chart-label"><h3>HTTP 与数据库检查组</h3><span><strong data-api-count>37</strong> 通过</span></div><div class="ss-bar-track ss-api-track"><i data-api-bar style="width:92.5%" aria-hidden="true"></i></div><div class="ss-chart-axis" aria-hidden="true"><span>0</span><span>20</span><span>40</span></div></div>
+        <p class="ss-note">在11月15日的发布中，所有158次源检查和37次后端检查均通过。这些套件在多个版本之间进行了更改。 <a href="./assets/evidence/skillswap-checks.txt">阅读已标注日期的测试证据。</a></p>
+      </figure>
+      <details class="ss-details"><summary>证据所证实的内容</summary><div><p><strong>11月15日 · 模式9。</strong> 在渲染过程中，通过辅助社区标签，请求者发现了一个辅助工具。该辅助工具接受了30分钟的测试。两位用户在刷新后仍然看到确认信息和两条消息。在320、390和1280像素的CSS像素下，九种客户、登录和注册屏幕/宽度组合都是适用的。最终版本仍需要进一步的参与者研究、物理设备检查以及全面的辅助技术评估。</p><p><strong>10月18日：</strong> 121个源测试以及14个本地HTTP/PGlite组通过了测试，同时TypeScript和JavaScript的导出也通过了验证。对双账户浏览器的测试涵盖了保存的可用性、明确的偏好同意、待替换的组件、辅助工具的接受度、历史记录以及数据持久性等方面。</p><p><strong>11月1日：</strong> 我的评审记录中包含了148次源测试，其中27个本地后端组通过了测试。评审中还记录了一次缺失的直接聊天交接问题，以及确认重叠文本表述不准确的问题，这些问题在后续环节得到了解决。这些记录并不能证明这些问题的彻底解决。</p><p>人类会话包括辅助和部分任务覆盖。物理原生设备行为、完整的可访问性一致性以及生产并发性仍不在这些过时的检查范围内。</p><a class="ss-text-link" href="./skillswap-engineering-notes.html" target="_blank" rel="noreferrer">在我的笔记本中探索那些年代久远的证据 ↗</a></div></details>
+
+
+
+
+    </section>
+
+    <section id="design" class="case-section ss-experience" data-case-section="design">
+      <div class="ss-section-title" data-ss-reveal><p class="kicker">界面修改</p><h2>把研究发现<br /><em>变成更清楚的下一步。</em></h2></div>
+
+
+
+
+      <div class="ss-evolution" data-ss-evolution data-evolution="compact" data-ss-reveal>
+        <div class="ss-evolution-copy"><span class="ss-chapter">01 / 设计演变</span><h3>少读一点。<br /><em>多看见几位同伴。</em></h3><p>我精简了介绍文字，将辅助卡片的尺寸缩小，并将图片、技能和个人资料链接融入了主要流程中。</p>
+          <div class="ss-evolution-tabs" role="group" aria-label="探索界面迭代"><button type="button" data-evolution="early" aria-pressed="false"><span>01</span> 早期界面 <span aria-hidden="true">↗</span></button><button type="button" data-evolution="compact" aria-pressed="true"><span>02</span> 以人为本 <span aria-hidden="true">↗</span></button><button type="button" data-evolution="community" aria-pressed="false"><span>03</span> 社区发现 <span aria-hidden="true">↗</span></button></div>
+          <div class="ss-evolution-comment" aria-live="polite"><p data-evolution-copy data-state="early" hidden>大型的迎宾文案与学生们前来参观的展品和问题形成了竞争。</p><p data-evolution-copy data-state="compact">搜索、发布和精简后的同伴技能卡片都有各自清晰的入口。</p><p data-evolution-copy data-state="community" hidden>视觉社区帮助学生识别问题或技能所属的类别。</p></div>
+        </div>
+        <div class="ss-evolution-stage"><span class="ss-stage-orbit" aria-hidden="true"></span><div class="ss-phone ss-evolution-device"><div class="ss-device-screen ss-evolution-phone" aria-label="SkillSwap界面在一致的手机视窗下迭代显示"><img data-evolution-image data-state="early" src="./assets/skillswap/capture-2026-11-13/home-historical.jpg" width="440" height="956" alt="早期的SkillSwap移动版主页，配有大型介绍面板" loading="lazy" hidden /><img data-evolution-image data-state="compact" src="./assets/skillswap/capture-2026-11-13/home-current.jpg" width="440" height="956" alt="经过修订的SkillSwap移动版主页，拥有简洁的视觉设计，提供良好的使用体验。" loading="lazy" /><img data-evolution-image data-state="community" src="./assets/skillswap/capture-2026-11-13/communities-current.jpg" width="440" height="956" alt="SkillSwap 移动社区发现，配有视觉封面" loading="lazy" hidden /></div></div><div class="ss-note ss-capture-caption" aria-live="polite"><p class="ss-note" data-evolution-caption data-state="early" hidden>10月9日构建 · 11月13日重新捕获<br />移动端UI/UX设计及响应式捕获：Aurora</p><p class="ss-note" data-evolution-caption data-state="compact">11月13日构建·清新响应式捕获<br />移动端用户界面/用户体验与捕获：Aurora</p><p class="ss-note" data-evolution-caption data-state="community" hidden>11月13日构建·清新响应式捕获<br />移动端用户界面/用户体验与捕获：Aurora</p></div></div>
+      </div>
+
+      <div class="ss-booking-story" data-ss-reveal><span class="ss-chapter">02 / 交互与逻辑</span><h3>发送只是提出申请。<br /><em>接受才确认这次约定。</em></h3><p>学生可以审查对时间、持续时间或条款的修改，而无需重写原始问题。确认仍然需要帮助者的决定。</p></div>
+      <div class="ss-booking-theatre" data-ss-booking data-state="idle" data-ss-reveal>
+        <div class="ss-people"><div class="ss-person"><span aria-hidden="true">M</span><div><strong>玛雅</strong><small>请求者</small></div></div><div class="ss-exchange-line" aria-hidden="true"><span></span></div><div class="ss-person"><span aria-hidden="true">A</span><div><strong>Alex</strong><small>助手</small></div></div></div>
+        <div class="ss-session-ticket"><span class="ss-small-label">虚构的游戏流程</span><h4>一个专注的Figma问题。</h4><p>30分钟 · 在线 · 发送前需审核条款</p><strong class="ss-status" data-book-state>可以发送请求</strong></div>
+        <ol class="ss-state-line" aria-label="请求生命周期"><li data-book-step data-step="request" class="is-active" aria-current="step"><span></span>回顾</li><li data-book-step data-step="pending"><span></span>等待中</li><li data-book-step data-step="confirmed"><span></span>已确认</li></ol>
+        <div class="ss-book-actions"><button type="button" data-book-action="request">发送请求 <span aria-hidden="true">↗</span></button><button type="button" data-book-action="accept" disabled>以帮助者身份接受</button><button type="button" data-book-action="cancel" disabled>取消会话</button><button type="button" class="ss-reset" data-book-action="reset" disabled>重置 ↺</button></div>
+        <p class="ss-book-explanation" data-book-description aria-live="polite">概念演示：发送请求，然后作为辅助工具接受。不会实际创建预订。</p>
+      </div>
+      <div class="ss-proof-pair" data-ss-reveal><div><p class="kicker">早期的浏览器测试过程</p><h3>界面也明确区分<br />这两种状态。</h3><p>在11月13日的录音中，在辅助人员确认和请求者确认之后，API再次检查了双方已确认的会话记录，保存了已审核的条款，并保留了请求历史记录。</p><p class="ss-note" id="ss-demo-description">10秒浏览器录制 · 11月13日 · 虚构账号 · 移动端UI/UX与捕获：Aurora · 代码辅助</p><a class="ss-text-link" href="./skillswap-engineering-notes.html" target="_blank" rel="noreferrer">探索预订规则 ↗</a></div><div class="ss-video-phone"><div class="ss-device-screen"><video controls muted loop playsinline preload="metadata" poster="./assets/skillswap/capture-2026-11-13/poster.jpg" aria-label="工作测试版接受与确认" aria-describedby="ss-demo-description"><source src="./assets/skillswap/capture-2026-11-13/acceptance-demo.mp4" type="video/mp4" /><track kind="captions" src="./assets/skillswap/capture-2026-11-13/acceptance-demo.vtt" srclang="en" label="Interface actions" default /></video></div></div></div>
+
+      <div class="ss-system-heading" data-ss-reveal><span class="ss-chapter">03 / 系统思维</span><h3>一条预约请求，<br /><em>从头到尾都能追踪。</em></h3><p>我将接口决策与ERD和预订API进行了连接。通过探索每一层，可以了解这些行为是如何得到支持的。</p></div>
+      <div class="ss-system" data-ss-system data-active="client" data-ss-reveal>
+        <div class="ss-system-canvas"><svg viewBox="0 0 1000 400" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path class="ss-system-track" d="M160 85C160 340 500-25 500 200S840 60 840 315"/><path class="ss-system-signal" d="M160 85C160 340 500-25 500 200S840 60 840 315"/><circle cx="160" cy="85" r="58"/><circle cx="500" cy="200" r="72"/><circle cx="840" cy="315" r="58"/></svg><button class="ss-system-node ss-node-client" type="button" data-system="client" aria-pressed="true"><span>01</span> 体验 <small>React Native + Expo</small></button><button class="ss-system-node ss-node-api" type="button" data-system="api" aria-pressed="false"><span>02</span> 行为 <small>Node.js 应用程序接口</small></button><button class="ss-system-node ss-node-data" type="button" data-system="database" aria-pressed="false"><span>03</span> 内存 <small>关系数据</small></button></div>
+        <div class="ss-system-readout" aria-live="polite"><article data-system-panel data-state="client"><span class="ss-small-label">体验层</span><h4>一个清晰、流畅的界面设计。</h4><p>React Native、Expo Router以及TypeScript的connect功能、配置文件和请求。浏览器交付使用React Native for Web。与共享记录分开的账户级草稿。</p></article><article data-system-panel data-state="api" hidden><span class="ss-small-label">行为层面</span><h4>保护人们审核的条款。</h4><p>该API会检查参与者、当前问题以及提供的条款。稳定的重试机制可以防止重复请求。在创建会话之前，会再次检查参与者的已确认会话。</p></article><article data-system-panel data-state="database" hidden><span class="ss-small-label">记忆层</span><h4>更改请求而不删除其历史记录。</h4><p>版本化问题、可用性和请求快照可以保留时间、持续时间和价格信息。一个用户可以提问并提供帮助。本地包使用PGlite，而托管浏览器版本则使用PostgreSQL。Schema 9将对话与其上下文关联起来，并保留已确认的时间变更，需得到其他参与者的同意。</p></article></div>
+        <div class="ss-record-ribbon"><span>问题版本</span><i aria-hidden="true">→</i><span>待请求处理</span><i aria-hidden="true">→</i><span>已确认的会议</span></div>
+        <button class="ss-text-link ss-erd-trigger" type="button" data-ss-lightbox data-full-src="./assets/skillswap/schema9-erd.svg" data-caption="最终架构9 · 11月15日。迁移后的数据库包含27个应用表、180列和49个外键。">探索最终的ERD <span aria-hidden="true">↗</span></button><button class="ss-text-link ss-erd-trigger" type="button" data-ss-lightbox data-full-src="./assets/skillswap/figma-flow.png" data-caption="移动版/预订原型，Figma节点174:3254。UI/UX设计：Aurora Sun。">查看Figma预订屏幕 ↗</button>
+      </div>
+
+      <section class="ss-feature-section" id="ss-features" aria-labelledby="ss-feature-title">
+        <div class="ss-feature-heading" data-ss-reveal><p class="kicker">功能与设计决策</p><h3 id="ss-feature-title">每一步<br /><em>都有明确的用途。</em></h3><p>每个功能如何帮助学生，以及我为何这样设计它。</p></div>
+        <div class="ss-feature-guide" data-ss-features>
+          <figure class="ss-feature-stage" aria-label="精选功能屏幕">
+            <div class="ss-phone ss-feature-phone"><div class="ss-device-screen" id="ss-feature-preview">
+              <img data-feature-image data-state="question" src="./assets/skillswap/features-2026-11-13/question.jpg" width="440" height="956" alt="以目标、尝试的步骤和期望的结果来发布问题" loading="lazy" />
+              <img data-feature-image data-state="community" src="./assets/skillswap/features-2026-11-13/community.jpg" width="440" height="956" alt="社区发现与按技能标签分类的帖子" loading="lazy" hidden />
+              <img data-feature-image data-state="discovery" src="./assets/skillswap/features-2026-11-13/discovery.jpg" width="440" height="956" alt="简洁的帮助发现和建议" loading="lazy" hidden />
+              <img data-feature-image data-state="profile" src="./assets/skillswap/features-2026-11-13/profile.jpg" width="440" height="956" alt="带有作品集和社交链接字段的个人资料编辑器" loading="lazy" hidden />
+              <img data-feature-image data-state="offer" src="./assets/skillswap/features-2026-11-13/offer.jpg" width="440" height="956" alt="技能提供编辑的可用性和会话持续时间" loading="lazy" hidden />
+              <img data-feature-image data-state="review" src="./assets/skillswap/features-2026-11-13/review.jpg" width="440" height="956" alt="会话范围审查与明确同意" loading="lazy" hidden />
+              <img data-feature-image data-state="sessions" src="./assets/skillswap/features-2026-11-13/sessions.jpg" width="440" height="956" alt="已确认的会议列表，包含已协商的详细信息" loading="lazy" hidden />
+              <img data-feature-image data-state="messages" src="./assets/skillswap/features-2026-11-13/messages.jpg" width="440" height="956" alt="虚构学生账号之间的私人对话" loading="lazy" hidden />
+            </div></div>
+            <figcaption><strong data-feature-label>01 / 提出一个具体的问题。</strong><span>移动端用户界面/用户体验：Aurora · 响应式浏览器捕获</span></figcaption>
+          </figure>
+          <div class="ss-feature-articles">
+            <article class="ss-feature-entry" id="ss-feature-question" data-feature-entry="question">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">01</span><button type="button" data-feature-select="question" aria-controls="ss-feature-preview" aria-label="发布带有目标、尝试的步骤和期望结果的问题" aria-pressed="true" aria-current="true">屏幕查看 <span aria-hidden="true">↗</span></button></div>
+              <h4>提出一个具体的问题。</h4><p>一个目标，你所尝试的内容以及明确的结果，能够将停滞的时刻转化为一个问题。账户管理的草稿功能允许你在发布之前进行修改。</p><p class="ss-feature-reason"><span>为什么我这样设计它</span>一个简洁的结构为辅助者提供了有用的上下文信息，而无需让学习者撰写冗长的文本。</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/question.jpg" data-ss-lightbox data-caption="问题发布时包含目标、尝试的步骤以及期望的结果。11月13日，响应式的浏览器捕获中使用了虚构数据。移动端UI/UX设计：Aurora Sun。" aria-label="以目标为指引，尝试步骤，追求期望的结果，扩大问题发布"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/question.jpg" width="440" height="956" alt="以目标、尝试的步骤和期望的结果来发布问题" loading="lazy" /></div></div></a><figcaption>01 / 问题发布，包含目标、尝试的步骤和期望的结果</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-community" data-feature-entry="community">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">02</span><button type="button" data-feature-select="community" aria-controls="ss-feature-preview" aria-label="查看按技能标签分类的社区发现和帖子" aria-pressed="false">屏幕查看 <span aria-hidden="true">↗</span></button></div>
+              <h4>遵循技巧，而非单一类别。</h4><p>一个问题或技能推荐可以出现在一到五个社区中，并附带一个可选的照片。社区封面可以通过帖子中的照片进行轮换，而分享了次要标签的帖子则可能导致匹配。</p><p class="ss-feature-reason"><span>为什么我这样设计它</span>学生项目跨越多个学科领域。标签支持具有重叠性；视觉封面使得社区更容易被识别。</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/community.jpg" data-ss-lightbox data-caption="社区发现功能以及按技能标签组织的帖子。11月13日，使用虚构数据进行了响应式浏览器测试。移动端UI/UX设计：Aurora Sun。" aria-label="扩大社区发现功能，并按技能标签整理帖子"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/community.jpg" width="440" height="956" alt="社区发现与按技能标签分类的帖子" loading="lazy" /></div></div></a><figcaption>02 / 按技能标签分类的社区发现和帖子</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-discovery" data-feature-entry="discovery">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">03</span><button type="button" data-feature-select="discovery" aria-controls="ss-feature-preview" aria-label="查看简洁的帮助发现和推荐" aria-pressed="false">屏幕查看 <span aria-hidden="true">↗</span></button></div>
+              <h4>快速比较人们之间的差异。</h4><p>搜索和压缩的同伴卡片会展示技能、肖像和会议条款。推荐功能还会在偏好不同时显示有用的替代选项。</p><p class="ss-feature-reason"><span>为什么我这样设计它</span>大型的引言通常用于引导用户阅读页面内容。明确的差异有助于用户在做出选择之前评估其他选项。</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/discovery.jpg" data-ss-lightbox data-caption="简洁的辅助发现和建议。11月13日，响应式的浏览器捕获与虚构数据。移动端UI/UX：Aurora Sun。" aria-label="放大紧凑型辅助发现和推荐功能"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/discovery.jpg" width="440" height="956" alt="简洁的帮助发现和建议" loading="lazy" /></div></div></a><figcaption>03 / 简洁的帮助发现和推荐</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-profile" data-feature-entry="profile">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">04</span><button type="button" data-feature-select="profile" aria-controls="ss-feature-preview" aria-label="具有作品集和社交链接字段的个人资料编辑器" aria-pressed="false">屏幕查看 <span aria-hidden="true">↗</span></button></div>
+              <h4>了解技能背后的那个人。</h4><p>个人简介包括介绍、提供的技能以及可选的作品集或社交链接。学生可以通过同一个账户寻求帮助并提供帮助。</p><p class="ss-feature-reason"><span>为什么我这样设计它</span>一个名字并不能很好地反映一个人的工作成就。通过示例和链接，可以在学生接触之前为他们提供更多背景信息。</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/profile.jpg" data-ss-lightbox data-caption="带有作品集和社交链接字段的个人资料编辑器。11月13日，响应式的浏览器捕获功能，使用虚构数据。移动端UI/UX设计：Aurora Sun。" aria-label="带有作品集和社交链接字段的个人资料编辑器"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/profile.jpg" width="440" height="956" alt="带有作品集和社交链接字段的个人资料编辑器" loading="lazy" /></div></div></a><figcaption>04 / 带有作品集和社交链接字段的个人资料编辑器</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-offer" data-feature-entry="offer">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">05</span><button type="button" data-feature-select="offer" aria-controls="ss-feature-preview" aria-label="查看技能提供商的可用性及会话时长" aria-pressed="false">屏幕查看 <span aria-hidden="true">↗</span></button></div>
+              <h4>请明确你的帮助内容。</h4><p>志愿者会发布有明确期限、日期和时区的技能服务，或者将现有的服务链接到其他学生的需求。当可用性发生变化时，之前的预订条款仍会被保留。</p><p class="ss-feature-reason"><span>为什么我这样设计它</span>具体的优惠条款能够提前设定预期。明确的可用性使得所提出的会议安排更容易评估，并且避免了将旧的条款视为当前的条款。</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/offer.jpg" data-ss-lightbox data-caption="技能提供编辑的可用性和会话持续时间。11月13日，响应式的浏览器捕获，使用虚构数据。移动端UI/UX：Aurora Sun。" aria-label="扩大技能提供编辑的可用性和会话持续时间"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/offer.jpg" width="440" height="956" alt="技能提供编辑的可用性和会话持续时间" loading="lazy" /></div></div></a><figcaption>05 / 技能提供编辑，具有可用性和会话持续时间</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-review" data-feature-entry="review">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">06</span><button type="button" data-feature-select="review" aria-controls="ss-feature-preview" aria-label="查看会话范围审核及明确同意" aria-pressed="false">屏幕查看 <span aria-hidden="true">↗</span></button></div>
+              <h4>在发送之前，请先审核请求内容。</h4><p>该评审将范围、时间、时区、持续时间以及交换或价格条款结合在一起。支持的偏好变更需要请求者的审核；SkillSwap不收取费用。</p><p class="ss-feature-reason"><span>为什么我这样设计它</span>一个有效的匹配可能需要不同的时间或持续时间。审查这些差异可以保持原始问题的完整性，并明确表达同意。</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/review.jpg" data-ss-lightbox data-caption="会话范围审查和明确同意。11月13日，响应式浏览器捕获与虚构数据。移动端UI/UX：Aurora Sun。" aria-label="扩大会议范围审查并获得明确同意"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/review.jpg" width="440" height="956" alt="会话范围审查与明确同意" loading="lazy" /></div></div></a><figcaption>06 / 会议范围审查与明确同意</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-sessions" data-feature-entry="sessions">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">07</span><button type="button" data-feature-select="sessions" aria-controls="ss-feature-preview" aria-label="查看已确认的会话列表及已确认的详细信息" aria-pressed="false">屏幕查看 <span aria-hidden="true">↗</span></button></div>
+              <h4>了解到底已经确认了什么。</h4><p>请求在辅助人员接受之前保持待定状态。会话活动将当前计划与历史记录分开，支持待定修改和取消操作，并在接受时同时检查两人的日历。</p><p class="ss-feature-reason"><span>为什么我这样设计它</span>发送请求时不应像进行预订那样。明确的说明和保留的历史记录使得变更更容易理解和恢复。</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/sessions.jpg" data-ss-lightbox data-caption="已确认的会议列表，包含已协商好的详细信息。11月13日通过响应式浏览器进行捕获，数据为虚构内容。移动端用户界面/用户体验：Aurora Sun。" aria-label="放大已确认的课程列表，并附相关详细信息"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/sessions.jpg" width="440" height="956" alt="已确认的会议列表，包含已协商的详细信息" loading="lazy" /></div></div></a><figcaption>07 / 已确认的会议列表，包含已协商好的详细信息</figcaption></figure>
+            </article>
+            <article class="ss-feature-entry" id="ss-feature-messages" data-feature-entry="messages">
+              <div class="ss-feature-entry-top"><span class="ss-feature-number">08</span><button type="button" data-feature-select="messages" aria-controls="ss-feature-preview" aria-label="查看虚构学生账号之间的私密对话" aria-pressed="false">屏幕查看 <span aria-hidden="true">↗</span></button></div>
+              <h4>保持对话的连贯性。</h4><p>学生在预订前可以询问问题或提出建议。会话对话会将回复和预订事件整合在一起。任何一方都可以提出一个新的确认时间，另一方则决定是否接受。</p><p class="ss-feature-reason"><span>为什么我这样设计它</span>后续问题应该围绕引发这些问题的人员和技能来提出。保持这种上下文的连贯性可以减少在不同工具之间切换的需求。</p>
+              <figure class="ss-feature-inline"><a href="./assets/skillswap/features-2026-11-13/messages.jpg" data-ss-lightbox data-caption="虚构学生账号之间的私人对话。11月13日，响应式浏览器捕获了虚构数据。移动端UI/UX：Aurora Sun。" aria-label="扩大虚构学生账号之间的私人对话"><div class="ss-phone ss-feature-phone"><div class="ss-device-screen"><img src="./assets/skillswap/features-2026-11-13/messages.jpg" width="440" height="956" alt="虚构学生账号之间的私人对话" loading="lazy" /></div></div></a><figcaption>08 / 虚构学生账号之间的私人对话</figcaption></figure>
+            </article>
+          </div>
+        </div>
+        <details class="ss-details ss-release-scope"><summary>浏览器版本中发布的内容</summary>
+          <div><p>一个账号可以寻求帮助并展示自己的技能。帖子最多可以有五个社区标签，还可以添加可选的照片。人们在预订之前可以互相联系，将优惠信息设为私密状态，评论拟议的交换方案，并在接受后通过上下文消息互相交流。</p>
+          <p>更改已确认的时间需要对方的同意。报价可以用于付费帮助。收款、推送通知和应用程序内通话被推迟了。</p>
+          <a class="ss-text-link" href="./skillswap-engineering-notes.html#verification">检查发布情况 ↗</a></div>
+        </details>
+        <p class="ss-note ss-feature-source">在11月13日的响应式浏览器版本中，屏幕显示的是准备好的虚构数据。这些数据用于展示功能，与参与者测试的证据分开。照片为示例性的库存图片。</p>
+      </section>
+      <div class="ss-reflection" data-ss-reveal><p class="kicker">我所取得的成果</p><h3>让界面本身以及<br /><em>每次状态变化都清楚易懂。</em></h3><p>这个项目强调了我将层次结构、文字表述和交互设计与数据关系、权限和恢复机制之间的关联。当底层的行为正确时，状态标签才具有可信度。</p></div>
+    </section>
+
+    <section id="vision-film" class="case-section ss-release-film" data-case-section="film" aria-labelledby="ss-film-title">
+      <div class="ss-screen-overview-intro">
+        <div><p class="kicker">视觉视频 · 1分钟46秒</p><h2 id="ss-film-title">汇报<br /><em>前一晚。</em></h2></div>
+        <p>Maya的Figma叠加层在她使用之前就关闭了。Alex帮助她修复了这个问题。当Alex需要另一双眼睛来关注他的演示时，Maya有技能可以回报给他。</p>
+      </div>
+      <figure>
+        <video id="skillswap-vision-video" controls playsinline preload="none" width="1280" height="720" poster="./assets/skillswap/release-film/skillswap-vision-poster.jpg" aria-labelledby="ss-film-title" aria-describedby="ss-film-credits">
+          <source src="./assets/skillswap/release-film/skillswap-vision.mp4" type="video/mp4" />
+          <track kind="captions" src="./assets/skillswap/release-film/skillswap-vision.en.vtt" srclang="en" label="English" />
+        </video>
+        <figcaption id="ss-film-credits"><span>脚本 · Aurora Sun<br />旁白、应用演示与最终剪辑 · Judy Gao<br />Maya 和 Alex 的界面录制、粗剪与声音 · Jiumo Li</span><span>英文旁白与屏幕字幕<br /><a href="./assets/skillswap/release-film/skillswap-vision.mp4">在自己的播放器中打开电影 ↗</a> · <a href="./assets/skillswap/credits.txt">媒体致谢</a></span></figcaption>
+      </figure>
+    </section>
+
+    <section id="ss-screen-map" class="case-section ss-screen-overview" data-case-section="screen-map" data-ss-reveal>
+        <div class="ss-screen-overview-intro"><div><p class="kicker">最终接口</p><h2>完整的体验，<br /><em>一屏总览。</em></h2></div><div><p>最后的演练过程是通过两个账户进行预订来完成的。下方的11月13日地图显示了在32个屏幕和不同的工作流程状态下，产品的整体情况。</p><a class="ss-text-link" href="#ss-features">重新审视功能与设计决策 <span aria-hidden="true">↑</span></a></div></div>
+      <div class="ss-release-sequence" aria-labelledby="ss-release-sequence-title">
+        <div class="ss-release-gallery-head"><div><p class="kicker">最终浏览器版本发布 · 11月15日</p><h3 id="ss-release-sequence-title">同一次预约， <em>从双方视角看。</em></h3></div>
+          <div class="ss-gallery-actions" data-release-controls hidden><button type="button" data-release-prev aria-controls="ss-release-screens" aria-label="上一版本屏幕">←</button><button type="button" data-release-next aria-controls="ss-release-screens" aria-label="下一版发布屏幕">→</button></div>
+        </div>
+        <p class="ss-release-intro">这六个原始屏幕展示了Maya和Priya在最终本地浏览器版本中的相同对话。选择某个屏幕以全尺寸查看界面。</p>
+        <ol id="ss-release-screens" aria-label="按预订顺序排列的六个最终屏幕" tabindex="0">
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/01-my-sessions.png" data-ss-lightbox data-caption="我该去哪里呢？活动中心会提供请求、已确认的会话以及过去的优惠信息，这些都是各自对应的目的地。" aria-label="放大屏幕 01 — 我该去哪里？"><img src="./assets/skillswap/release-2026-11-15/01-my-sessions.png" width="460" height="930" alt="我的会话具有不同的目的地，分别用于待处理请求、已确认预订和历史记录。" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">01 / 06</span><h4>我该去哪里？</h4><p>活动中心为请求、已确认的会话以及过去的优惠提供专属的展示位置。</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/02-maya-pending.png" data-ss-lightbox data-caption="Maya发送了一个请求。Maya提供了30分钟的技能交换。该请求等待Priya的回复。" aria-label="放大屏幕02——Maya发送了请求"><img src="./assets/skillswap/release-2026-11-15/02-maya-pending.png" width="460" height="930" alt="玛雅即将提出的技能交换请求，包括其时间、持续时间和交换条款" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">02 / 06</span><h4>玛雅发送了一个请求</h4><p>Maya提供30分钟的技能交换。请求等待Priya的回应。</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/03-priya-confirmed.png" data-ss-lightbox data-caption="普里亚同意了。只有助手才能接受。服务器在预订时间之前会检查两个日历。" aria-label="Enlarge screen 03 — 普里亚接受了"><img src="./assets/skillswap/release-2026-11-15/03-priya-confirmed.png" width="460" height="930" alt="Priya的辅助账户显示了接受后已确认的预订信息" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">03 / 06</span><h4>普里亚接受了</h4><p>只有辅助人员可以接受。服务器在预订时间之前会检查两个日历。</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/04-maya-confirmed.png" data-ss-lightbox data-caption="双方都看到相同的计划。Maya重新开始了会议。已确认的时间和约定的交换仍然有效。" aria-label="放大屏幕 04 — 双方都看到相同的计划"><img src="./assets/skillswap/release-2026-11-15/04-maya-confirmed.png" width="460" height="930" alt="Maya的请求者账户显示相同的已确认预订" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">04 / 06</span><h4>双方都看到同样的计划</h4><p>Maya重新开始了会议。已确认的时间和约定的交流内容仍然有效。</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/05-maya-session-messages.png" data-ss-lightbox data-caption="在上下文中进行对话。学生可以在重新加载后返回会话中的对话并阅读他们的回复。" aria-label="放大屏幕05——在上下文中讨论"><img src="./assets/skillswap/release-2026-11-15/05-maya-session-messages.png" width="460" height="930" alt="与虚拟学生之间的私人对话，附带来自两位学生的消息" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">05 / 06</span><h4>上下文中的对话</h4><p>这两名学生可以在重新加载后返回会话对话并阅读他们的回复。</p></div>
+            </li>
+            <li>
+              <a class="ss-release-screen" href="./assets/skillswap/release-2026-11-15/06-priya-confirmed-list.png" data-ss-lightbox data-caption="再次找到它。Priya可以在已确认会议中找到预订信息，而无需搜索她的消息。" aria-label="Enlarge screen 06 — 再次找到它"><img src="./assets/skillswap/release-2026-11-15/06-priya-confirmed-list.png" width="460" height="930" alt="Priya的已确认会话列表，显示已保存的预订" loading="lazy" /></a>
+              <div class="ss-release-caption"><span class="ss-small-label">06 / 06</span><h4>再次找到它</h4><p>Priya可以在“已确认会议”中找到预订信息，而无需搜索她的消息。</p></div>
+            </li>
+        </ol>
+        <p class="ss-note">Responsive Chromium由Aurora Sun负责界面设计、视觉系统和捕获组件的开发。</p>
+      </div>
+        <p class="kicker">完整界面图集 · 11月13日</p>
+        <figure class="ss-screen-board">
+          <button type="button" data-ss-lightbox data-full-src="./assets/skillswap/screen-overview-2026-11-13.jpg" data-caption="在发现、问题解答、技能分享、预订和消息传递等环节中，有32个主要屏幕和工作流程状态。2026年11月13日，采用响应式浏览器构建，并包含虚构数据。移动端用户界面/用户体验和视觉系统：Aurora Sun。" aria-label="放大完整的主流程屏幕概览"><img src="./assets/skillswap/screen-overview-2026-11-13.jpg" width="2400" height="3173" alt="在发现页面、问题页面、个人资料页面、技能推荐页面、预订页面和消息页面中同时展示SkillSwap的初级页面。" loading="lazy" /><span class="ss-overview-enlarge" aria-hidden="true">↗</span></button>
+          <figcaption><span>11月13日浏览器版本·虚构账户准备</span><a href="./assets/skillswap/screen-overview-2026-11-13.jpg" target="_blank" rel="noreferrer">打开完整概览 ↗</a><a href="./assets/skillswap/screen-atlas.html" target="_blank" rel="noreferrer">探索每个屏幕</a></figcaption>
+        </figure>
+      </section>
+    <section class="case-section ss-credit-section" aria-label="我的贡献和项目致谢">
+      <div class="ss-credits" data-ss-reveal><p class="kicker">我的贡献与功劳</p><dl><div><dt>Aurora Sun</dt><dd>移动端用户界面/用户体验设计以及配色方案的匹配、用户档案、预订逻辑以及多社区发布功能。我审核了最终集成工作，测试并打包了浏览器版本的发布，并撰写了视觉视频脚本。</dd></div><div><dt>队友</dt><dd>在教授反馈促使移动方向发展之前，最初是手绘的、低保真度的网页概念草图。</dd></div><div><dt>Judy Gao</dt><dd>可用性测试、界面反馈、上下文对话以及已确认的会话变更。Judy提供了早期记录，并编辑了最终的视觉视频，同时整合了过程手册。</dd></div><div><dt>Jiumo Li</dt><dd>测试与设计反馈、发布文档编制以及演示协调工作。Jiumo录制了Maya和Alex的演示过程，整理了电影的初稿，并负责声音处理工作。</dd></div></dl><p class="ss-tool-line">Figma / React Native &amp; Expo / TypeScript / Node.js / PGlite &amp; PostgreSQL / GitHub &amp; GitHub Desktop / Teamwork / LM Studio &amp; Docker / Codex</p><p class="ss-note">开发过程采用了人工智能辅助，并依据要求进行了审核，同时记录了相关证据。演示账户和库存图片仅用于说明目的。 <a href="./assets/skillswap/credits.txt">媒体致谢</a>。</p></div>
+    </section>
+  </main>
+    <div class="project-related reveal" data-ss-reveal aria-labelledby="related-projects-title">
+          <div class="project-related-heading">
+            <div>
+              <p class="project-related-label">精选项目</p>
+              <h2 id="related-projects-title">继续探索其他案例</h2>
+            </div>
+            <a class="project-related-all" href="./work-zh.html">所有工作 <img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></a>
+          </div>
+          <div class="project-related-grid">
+            <a class="project-related-card" href="./case-plantpal-zh.html" aria-label="阅读案例研究：PlantPal">
+              <div class="project-related-media" style="--project-tint: #edf3ec">
+                <img src="./assets/plantpal-current/home.png" alt="PlantPal 首页界面" loading="lazy" />
+                <img src="./assets/plantpal-current/garden.png" alt="PlantPal 花园界面" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">人工智能与植物养护</span>
+                <h3>PlantPal</h3>
+                <p>基于AI技术的植物识别与日常养护。</p>
+                <span class="project-related-action">阅读案例研究<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./case-nightshift-zh.html" aria-label="阅读 NightShift 案例">
+              <div class="project-related-media" style="--project-tint: #edf0f6">
+                <img src="./assets/nightshift-ui-clean/plan-notes.png" alt="夜班便签计划本" loading="lazy" />
+                <img src="./assets/nightshift-ui-clean/sapling-home.png" alt="夜间睡眠家庭接口" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">睡眠与用户界面设计</span>
+                <h3>NightShift</h3>
+                <p>通过用户界面设计探索更平静的睡前流程。</p>
+                <span class="project-related-action">阅读案例研究<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./case-deafconnect-zh.html" aria-label="阅读 Deaf Connect 案例">
+              <div class="project-related-media project-related-media-single" style="--project-tint: #eaf3f1">
+                <img src="./assets/deafconnect/mint-v4/interface-overview.webp" alt="聋人连接护理和预订界面" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">易于获取的医疗服务</span>
+                <h3>Deaf Connect</h3>
+                <p>以视觉为先的沟通方式，让护理更加易于理解。</p>
+                <span class="project-related-action">阅读案例研究<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./work-zh.html#peloton" aria-label="查看 Peloton 生态项目介绍">
+              <div class="project-related-media project-related-media-single" style="--project-tint: #eff0ee">
+                <img src="./assets/next-case-previews/peloton-preview.png" alt="Peloton连接的健身生态系统概念" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">连接健身</span>
+                <h3>Peloton Ecosystem</h3>
+                <p>在应用、自行车和工作室之间实现连接的健身体验。</p>
+                <span class="project-related-action">项目预览 <small>进行中</small><img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+          </div>
+        </div>
+  <dialog id="ss-artifact-dialog" class="ss-lightbox" aria-label="设计成果细节"><button type="button" class="ss-dialog-close" data-close-lightbox aria-label="关闭设计遗留问题">×</button><img data-lightbox-image alt="" /><p data-lightbox-caption></p><a class="ss-text-link" data-lightbox-original target="_blank" rel="noreferrer">打开全尺寸文物</a></dialog>
+  <div class="cursor-hint" aria-hidden="true"></div>
+  <script src="./script.js"></script><script src="./skillswap.js"></script>
+</body>
+</html>

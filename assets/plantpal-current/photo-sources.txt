@@ -1,0 +1,46 @@
+PlantPal sample image collection
+Downloaded: 2026-11-12
+Purpose: requested sample Garden and Journal content, entered through the live website UI.
+
+01-monstera.jpg
+Photo: Monstera V
+Author: Flora Tietze
+License: CC0 1.0
+Source: https://commons.wikimedia.org/wiki/File:Monstera_V.jpg
+
+02-pothos.jpg
+Photo: Epipremnum aureum
+Author: Sergei
+License: Public domain (author dedication)
+Source: https://commons.wikimedia.org/wiki/File:Epipremnum_aureum.jpg
+
+03-zebra-succulent.jpg
+Original page title: ALOE VERA
+Author: Divya Chinnasamy
+License: CC0 1.0
+Source: https://commons.wikimedia.org/wiki/File:ALOE_VERA.jpg
+Note: the image appears to show a zebra-type Haworthiopsis rather than Aloe vera.
+The source title is not treated as a verified botanical identification.
+
+04-peace-lily.jpg
+Photo: SpathiphyllumWallisii
+Author: Peter Fiskerstrand
+License: Public domain (author dedication)
+Source: https://commons.wikimedia.org/wiki/File:SpathiphyllumWallisii.jpg
+
+05-zz-plant.jpg
+Photo: Zamioculcas zamiifolia, Mounts Botanical Garden, DSC03646
+Author: Daderot
+License: CC0 1.0
+Source: https://commons.wikimedia.org/wiki/File:Zamioculcas_zamiifolia_-_Mounts_Botanical_Garden_-_Palm_Beach_County,_Florida_-_DSC03646.jpg
+Downloaded version: Wikimedia 1280px thumbnail; no local image alteration.
+
+06-snake-plant.jpg
+Photo: Sansevieria in pot
+Author: Mokkie
+License: Public domain (author dedication)
+Source: https://commons.wikimedia.org/wiki/File:Sansevieria_in_pot.jpg
+
+CC0 license: https://creativecommons.org/publicdomain/zero/1.0/
+Images are reference photos, not photographs taken by the PlantPal owner.
+Journal content created for this task is demonstration content, not a claim of actual personal care history.

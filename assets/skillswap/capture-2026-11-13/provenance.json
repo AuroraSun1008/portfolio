@@ -1,0 +1,56 @@
+{
+  "capture_date": "2026-11-13",
+  "capture_type": "responsive browser",
+  "css_viewport": {
+    "width": 440,
+    "height": 956
+  },
+  "still_raster": {
+    "width": 1320,
+    "height": 2868
+  },
+  "display_proportion_reference": "https://support.apple.com/en-us/125091",
+  "interface_design": "Aurora Sun",
+  "capture_and_edit": "Aurora Sun, Codex-assisted",
+  "fixture_type": "fictional prepared data",
+  "sources": {
+    "current": {
+      "commit": "e8a7b2ab97f98ee7cc838a09af8419962c2a1693",
+      "files": [
+        "home-current.jpg",
+        "communities-current.jpg",
+        "booking-review.jpg",
+        "booking-confirmed.jpg",
+        "acceptance-demo.mp4",
+        "poster.jpg",
+        "acceptance-demo.vtt"
+      ]
+    },
+    "historical_home": {
+      "source_date": "2026-10-09",
+      "commit": "8173f53a3e0505edeaf1e5b3b1b303621559ce63",
+      "files": [
+        "home-historical.jpg"
+      ]
+    },
+    "history_before": {
+      "source_date": "2026-10-31",
+      "commit": "9206f368be5c00b9b1406b9b76da35bd6d8fc4a7",
+      "files": [
+        "history-before.jpg"
+      ]
+    },
+    "history_after": {
+      "source_date": "2026-10-31",
+      "snapshot": "94cf66b plus retained beta-flow-recovery repair files",
+      "files": [
+        "history-after.jpg"
+      ]
+    }
+  },
+  "limitations": [
+    "Responsive browser presentation is not native-device validation.",
+    "Historical recaptures are technical reproductions, not original participant screenshots or participant retests.",
+    "No participant identities, credentials or private account identifiers are included."
+  ]
+}

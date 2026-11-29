@@ -1,0 +1,68 @@
+@font-face {
+  font-family: "975 Yuan SC";
+  src: url("./assets/fonts/975yuan/975yuan-sc-regular.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-323AF;
+}
+
+@font-face {
+  font-family: "975 Yuan SC";
+  src: url("./assets/fonts/975yuan/975yuan-sc-bold.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  unicode-range: U+2E80-2FDF, U+3000-303F, U+3400-9FFF, U+F900-FAFF, U+FF00-FFEF, U+20000-323AF;
+}
+
+.site-header .page-nav .portfolio-language {
+  display: inline-flex;
+  flex: none;
+  gap: 2px;
+  padding: 2px;
+  border: 1px solid #1c213027;
+  border-radius: 999px;
+  background: #fff9;
+  line-height: 1;
+}
+
+.site-header .page-nav .portfolio-language a {
+  display: grid;
+  min-width: 31px;
+  min-height: 26px;
+  align-content: center;
+  padding: 0 5px;
+  border-radius: 999px;
+  color: #42434b;
+  font: 650 11px/1 system-ui, sans-serif;
+  text-align: center;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.site-header .page-nav .portfolio-language a::after { content: none; }
+.site-header .page-nav .portfolio-language a[aria-current] { background: #262830; color: #fff; }
+.site-header .page-nav .portfolio-language a:not([aria-current]):hover { background: #17171d10; }
+.site-header .page-nav .portfolio-language a:focus-visible { outline: 2px solid #365bad; outline-offset: 2px; }
+
+:root:lang(zh-CN) {
+  --serif: "975 Yuan SC", Georgia, "Times New Roman", "PingFang SC", serif;
+  --sans: "975 Yuan SC", Inter, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", system-ui, sans-serif;
+  --mono: "975 Yuan SC", "SFMono-Regular", ui-monospace, Menlo, Consolas, "PingFang SC", "Microsoft YaHei", monospace;
+  font-synthesis-style: none;
+}
+
+.site-header .page-nav .portfolio-language a[lang="zh-CN"] { font-family: "975 Yuan SC", system-ui, sans-serif; }
+
+html[lang="zh-CN"] .brand::after { content: "返回首页"; }
+
+@media (max-width: 640px) {
+  .site-header .page-nav .portfolio-language a { min-height: 29px; }
+}
+
+@media (max-width: 360px) {
+  .site-header:has(.portfolio-language) .page-nav { gap: clamp(6px, 2.4vw, 12px); }
+  .site-header .page-nav .portfolio-language a { min-width: 27px; padding-inline: 3px; }
+}

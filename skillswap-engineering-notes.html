@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Aurora Sun's SkillSwap field notes: mobile design decisions, booking logic, model experiments and dated verification." />
+  <title>SkillSwap — Engineering Notebook · Aurora Sun</title>
+  <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+  <link rel="stylesheet" href="./skillswap-notes.css" />
+  <script src="./skillswap-notes.js" defer></script>
+</head>
+<body class="ss-notebook">
+  <a class="note-skip" href="#notebook">Skip to notebook</a>
+  <header class="note-site-header">
+    <a class="note-back" href="./case-skillswap.html"><span aria-hidden="true">←</span> Back to SkillSwap</a>
+    <a class="note-brand" href="./index.html">aurora sun</a>
+    <a class="note-work" href="./work.html">Selected work <span aria-hidden="true">↗</span></a>
+  </header>
+  <div class="note-reading" aria-hidden="true"><span data-note-progress></span></div>
+  <div class="note-desk">
+    <aside class="note-index" aria-label="Notebook contents">
+      <span class="note-index-title">In this notebook</span>
+      <nav>
+        <a href="#intent" aria-current="location"><span>01</span> Intent &amp; ownership</a>
+        <a href="#logic"><span>02</span> Booking logic</a>
+        <a href="#research"><span>03</span> Research evidence</a>
+        <a href="#tools"><span>04</span> Tools &amp; iterations</a>
+        <a href="#verification"><span>05</span> Verification</a>
+        <a href="#references"><span>06</span> Source ledger</a>
+      </nav>
+      <p>A record of decisions,<br />not just finished screens.</p>
+      <span class="note-index-mark" aria-hidden="true">✳</span>
+    </aside>
+    <main class="note-paper" id="notebook">
+      <div class="note-binding" aria-hidden="true"><i></i><i></i><i></i></div>
+      <header class="note-cover">
+        <div class="note-topline"><span>SkillSwap / Field notes</span><time datetime="2026-11-15">November 15, 2026</time></div>
+        <p class="note-eyebrow">Designing the behavior behind the interface</p>
+        <h1>Engineering<br /><em>notes.</em><svg viewBox="0 0 290 20" aria-hidden="true"><path d="M4 12C67 4 160 3 281 9M27 18C97 10 179 11 253 15" /></svg></h1>
+        <div class="note-intro"><p>Two students can agree to the same session from different screens. Here is how I designed that handoff, what we changed after testing and what I checked in the final browser release.</p><span class="note-hand">Make the next step clear.<br />Keep the previous one safe.</span></div>
+        <div class="note-cover-footer"><span>Aurora Sun · UI/UX design &amp; development</span><span>IXDS 754 · 2026</span></div>
+      </header>
+
+      <section class="note-chapter" id="intent" aria-labelledby="intent-title">
+        <div class="note-chapter-label"><span>01 / Intent &amp; ownership</span><span>Design → implementation</span></div>
+        <h2 id="intent-title">A phone experience,<br /><em>redesigned from the ground up.</em></h2>
+        <p class="note-lead">The team began with hand-drawn, low-fidelity web sketches. Following professor feedback, we shifted to a phone app. I redesigned the complete mobile UI/UX and selected its palette and visual system.</p>
+        <div class="note-with-margin"><div><p>I worked on matching, profiles, the relational model and booking. In the final sprint I made questions and offers discoverable across one to five communities, added an optional photo, tightened the cards and simplified the Communities list.</p><p>Judy Gao implemented contextual conversations and session management. I reviewed and merged that work, then verified the result from two accounts. Judy and Jiumo Li conducted our formative usability sessions.</p></div><aside class="note-margin"><span>One design decision</span><p>A photography student who also knows Figma can now be found through either community.</p></aside></div>
+        <p class="note-ink-line">One person can need help <em>and</em> offer it.</p>
+        <p>A single account can take either role. Each request records who asked for help, who offered it and which published question it concerns.</p>
+        <div class="note-page-end"><span>Start with the relationship.</span><span>01</span></div>
+      </section>
+
+      <section class="note-chapter" id="logic" aria-labelledby="logic-title">
+        <div class="note-chapter-label"><span>02 / Booking logic</span><span>Behavior before decoration</span></div>
+        <h2 id="logic-title">A request is a question.<br /><em>Acceptance is a commitment.</em></h2>
+        <p>A pending request leaves both calendars free. When the helper accepts, the server checks both calendars and reserves the time.</p>
+        <ol class="note-state-path" aria-label="Booking lifecycle"><li><span>01</span><strong>Pending</strong><small>Waiting for the helper</small></li><li><span>02</span><strong>Confirmed</strong><small>Both calendars checked</small></li><li><span>03</span><strong>Cancelled</strong><small>Time released, history kept</small></li></ol>
+        <div class="note-with-margin"><div><h3>Check again at acceptance.</h3><p>Two pending requests may appear feasible. At acceptance, the server rechecks confirmed sessions for <strong>both people, in either role</strong>. An overlap blocks confirmation. Cancellation releases that interval.</p></div><aside class="note-margin"><span>The important edge case</span><p>A helper in one session may be the requester in another. The calendar belongs to the person.</p></aside></div>
+        <figure class="note-code">
+          <figcaption><span>Acceptance sequence</span><span>Explanatory pseudocode</span></figcaption>
+          <pre><code><span class="note-code-comment">// One decision, one transaction</span>
+begin transaction
+  lock both participant identities in fixed order
+  verify helper + pending request
+  recheck both calendars for confirmed overlaps
+  accept request + create session atomically
+commit</code></pre>
+          <p>The sequence condenses the acceptance transaction. Production-scale load testing remains open.</p>
+        </figure>
+        <div class="note-rules">
+          <details open><summary><span>01</span> Preserve what was agreed</summary><div><p>A request references a published question revision and captures reviewed time, duration and price. Editing availability retires obsolete active slots while preserving historical versions and earlier booking terms.</p></div></details>
+          <details><summary><span>02</span> Change a pending request safely</summary><div><p>A revision withdraws the old request and creates a linked pending replacement in one transaction. If the replacement fails, the original stays pending. New terms require a fresh helper decision.</p></div></details>
+          <details><summary><span>03</span> Relax preferences with explicit consent</summary><div><p>Matching considers community, skills, duration, format, budget and the full time window. Same-skill alternatives can explain mismatches. Adjustable preferences require request-level consent; ownership, scope, current revision, supported terms, server-derived price and confirmed-session conflicts remain enforced.</p></div></details>
+          <details><summary><span>04</span> Make retries harmless and access intentional</summary><div><p>Stable retry keys distinguish a repeated submission from changed intent. The server validates the reviewed price against the offer. Authorized actors alone can edit, decide or cancel; private booking details and messages are restricted to participants.</p></div></details>
+          <details><summary><span>05</span> Keep a time change in the same conversation</summary><div><p>Peers can contact each other about a question or offer before booking. Once a session is confirmed, either participant can propose a new time. The existing time stays in place until the other person agrees. The conversation keeps the proposal, response and booking events together.</p></div></details>
+        </div>
+        <p><strong>Follow one booking through the data.</strong> Community tags connect students to an offer. A request pins the version of the question and the terms both peers reviewed. The confirmed session, its events and the two-person thread carry that context forward.</p>
+        <figure class="note-erd"><a href="./assets/skillswap/schema9-erd.svg" target="_blank" rel="noreferrer"><img src="./assets/skillswap/schema9-erd.svg" alt="Schema 9 relationship map showing how accounts, community tags, booking requests, sessions and conversations connect" loading="lazy" width="1235" height="1071" /></a><figcaption><span>Release database · Schema 9 · November 15</span><span>27 application tables · 180 columns · 49 foreign keys</span></figcaption></figure>
+        <p class="note-source"><a href="./assets/skillswap/schema9-erd.svg" target="_blank" rel="noreferrer">Open the full-size release diagram ↗</a> · <a href="./assets/skillswap/historical-core-erd.svg" target="_blank" rel="noreferrer">Compare the October 18 model ↗</a></p>
+        <div class="note-page-end"><span>Preserve the promise, not just the latest form.</span><span>02</span></div>
+      </section>
+
+      <section class="note-chapter" id="research" aria-labelledby="research-title">
+<div class="note-chapter-label"><span>03 / Human + AI-assisted testing</span><span>October–November 2026</span></div>
+        <h2 id="research-title">A passing check is not<br /><em>an effortless experience.</em></h2>
+        <p class="note-lead">We compared real participant observations with AI-assisted browser checks and a local-model pilot. The difference changed what we prioritized: a working booking engine still needed clearer discovery, terms and recovery.</p>
+        <div class="note-evidence-pair">
+          <article><span class="note-label">Three formative human sessions</span><h3>Where people hesitated.</h3><p>The October 26 session covered A–B with moderator help. The October 31 session attempted A–F, with overlapping task boundaries and an inconclusive conflict fixture. In the later hosted follow-up, a student found a skill swap and sent a request, then edited their question when the task called for changing the pending booking. That distinction informed our revised activity routes.</p><p><strong>What it revealed:</strong> discoverability and interpretation that a script with known routes could bypass.</p></article>
+          <article><span class="note-label">AI-assisted functional evidence · F01</span><h3>What the system saved.</h3><p>The October 31 Playwright/Chromium walkthrough reported six scoped functional checks passing: availability, reviewed booking differences, time/status display, pending revision, helper acceptance and conflict recovery.</p><p><strong>What it revealed:</strong> persisted records and protected booking rules, plus a duplicate conflict message. It did not measure independent user success.</p></article>
+        </div>
+        <div class="note-comparison-ledger" aria-label="Human and automated evidence comparison">
+          <div class="note-compare-head"><span>Question</span><span>Human observation</span><span>Automated check</span></div>
+          <article><h3>Can you find the next step?</h3><p>Owned activity and public previews were difficult to locate.</p><p>Known selectors and routes reached the target screens.</p></article>
+          <article><h3>Do the terms make sense?</h3><p>Rate, duration, total and request stages needed clearer hierarchy.</p><p>Reviewed differences and status labels were present and saved.</p></article>
+          <article><h3>Can you recover safely?</h3><p>Current requests and older history could be hard to distinguish.</p><p>Replacement links persisted; overlap rejection preserved the reservation.</p></article>
+        </div>
+        <div class="note-phone-pair"><figure><span class="note-label">Before · Current and replaced mixed together</span><div class="note-phone"><div class="note-phone-screen" aria-label="Historical request list before the repair"><img src="./assets/skillswap/capture-2026-11-13/history-before.jpg" alt="Earlier requests list gives Pending and Replaced records similar prominence" loading="lazy" width="440" height="956" /></div></div></figure><figure><span class="note-label">After · Current first, history on demand</span><div class="note-phone"><div class="note-phone-screen" aria-label="Historical request list after the repair"><img src="./assets/skillswap/capture-2026-11-13/history-after.jpg" alt="Revised request list shows Waiting for reply and a collapsed History section" loading="lazy" width="440" height="956" /></div></div></figure></div>
+        <p class="note-source">Historical October 31 build → repair snapshot. Re-captured November 13 with matching fictional fixtures at the same phone viewport. These technical reproductions are separate from participant-test evidence and the latest hosted release.</p>
+        <p class="note-annotation">A test script knew which screen to open. The student had to decide which record to change.</p>
+        <h3>Turn evidence into a design decision.</h3>
+        <ol class="note-steps"><li><span>01</span><div><h3>Expose owned activity.</h3><p>Make questions, offers and current requests easier to reach; preserve public-preview access.</p></div></li><li><span>02</span><div><h3>Separate present from history.</h3><p>Use Pending, Confirmed and expandable History groups without deleting earlier terms or decisions.</p></div></li><li><span>03</span><div><h3>Make review and recovery explicit.</h3><p>Show duration, rate and total together, preserve drafts, and give users a reachable way to resume. Technical regression and a later human retest answer different questions.</p></div></li></ol>
+        <details class="note-limitations"><summary>Read the research limits <span aria-hidden="true">+</span></summary><div><ul><li>J01 and J02 used different builds and task coverage. Assistance, unclear scales and missing timings prevent a pooled unaided-success rate or speed comparison.</li><li>F01 used prepared records for D/E/F, rather than one uninterrupted booking lifecycle. Its report was published; raw supporting artifacts were still upload-pending in the reviewed snapshot.</li><li>Maya, Ethan, Lina, Alex and Samantha informed analysis. They were five persona lenses, not five executed simulated-user sessions.</li><li>The unsuccessful M01 local-model pilot supplies method limitations, not product task failures. No completed MatrAIx session was established in the located records.</li><li>A later November 1 supplement documents J03, a third partial, assisted human session. Its question-preference edit is not evidence of Pending-booking rescheduling; A/E/F were not documented. No raw participant identities, quotes or recordings are published here.</li></ul></div></details>
+        <div class="note-page-end"><span>Observation first. Interpretation second.</span><span>03</span></div>
+      </section>
+
+      <section class="note-chapter" id="tools" aria-labelledby="tools-title">
+<div class="note-chapter-label"><span>04 / Tools &amp; iteration trail</span><span>Design → code → review</span></div>
+        <h2 id="tools-title">Not just the interface.<br /><em>The work behind it.</em></h2>
+        <p class="note-lead">Figma shaped the mobile visual system. React Native, Expo, Expo Router and TypeScript connected the screens; the browser delivery uses React Native for Web. A Node HTTP API and relational persistence support shared records and booking decisions.</p>
+        <h3>Explore a local model, then test the connection.</h3>
+        <p>I configured LM Studio with Gemma 4 E4B and a local API, alongside Docker Desktop. The October 31 record verifies model listing, text responses, structured tool calls, argument handling, tool-result responses and Docker-to-host API connectivity.</p>
+        <figure class="note-photo"><a href="./assets/skillswap/lmstudio-local-api.jpg" target="_blank" rel="noreferrer"><img src="./assets/skillswap/lmstudio-local-api.jpg" alt="LM Studio showing the local Gemma model ready and the API server running" loading="lazy" width="2400" height="1520" /></a><figcaption><span>LM Studio · Local API setup, October 31</span><span>Recorded setup, not a completed persona study. Open image ↗</span></figcaption></figure>
+        <div class="note-with-margin"><div><h3>A successful API call was one gate.</h3><p>The host survey adapter rejected its <code>json_object</code> response format with HTTP 400. Browser-agent operation was a separate path that still needed verification. I kept the successful connectivity checks and the incomplete simulation distinct.</p><p>The API stayed on localhost. No paid cloud key or participant data is exposed in this public record.</p></div><aside class="note-margin"><span>Lesson from the pilot</span><p>“Model ready” does not mean “user study completed.”</p></aside></div>
+        <details class="note-limitations"><summary>Inspect the Docker setup capture <span aria-hidden="true">+</span></summary><div><figure class="note-photo"><a href="./assets/skillswap/docker-local-engine.jpg" target="_blank" rel="noreferrer"><img src="./assets/skillswap/docker-local-engine.jpg" alt="Docker Desktop with the local engine running" loading="lazy" width="2540" height="1440" /></a><figcaption><span>Docker Desktop · October 31</span><span>The image shows engine status; the separate logs verify container/API connectivity.</span></figcaption></figure></div></details>
+        <h3>Make each revision reviewable.</h3>
+        <p>I used GitHub Desktop to inspect changes, follow branches and merges, and keep code revisions connected to test evidence. Teamwork organized sprint tasks; Codex assisted development and review. Recorded requirements and checks determined what could be claimed.</p>
+        <figure class="note-photo"><a href="./assets/skillswap/github-desktop-integration.jpg" target="_blank" rel="noreferrer"><img src="./assets/skillswap/github-desktop-integration.jpg" alt="GitHub Desktop history showing the PR 10 merge and earlier mobile UI and booking revisions" loading="lazy" width="2138" height="1438" /></a><figcaption><span>Integration history · PR #10 merge</span><span>Mobile UI and booking work in the source history. Open image ↗</span></figcaption></figure>
+        <figure class="note-photo"><a href="./assets/skillswap/github-desktop-review.jpg" target="_blank" rel="noreferrer"><img src="./assets/skillswap/github-desktop-review.jpg" alt="GitHub Desktop showing Aurora's November 1 review branch and evidence handoff commit" loading="lazy" width="2138" height="1438" /></a><figcaption><span>Review &amp; handoff · November 1</span><span>Separate review-branch evidence, not final release approval. Open image ↗</span></figcaption></figure>
+        <ol class="note-steps"><li><span>01</span><div><h3>Web concept → mobile system</h3><p>Teammates’ paper sketches established the early web concept. After professor feedback, I redesigned the mobile UI and chose its colors.</p></div></li><li><span>02</span><div><h3>Mobile Alpha → recoverable booking</h3><p>Availability versions, explicit preference consent and transactional pending replacement connected interface choices to reliable data.</p></div></li><li><span>03</span><div><h3>Human findings → Beta revisions</h3><p>Activity access, review hierarchy and request-history grouping evolved through findings, team feedback and separate regression checks.</p></div></li></ol>
+        <p>The final browser client talks to a Node.js API backed by PostgreSQL on Render. The local review package runs on Node.js 24 with PGlite. Each fresh launch seeds a fictional dataset so an evaluator can repeat the same two-account flow.</p>
+        <div class="note-page-end"><span>A tool is part of the process, not proof of the outcome.</span><span>04</span></div>
+      </section>
+
+      <section class="note-chapter" id="verification" aria-labelledby="verification-title">
+        <div class="note-chapter-label"><span>05 / Verification</span><span>Dated records, bounded claims</span></div>
+        <h2 id="verification-title">Test the rules.<br /><em>Record the limits.</em></h2>
+        <p class="note-lead">On November 15, I followed a single 30-minute skill swap from discovery to a saved conversation. Two isolated browser sessions let me check exactly what the requester and helper each saw.</p>
+        <div class="note-verification-ledger">
+          <article><div class="note-entry-date"><time datetime="2026-11-15">Nov 15</time><span>Final browser release</span></div><div><div class="note-counts"><span><strong>158</strong> of 158 frontend/source checks</span><span><strong>37</strong> of 37 backend checks</span></div><p>TypeScript passed. On Render and in a freshly unpacked local build, a second shared community tag surfaced the helper. The request stayed Pending until acceptance. Both people saw Confirmed and both messages after a reload.</p><p class="note-source">Schema 9 · Merged commit <code>1edd3c9</code> · Controlled fictional accounts</p></div></article>
+          <article><div class="note-entry-date"><time datetime="2026-10-18">Oct 18</time><span>Local integration revision</span></div><div><div class="note-counts"><span><strong>121</strong> source tests</span><span><strong>14</strong> HTTP / database groups</span></div><p>Passing records also include TypeScript checks and web, iOS and Android JavaScript exports. Two-account browser walkthroughs covered availability, explicit consent, pending replacement, helper-only acceptance, history and persistence after restart.</p><p class="note-source">Revision <code>5c19efb</code> · PR #10</p></div></article>
+          <article><div class="note-entry-date"><time datetime="2026-11-01">Nov 01</time><span>Hosted Beta review</span></div><div><div class="note-counts"><span><strong>148</strong> source tests</span><span><strong>27</strong> HTTP / PGlite groups</span></div><p>Recorded as passing alongside TypeScript checks. The hosted browser review checked publication and reload, revised requests, two-account acceptance, confirmation and two-way messages.</p><p class="note-source">Reviewed source <code>c08a253</code> · Evidence <code>dfaf1fd</code></p></div></article>
+        </div>
+        <div class="note-with-margin"><div><h3>Preserve existing bookings during an upgrade.</h3><p>I rehearsed PostgreSQL 16 from schema 7 to 9 and PGlite from 8 to 9 with existing data. Both preserved active and cancelled booking IDs, agreed terms, sessions and a saved conversation.</p></div><aside class="note-margin"><span>Why this mattered</span><p>A student returning after an update should see the time their peer already accepted.</p></aside></div>
+        <h3>Check the entry screens at three widths.</h3><p>Guest profile, sign-in and create-account views fit at 320, 390 and 1280 CSS pixels. All nine screen-and-width combinations fit without horizontal scrolling. Tab and Enter reached the account controls, with visible focus on the inspected targets. White text on the clay button measured 5.53:1.</p>
+        <details class="note-limitations"><summary>Open release questions <span aria-hidden="true">+</span></summary><div><ul><li>A fresh participant study of the revised release remains open. Our November 15 runs used prepared accounts in Chromium.</li><li>Physical iOS and Android, Windows launch, full keyboard booking, screen readers, zoom and other browser engines still need verification.</li><li>The free hosted service can take time to wake. Concurrent traffic at production scale remains unmeasured.</li><li>Payment collection, built-in calls and push notifications remain outside the course release.</li></ul></div></details>
+        <div class="note-page-end"><span>Make the evidence useful by keeping it specific.</span><span>05</span></div>
+      </section>
+
+      <section class="note-chapter note-references" id="references" aria-labelledby="references-title">
+        <div class="note-chapter-label"><span>06 / Source ledger</span><span>Read with context</span></div>
+        <h2 id="references-title">Behind the notes.</h2>
+        <p>The November 15 release record identifies the final build. The earlier entries explain how the booking rules and interface evolved.</p>
+        <dl class="note-source-list">
+          <div><dt>Final browser release</dt><dd><code>1edd3c9ab59ba6ff81f8dda0bbe938807340da9b</code><span>November 15 · PRs #15 and #16 · Schema 9 · <a href="./assets/evidence/skillswap-checks.txt">Dated QA record</a> · <a href="./assets/skillswap/schema9-erd.svg">Full database diagram</a></span></dd></div>
+          <div><dt>Mobile revision, profiles &amp; core ERD</dt><dd><code>8c364441704e110ddeb678ca781b0395d5139860</code></dd></div>
+          <div><dt>Availability, consent &amp; pending revision</dt><dd><code>5c19efb956064a7f328d1a011f0dc8b7a80cf7d5</code><span><code>docs/backend/integration.md</code> and <code>docs/sprint-3/verification.md</code> at the October revision.</span></dd></div>
+          <div><dt>November 1 hosted review</dt><dd><code>dfaf1fdffb6a9b14234955741d327290b3c5dac1</code><span><code>docs/sprint-3/aurora-hosted-beta-review-2026-11-01.md</code></span></dd></div>
+          <div><dt>Human / functional comparison</dt><dd><code>docs/sprint-3/session-1-judy-AB-report.md</code><span><code>session-2-judy-AF-report.md</code> · <code>functional-verification-001/REPORT.md</code> · <code>consolidated-findings-matrix.md</code>, reviewed November 1.</span></dd></div>
+          <div><dt>Local-model setup</dt><dd>October 31 setup logs record the local Gemma model, structured tool calls and the adapter error. The final Process Book records three formative human sessions and an incomplete MatrAIx pilot.</dd></div>
+          <div><dt>Design &amp; media attribution</dt><dd>I designed the mobile UI and palette, wrote the Vision Video script and captured the six release walkthrough screens. My teammates supplied the original web sketches. Jiumo Li recorded the first Maya/Alex sequence and shaped the rough cut and sound. Judy Gao recorded additional app footage, narrated and edited the final film.</dd></div>
+        </dl>
+        <p class="note-privacy">This is a public, edited summary. Account credentials, participant identities and private participant records are excluded.</p>
+        <div class="note-end-links"><a href="./case-skillswap.html">Return to the case study <span aria-hidden="true">↗</span></a><a href="./assets/skillswap/engineering-notes.txt" download>Download text reference <span aria-hidden="true">↓</span></a></div>
+        <div class="note-page-end"><span>Keep learning. Keep the trail.</span><span>06</span></div>
+      </section>
+    </main>
+  </div>
+  <footer class="note-site-footer"><a href="./index.html">aurora sun</a><span>SkillSwap · Design decisions &amp; engineering evidence</span><a href="#notebook">Back to the first page ↑</a></footer>
+</body>
+</html>

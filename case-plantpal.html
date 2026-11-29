@@ -1,0 +1,910 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlantPal - Aurora Sun</title>
+    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./related-projects.css" />
+  <link rel="alternate" hreflang="en" href="./case-plantpal.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./case-plantpal-zh.html" />
+    <link rel="stylesheet" href="./portfolio-language.css" />
+    <script src="./portfolio-language.js" defer></script>
+  </head>
+  <body class="content-page case-page plantpal-case">
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="header-back-link" href="./work.html#plantpal" data-cursor="back to work">Back</a>
+      <a class="brand" href="./index.html">aurora sun</a>
+      <nav class="page-nav" aria-label="Main navigation">
+        <a href="./index.html">home</a>
+        <a href="./work.html" aria-current="page">work</a>
+        <a href="./playground.html">playground</a>
+        <a href="./about.html">about</a>
+      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="overview problem research design impact related-projects-title">
+    <a href="./case-plantpal.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
+    <a href="./case-plantpal-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
+  </span></nav>
+    </header>
+
+    <nav class="case-rail" aria-label="PlantPal case navigation">
+      <a class="active" href="#overview" data-case-link="overview" data-cursor="Overview" data-label="Overview" aria-label="Overview"><span></span></a>
+      <a href="#problem" data-case-link="problem" data-cursor="Problem" data-label="Problem" aria-label="Problem"><span></span></a>
+      <a href="#research" data-case-link="research" data-cursor="Research" data-label="Research" aria-label="Research"><span></span></a>
+      <a href="#design" data-case-link="design" data-cursor="Design" data-label="Design" aria-label="Design"><span></span></a>
+      <a href="#impact" data-case-link="impact" data-cursor="Impact" data-label="Impact" aria-label="Impact"><span></span></a>
+    </nav>
+
+    <main class="case-shell plantpal-shell">
+      <section id="overview" class="case-section case-hero plantpal-cover" data-case-section="overview">
+        <a class="back-link" href="./work.html#plantpal" data-cursor="back to work">Back</a>
+        <div class="plantpal-cover-copy">
+          <p class="kicker">AI Product Design - UX Research - Interaction Design</p>
+          <h1><span class="case-project-name plantpal-project-name">PlantPal</span> turns fragmented plant care into one focused AI ecosystem.</h1>
+          <p class="case-lead">
+            A published mobile web app that combines <strong>AI identification</strong>,
+            saved watering reminders, and a private photo journal without registration.
+          </p>
+        </div>
+        <dl class="case-meta-grid" aria-label="PlantPal project details">
+          <div>
+            <dt>Role</dt>
+            <dd>Product Designer</dd>
+          </div>
+          <div>
+            <dt>Scope</dt>
+            <dd>Research, UX, UI, AI Flow</dd>
+          </div>
+          <div>
+            <dt>Team</dt>
+            <dd>Individual Project</dd>
+          </div>
+          <div>
+            <dt>Tools</dt>
+            <dd>Framer, OpenAI, Supabase</dd>
+          </div>
+          <div>
+            <dt>Timeline</dt>
+            <dd>8 Weeks</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="case-section plantpal-overview-lab" data-case-section="overview">
+        <div class="project-video-placeholder project-phone-demo hover-module" data-cursor="screen tour" aria-label="PlantPal current mobile screenshot tour">
+          <div class="phone-shell overview-phone-shell" aria-label="November 2026 PlantPal mobile screens">
+            <video src="./assets/plantpal-current/screen-tour.mp4" autoplay muted loop playsinline preload="auto" data-autoplay></video>
+          </div>
+        </div>
+        <div class="plantpal-overview-copy">
+          <p class="kicker">Overview</p>
+          <div class="overview-text-grid">
+            <article>
+              <h2>The Context</h2>
+              <p>
+                People buy plants because they want their homes to feel more alive,
+                natural, and personal. But care quickly becomes a repeating cycle:
+                they get busy, forget watering or light needs, watch plants decline,
+                then buy another plant and start over.
+              </p>
+              <p>
+                PlantPal breaks that loop by turning identification, reminders, and
+                growth tracking into one care system that supports motivation after
+                the purchase moment fades.
+              </p>
+            </article>
+            <article>
+              <h2>What I Did</h2>
+              <p>
+                I conducted generative research with <strong>6 plant enthusiasts</strong> to
+                uncover the "tool fatigue" phenomenon. I designed a streamlined UX that
+                consolidated 3 separate use-cases into one app.
+              </p>
+              <p>
+                Going beyond static mockups, I connected the
+                <strong>OpenAI API</strong> through Supabase to identify photos, save plants,
+                record watering, and keep private multi-photo journals.
+              </p>
+              <a class="button-link" href="https://grounded-stack-321448.framer.app/" target="_blank" rel="noopener noreferrer">Try PlantPal</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="problem" class="case-section problem-studio-section" data-case-section="problem">
+        <div class="case-section-title">
+          <p class="kicker">Problem</p>
+          <h2>People want healthy plants, but busy routines make care easy to forget and hard to sustain.</h2>
+        </div>
+      </section>
+
+      <section id="research" class="case-section plantpal-research-editorial" data-case-section="research">
+        <div class="research-editorial-wrap reveal">
+          <div class="research-hero-grid">
+            <div class="research-headline">
+              <p class="kicker research-eyebrow">Research</p>
+              <h2>Plant care<br />isn’t difficult.<br />It’s <span class="research-accent">fragmented</span>.</h2>
+              <p class="research-intro">Plant owners rely on multiple disconnected tools for everyday care.</p>
+            </div>
+            <div class="research-fragment-map" aria-label="Fragmented plant care tools">
+              <div class="fragment-plant-core">
+                <svg class="fragment-plant-svg" viewBox="0 0 180 180" role="img" aria-label="Indoor potted plant">
+                  <ellipse cx="90" cy="160" rx="38" ry="8" fill="rgba(23, 23, 29, 0.08)" />
+                  <path d="M62 91h56l-8 58H70Z" fill="#f7f5ef" stroke="#d8d8cf" stroke-width="2" />
+                  <path d="M75 98h30M78 115h24M82 132h17" stroke="#d0d0c8" stroke-width="1.5" stroke-linecap="round" opacity=".8" />
+                  <path d="M90 96c-2-24-2-48 0-72" stroke="#497a52" stroke-width="5" stroke-linecap="round" />
+                  <path d="M88 57C67 39 54 35 44 39c5 18 19 29 42 26Z" fill="#5d9367" stroke="#3f704a" stroke-width="3" />
+                  <path d="M94 56c18-20 34-28 48-23-2 19-16 32-46 32Z" fill="#6aa173" stroke="#3f704a" stroke-width="3" />
+                  <path d="M89 35C72 19 60 16 50 20c4 17 16 25 38 23Z" fill="#6ea677" stroke="#3f704a" stroke-width="3" />
+                  <path d="M93 34c16-18 30-24 43-20-1 17-14 27-41 28Z" fill="#5f9669" stroke="#3f704a" stroke-width="3" />
+                  <path d="M88 78c-20-12-36-12-48-4 9 15 25 20 48 12Z" fill="#78ad80" stroke="#3f704a" stroke-width="3" />
+                  <path d="M96 80c20-14 39-15 51-7-8 16-26 22-51 15Z" fill="#689d72" stroke="#3f704a" stroke-width="3" />
+                </svg>
+              </div>
+              <span class="fragment-node search">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 5 5"></path></svg>
+                Search
+              </span>
+              <span class="fragment-node reminders">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
+                Reminders
+              </span>
+              <span class="fragment-node notes">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"></path><path d="M15 3v5h5"></path><path d="M10 13h6"></path><path d="M10 17h4"></path></svg>
+                Notes
+              </span>
+              <span class="fragment-node calendar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M8 3v4"></path><path d="M16 3v4"></path><path d="M4 10h16"></path></svg>
+                Calendar
+              </span>
+              <span class="fragment-line vertical"></span>
+              <span class="fragment-line horizontal"></span>
+              <div class="fragment-hand-note" aria-label="Everyday care is scattered across disconnected tools">
+                <span>Everyday care<br />is scattered<br />across disconnected<br />tools.</span>
+                <svg viewBox="0 0 82 72" aria-hidden="true">
+                  <path d="M72 4c-2 28-14 48-48 54"></path>
+                  <path d="M27 46 12 60l19 4"></path>
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          <div class="research-stat-strip" aria-label="PlantPal design priorities">
+            <article>
+              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21c8-1 14-7 15-15-8 1-14 7-15 15Z"></path><path d="M5 21 20 6"></path></svg></span>
+              <div>
+                <strong>Care</strong>
+                <span>Connected Support</span>
+                <p>Design priority: bring identification and everyday care into one flow.</p>
+              </div>
+            </article>
+            <article>
+              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2"></path><circle cx="12" cy="8" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 4.13a4 4 0 0 1 0 7.75"></path></svg></span>
+              <div>
+                <strong>Routine</strong>
+                <span>Plant Care Habits</span>
+                <p>Design priority: make recurring care easier to remember.</p>
+              </div>
+            </article>
+            <article>
+              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"></path></svg></span>
+              <div>
+                <strong>Context</strong>
+                <span>Care Guidance</span>
+                <p>Design priority: keep guidance connected to each saved plant.</p>
+              </div>
+            </article>
+            <article>
+              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2"></path><circle cx="12" cy="8" r="4"></circle><path d="M4 17a4 4 0 0 1 4-4"></path><path d="M20 17a4 4 0 0 0-4-4"></path></svg></span>
+              <div>
+                <strong>Focus</strong>
+                <span>Process Book Feedback</span>
+                <p>Simpler navigation and fewer distractions. <a href="./assets/evidence/project-sources.txt">Source: process book, slide 10.</a></p>
+              </div>
+            </article>
+          </div>
+
+          <div class="research-heard-block" aria-label="Illustrative care scenarios">
+            <p class="research-heard-label">Illustrative Scenarios · Not verbatim interview transcripts</p>
+            <div class="research-heard-grid quote-only">
+              <div class="research-quote-row">
+                <article>
+                  <img src="./assets/shop-participants/jia-chen.jpg" alt="Illustrative student persona portrait" />
+                  <div>
+                    <span>Student</span>
+                    <blockquote>"I never know when to water."</blockquote>
+                  </div>
+                </article>
+                <article>
+                  <img src="./assets/shop-participants/marcus-reed.jpg" alt="Illustrative office worker persona portrait" />
+                  <div>
+                    <span>Office Worker</span>
+                    <blockquote>"I use Notes, Google, and reminders."</blockquote>
+                  </div>
+                </article>
+                <article>
+                  <img src="./assets/shop-participants/anaya-patel.jpg" alt="Illustrative beginner persona portrait" />
+                  <div>
+                    <span>Beginner</span>
+                    <blockquote>"I forgot what plant this is."</blockquote>
+                  </div>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <div class="problem-studio-section research-followup-block">
+            <div class="interview-chat-stage reveal" data-chat-stage>
+              <div class="chat-question-label" aria-live="polite">
+                <span data-chat-question-number>Q1</span>
+                <strong data-chat-question-text>What's your biggest challenge when caring for plants?</strong>
+              </div>
+              <div class="chat-question-tabs" aria-label="Interview question selector">
+                <button class="active" type="button" data-chat-tab="0" data-question="What's your biggest challenge when caring for plants?">Q1</button>
+                <button type="button" data-chat-tab="1" data-question="How do you currently manage plant care tasks?">Q2</button>
+                <button type="button" data-chat-tab="2" data-question="Where does the process break down most often?">Q3</button>
+              </div>
+              <article class="chat-thread active" data-chat-thread="0">
+                <div class="chat-bubble question aurora-bubble">What's your biggest challenge when caring for plants?<span>Me</span></div>
+                <div class="chat-bubble answer sarah-bubble">I like having plants at home, but I get busy and forget until the leaves start looking bad.<span>Sarah, Marketing Manager, 28</span></div>
+                <div class="chat-bubble answer alt alex-bubble">I want my plants to thrive, but the care habits are hard to maintain once the excitement of buying them fades.<span>Alex, Graduate Student, 24</span></div>
+              </article>
+              <article class="chat-thread" data-chat-thread="1">
+                <div class="chat-bubble question aurora-bubble">How do you currently manage plant care tasks?<span>Me</span></div>
+                <div class="chat-bubble answer sarah-bubble">I set random alarms like "Plant 1" and "Plant 2," then ignore them when work gets busy.<span>Sarah, Marketing Manager, 28</span></div>
+                <div class="chat-bubble answer alt alex-bubble">I take notes and photos, but there is no simple loop that keeps me motivated to check back in.<span>Alex, Graduate Student, 24</span></div>
+              </article>
+              <article class="chat-thread" data-chat-thread="2">
+                <div class="chat-bubble question aurora-bubble">Where does the process break down most often?<span>Me</span></div>
+                <div class="chat-bubble answer sarah-bubble">I buy plants to make my apartment feel nicer, then forget the care routine and end up replacing them.<span>Sarah, Marketing Manager, 28</span></div>
+                <div class="chat-bubble answer alt alex-bubble">When a plant declines, I usually realize too late. I need earlier nudges and visible progress.<span>Alex, Graduate Student, 24</span></div>
+              </article>
+              <div class="chat-people" aria-hidden="true">
+                <div class="chat-person alex-person">
+                  <img src="./assets/chat-characters/alex.png" alt="" />
+                  <span>Alex</span>
+                </div>
+                <div class="chat-person sarah-person">
+                  <img src="./assets/chat-characters/sarah.png" alt="" />
+                  <span>Sarah</span>
+                </div>
+                <div class="chat-person aurora-person interviewer">
+                  <img src="./assets/chat-characters/aurora.png" alt="" />
+                  <span>Me</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="case-section-title persona-derived-title">
+              <p class="kicker">Persona</p>
+              <h2>Two illustrative personas frame the care challenges.</h2>
+              <p>
+                Alex and Sarah are design personas, not verified interview participants. Their profiles and the dialogue above illustrate
+                care scenarios: forgetting routines, losing plant context, and needing clearer follow-through.
+              </p>
+            </div>
+            <div class="problem-persona-row reveal" aria-label="PlantPal user personas">
+              <img class="persona-duo-art" src="./assets/chat-characters/persona-duo.png" alt="Alex and Sarah illustrated user personas" />
+              <article class="problem-persona-copy alex-copy">
+                <p class="kicker">Alex</p>
+                <h3>Graduate Student, 24</h3>
+                <ul>
+                  <li>Owns 15+ plants at home</li>
+                  <li>Loves collecting rare species</li>
+                  <li>Documents growth with photos</li>
+                  <li>Needs motivation to keep long-term care consistent</li>
+                </ul>
+                <blockquote>"I love collecting plants, but keeping up with each one's care needs becomes overwhelming."</blockquote>
+              </article>
+              <article class="problem-persona-copy sarah-copy">
+                <p class="kicker">Sarah</p>
+                <h3>Marketing Manager, 28</h3>
+                <ul>
+                  <li>Works 50+ hours per week</li>
+                  <li>Wants her apartment to feel more alive</li>
+                  <li>Has killed 3 plants in 6 months</li>
+                  <li>Struggles to remember watering schedules</li>
+                </ul>
+                <blockquote>"I love the idea of plants, but I just can't keep them alive with my schedule."</blockquote>
+              </article>
+            </div>
+
+            <div class="pain-summary-block">
+              <div class="case-section-title">
+                <p class="kicker">Pain Points</p>
+                <h2>The story was a care cycle: desire, forgetfulness, plant decline, then replacement.</h2>
+              </div>
+              <div class="pain-point-image-wrap reveal hover-module" data-cursor="pain points" aria-label="Five PlantPal pain points">
+                <img src="./assets/plantpal-pain-points.png" alt="Five PlantPal pain points: identification friction, watering chaos, growth tracking gaps, no central care hub, and manual setup fatigue" />
+              </div>
+            </div>
+
+            <aside class="research-insight-card insight-after-pain">
+              <span>Insight</span>
+              <p>People wanted to care for their plants, but the care loop broke after the purchase moment: plant identity, reminders, daily actions, and growth records lived in separate places.</p>
+              <strong>They needed one simple ecosystem that kept care moving.</strong>
+            </aside>
+          </div>
+
+          <div class="research-conclusion-box">
+            <p class="kicker research-root-label">The Root Cause</p>
+            <h3>Extreme <span class="research-data">tool fragmentation</span>.</h3>
+            <p>
+              Users were not lacking motivation. They lacked <span class="research-accent">one connected system</span> that could move from
+              <span class="research-accent">plant identification</span> to care guidance, reminders, and growth records.
+            </p>
+            <div class="research-tags" aria-label="Core PlantPal capabilities">
+              <span>AI Identification</span>
+              <span>Smart Reminders</span>
+              <span>Growth Journal</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="design" class="case-section" data-case-section="design">
+        <div class="case-section-title">
+          <p class="kicker">Design Goal</p>
+          <h2>Design and build a mobile-only AI care workflow, not just another chatbot.</h2>
+          <p>
+            PlantPal uses a photo as the entry point, then connects the result to a saved plant profile.
+            In-app watering reminders, collection management, and photo memories keep the care workflow together.
+          </p>
+          <p>
+            The product is mobile-only: users photograph plants, check care reminders, and write journals near the plant.
+            A private guest session removes registration; records remain tied to that browser.
+          </p>
+        </div>
+        <div class="ai-flow-panel" aria-label="AI-powered PlantPal care flow">
+          <div class="ai-flow-copy">
+            <p class="kicker">AI-powered Care Flow</p>
+            <h3>Identification becomes the trigger.</h3>
+            <ul class="insight-checklist">
+              <li>AI identifies the plant from a mobile photo.</li>
+              <li>Users review the result and save it to their private Garden.</li>
+              <li>Reminders, garden management, and journal records keep the workflow active after the scan.</li>
+            </ul>
+          </div>
+          <div class="ai-flow-steps">
+            <article>
+              <img src="./assets/plantpal-current/identify.png" alt="PlantPal photo upload without registration" />
+              <span>01</span>
+              <strong>Take photo</strong>
+            </article>
+            <article>
+              <img src="./assets/plantpal-current/identify-result.png" alt="Real OpenAI identification result saved to Garden" />
+              <span>02</span>
+              <strong>Identify</strong>
+            </article>
+            <article>
+              <img src="./assets/plantpal-current/watering.png" alt="PlantPal live watering reminders and care progress" />
+              <span>03</span>
+              <strong>Schedule</strong>
+            </article>
+            <article>
+              <img src="./assets/plantpal-current/garden.png" alt="PlantPal Garden with six saved demonstration plants" />
+              <span>04</span>
+              <strong>Manage</strong>
+            </article>
+          </div>
+        </div>
+        <div class="ai-before-after-grid reveal" aria-label="Before and after care workflow comparison">
+          <article>
+            <p class="kicker">Before</p>
+            <h3>Manual care setup</h3>
+            <div class="workflow-line">
+              <span>Search Google</span>
+              <span>Compare images</span>
+              <span>Read care guide</span>
+              <span>Record manually</span>
+            </div>
+            <ul class="insight-checklist">
+              <li>Multiple apps</li>
+              <li>Manual work</li>
+              <li>High cognitive load</li>
+            </ul>
+          </article>
+          <article class="after">
+            <p class="kicker">After</p>
+            <h3>One connected flow</h3>
+            <div class="workflow-line">
+              <span>Photo</span>
+              <span>OpenAI</span>
+              <span>Care plan</span>
+              <span>Garden</span>
+            </div>
+            <ul class="insight-checklist">
+              <li>One photo</li>
+              <li>One workflow</li>
+              <li>No registration</li>
+            </ul>
+          </article>
+        </div>
+        <div class="ai-decision-panel" aria-label="Confidence based AI decision flow">
+          <div>
+            <p class="kicker">Designing for AI Uncertainty</p>
+            <h3>Uncertainty needs a recovery path.</h3>
+            <p>
+              The live flow labels a likely match and lets users review or retry.
+              The percentages here are design examples, not measured AI accuracy.
+            </p>
+          </div>
+          <div class="confidence-card" data-confidence-card>
+            <span>Example Confidence</span>
+            <strong data-confidence-total="70">≈0%</strong>
+            <div class="confidence-bars" aria-label="Confidence examples">
+              <p><span>85%</span><i data-bar-target="85"></i></p>
+              <p><span>65%</span><i data-bar-target="65"></i></p>
+              <p><span>42%</span><i data-bar-target="42"></i></p>
+            </div>
+          </div>
+          <div class="decision-tree">
+            <span>Photo</span>
+            <span>OpenAI</span>
+            <div class="decision-split">
+              <article>
+                <small>Likely match</small>
+                <strong>Review and save</strong>
+              </article>
+              <article>
+                <small>Unclear result</small>
+                <strong>Ask user to rescan</strong>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" data-case-section="design">
+        <div class="case-section-title">
+          <p class="kicker">Design Exploration & Iteration</p>
+          <h2>The most important design decision was how to simplify the product around care.</h2>
+        </div>
+        <div class="iteration-grid">
+          <article>
+            <p class="kicker">The Initial Concept</p>
+            <h3>An All-in-One Platform</h3>
+            <p>In my first iteration, PlantPal included four main features: AI Identification, Care Reminders, Growth Journal, and Shop.</p>
+            <p>The logic seemed sound: If users need help caring for plants, they must need supplies too. Why not let them buy soil, fertilizer, and pots directly in the app?</p>
+          </article>
+          <article>
+            <p class="kicker">Version 1.0 with Shop</p>
+            <h3>Scan - Schedule - Shop - Journal</h3>
+            <p>Four tabs competing for attention, with Shop diluting the core value proposition.</p>
+          </article>
+          <article>
+            <p class="kicker">Refocused Version</p>
+            <h3>Scan - Schedule - Journal</h3>
+            <p>Clean, focused navigation that reinforces the core workflow: Scan to Schedule to Track.</p>
+          </article>
+        </div>
+        <div class="before-after-panel case-flow-showcase before-shop-showcase" aria-label="PlantPal before comparison with Shop feature">
+          <div class="case-flow-copy">
+            <p class="kicker">Prototype Before Testing</p>
+            <h3>Scan - Schedule - Shop - Journal</h3>
+            <p>
+              Before testing, I built the first interactive version with Shop included. This made the product testable as a real navigation decision,
+              not just a theoretical feature list.
+            </p>
+            <div class="flow-chips" aria-label="Before navigation structure">
+              <span>Scan</span>
+              <span>Schedule</span>
+              <span class="removed">Shop</span>
+              <span>Journal</span>
+            </div>
+            <p>
+              The prototype was designed to explore whether Shop belonged in the care workflow or distracted from it.
+            </p>
+          </div>
+          <div class="case-phone-demo hover-module" data-cursor="before shop video">
+            <div class="phone-shell" aria-label="Before version app demo with Shop">
+              <video src="./assets/plantpal-live/shop-flow.mp4" autoplay muted loop playsinline preload="auto" data-autoplay></video>
+            </div>
+          </div>
+        </div>
+        <section class="shop-testing-section reveal" aria-label="Shop feature design rationale">
+          <div class="shop-interview-block">
+            <div class="case-section-title">
+              <p class="kicker">Design Synthesis</p>
+              <h2>The redesign prioritized plant care support over a shop.</h2>
+              <p>
+                The process book records feedback about complex pages, confusing navigation, and distracting buttons.
+                The scenarios below illustrate the care-first rationale; names, portraits, and dialogue are illustrative, not verified participant records.
+                <a href="./assets/evidence/project-sources.txt">Source and evidence scope.</a>
+              </p>
+            </div>
+            <div class="shop-empathy-grid" aria-label="Illustrative Shop empathy map">
+              <article>
+                <p class="kicker">Think</p>
+                <ul>
+                  <li>I can already buy plant supplies anywhere.</li>
+                  <li>I mostly need help knowing what my plant needs.</li>
+                  <li>Shopping is not the reason I open this app.</li>
+                  <li>A shop tab feels extra.</li>
+                </ul>
+              </article>
+              <article>
+                <p class="kicker">Do</p>
+                <ul>
+                  <li>Skip the Shop tab</li>
+                  <li>Use Amazon, Target, or local nurseries</li>
+                  <li>Open the app for identification and reminders</li>
+                  <li>Compare products elsewhere</li>
+                </ul>
+              </article>
+              <article>
+                <p class="kicker">Feel</p>
+                <ul>
+                  <li>Focused on care, not shopping</li>
+                  <li>Uninterested in in-app purchasing</li>
+                  <li>Slightly overwhelmed by extra features</li>
+                  <li>More confident when the app stays simple</li>
+                </ul>
+              </article>
+              <article>
+                <p class="kicker">Say</p>
+                <ul>
+                  <li>"I'd just buy this on Amazon."</li>
+                  <li>"I already have local places to shop."</li>
+                  <li>"I want care help more than a store."</li>
+                  <li>"The app should help me care for plants, not sell to me."</li>
+                </ul>
+              </article>
+            </div>
+            <div class="shop-quote-grid" aria-label="Illustrative persona dialogue, not participant quotations">
+              <article class="shop-quote-card">
+                <blockquote>"I downloaded this kind of app to figure out what's wrong with my plant. If I need supplies, I already know where to buy them."</blockquote>
+                <div><img src="./assets/shop-participants/jia-chen.jpg" alt="Jia Chen portrait" /><p><strong>Jia Chen</strong>22 - Graduate Student<br />Student / Beginner Plant Owner</p></div>
+              </article>
+              <article class="shop-quote-card">
+                <blockquote>"The Shop tab feels extra. I'd probably ignore it and go straight to care tips or reminders."</blockquote>
+                <div><img src="./assets/shop-participants/yuki-sato.jpg" alt="Yuki Sato portrait" /><p><strong>Yuki Sato</strong>24 - Marketing Coordinator<br />Working Professional / Plant Hobbyist</p></div>
+              </article>
+              <article class="shop-quote-card">
+                <blockquote>"I already use Amazon or my local nursery. An in-app shop doesn't really add value for me."</blockquote>
+                <div><img src="./assets/shop-participants/marcus-reed.jpg" alt="Marcus Reed portrait" /><p><strong>Marcus Reed</strong>23 - IT Support Specialist<br />Working Professional / Plant Newbie</p></div>
+              </article>
+              <article class="shop-quote-card">
+                <blockquote>"I like browsing plants in person, so I wouldn't buy from the app. I just want reliable care advice."</blockquote>
+                <div><img src="./assets/shop-participants/linh-nguyen.jpg" alt="Linh Nguyen portrait" /><p><strong>Linh Nguyen</strong>25 - Product Design Student<br />Student / Plant Enthusiast</p></div>
+              </article>
+              <article class="shop-quote-card">
+                <blockquote>"If I saw a Shop page, I'd assume it was trying to sell me something. I'm here for plant care, not shopping."</blockquote>
+                <div><img src="./assets/shop-participants/ethan-brooks.jpg" alt="Ethan Brooks portrait" /><p><strong>Ethan Brooks</strong>24 - Elementary School Teacher<br />Working Professional / Indoor Plant Owner</p></div>
+              </article>
+              <article class="shop-quote-card">
+                <blockquote>"The care tools are the reason I'd keep using PlantPal. Shop makes the experience feel less focused."</blockquote>
+                <div><img src="./assets/shop-participants/anaya-patel.jpg" alt="Anaya Patel portrait" /><p><strong>Anaya Patel</strong>24 - Data Analyst<br />Working Professional / Balcony Gardener</p></div>
+              </article>
+            </div>
+          </div>
+
+          <div class="shop-learned-block">
+            <div class="case-section-title">
+              <p class="kicker">Design Rationale</p>
+              <h2>The design direction: reduce distraction and refocus the experience.</h2>
+            </div>
+            <div class="shop-evidence-grid">
+              <article>
+                <p class="kicker">01 x Priority</p>
+                <h3>Keep care central</h3>
+                <p><strong>Shop was outside the core care loop.</strong> The redesign prioritizes identification, watering, and records.</p>
+              </article>
+              <article>
+                <p class="kicker">02 x Consideration</p>
+                <h3>Purchasing elsewhere</h3>
+                <p><strong>Existing shops are an alternative.</strong> This is a design consideration, not a measured participant preference.</p>
+              </article>
+              <article>
+                <p class="kicker">03 x Goal</p>
+                <h3>Align with care goals</h3>
+                <p>The chosen direction prioritizes <strong>identification, reminders, and care guidance</strong> over commerce features.</p>
+              </article>
+            </div>
+            <div class="shop-decision-card">
+              <span class="decision-number">04</span>
+              <div>
+                <p class="kicker">Decision Made</p>
+                <h3>Refocus Experience - Strengthen the care loop</h3>
+                <div class="flow-chips">
+                  <span>Plant Care</span>
+                  <span>Identification</span>
+                  <span>Reminders</span>
+                </div>
+                <p>
+                  I moved away from the Shop direction to focus the product on care tasks.
+                  Whether that improves clarity and continued use still needs to be measured.
+                </p>
+              </div>
+            </div>
+            <p class="shop-transition-note">This design decision informed the final navigation: a tighter care loop around scanning, scheduling, and journaling.</p>
+          </div>
+        </section>
+      </section>
+
+      <section class="case-section build-evidence-section" data-case-section="design">
+        <div class="case-section-title">
+          <p class="kicker">Build Evidence</p>
+          <h2>The project moved from full Figma system design into a published mobile care app.</h2>
+          <p>
+            Figma shaped the mobile system; Framer delivers the interface. OpenAI identifies plants,
+            while Supabase protects guest-owned plants, watering records, and journal photos.
+          </p>
+        </div>
+
+        <div class="work-trace-grid" aria-label="PlantPal working process evidence">
+          <article class="work-trace-card large reveal hover-module" data-cursor="figma system">
+            <img src="./assets/plantpal-recordings/figma-full-design.png?v=20261112-current" alt="Current PlantPal Figma Page 2 with mobile care screens, watering animation states, and photo journal flows" />
+            <div>
+              <p class="kicker">01 x Figma System</p>
+              <h3>Complete mobile product map</h3>
+              <p>Current Page 2 brings together Home, identification, Garden, watering states, and the photo journal, including writing, stacked photos, and gallery views.</p>
+            </div>
+          </article>
+          <article class="work-trace-card reveal hover-module" data-cursor="supabase backend">
+            <img src="./assets/plantpal-recordings/supabase-garden.png?v=20261112-current" alt="Current Supabase query results showing six saved demonstration plants" />
+            <div>
+              <p class="kicker">02 x Supabase</p>
+              <h3>Real plants, saved in Supabase</h3>
+              <p>A read-only query shows six demo plants saved through identification and manual entry. Only plant details are shown; account identifiers and credentials are excluded.</p>
+            </div>
+          </article>
+          <article class="work-trace-card reveal hover-module" data-cursor="framer home">
+            <img src="./assets/plantpal-process/image16.png?v=20261112-current" alt="Current PlantPal Home in the Framer editor with the original botanical background, watering reminders, and recent journal" />
+            <div>
+              <p class="kicker">03 x Framer Home</p>
+              <h3>A connected mobile home</h3>
+              <p>The current Framer canvas preserves the original botanical background while bringing watering reminders, recent journal entries, and core navigation into one mobile view.</p>
+            </div>
+          </article>
+          <article class="work-trace-card reveal hover-module" data-cursor="framer identify">
+            <img src="./assets/plantpal-process/image17.png?v=20261112-current" alt="Current Framer mobile preview of plant identification with photo upload, manual entry, and no registration" />
+            <div>
+              <p class="kicker">04 x Framer Identify</p>
+              <h3>From a photo to your Garden</h3>
+              <p>The current mobile preview opens directly to photo upload, with manual entry as an alternative. OpenAI identification runs through Supabase, without asking visitors to register.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="case-section feature-demo-section" data-case-section="design">
+        <div class="case-section-title">
+          <p class="kicker">Feature Demo</p>
+          <h2>The final product centers on four connected care moments.</h2>
+          <p>
+            Current mobile captures show saved demo content: daily reminders, real AI identification,
+            a six-plant Garden, and three photo journals. The overview video is a screen tour.
+          </p>
+        </div>
+        <div class="feature-switcher" data-feature-switcher style="--feature-count: 4" aria-label="PlantPal feature proof switcher">
+          <div class="feature-switcher-stage">
+            <div class="feature-switch-copy">
+              <article class="active" data-feature-panel="0">
+                <p class="kicker">01 x Home</p>
+                <h3>Daily care, at a glance</h3>
+                <p>The original botanical background now frames live watering reminders, the latest photo memory, and identification.</p>
+              </article>
+              <article data-feature-panel="1">
+                <p class="kicker">02 x Identify</p>
+                <h3>Photo to saved plant</h3>
+                <p>OpenAI identifies an uploaded photo. Users review care guidance, retry when needed, or save the result to Garden.</p>
+              </article>
+              <article data-feature-panel="2">
+                <p class="kicker">03 x Garden</p>
+                <h3>Scannable collection view</h3>
+                <p>Photo cards open saved plant details. Identification and manual entry both create private, persistent Garden records.</p>
+              </article>
+              <article data-feature-panel="3">
+                <p class="kicker">04 x Journal</p>
+                <h3>A personal photo diary</h3>
+                <p>Stack up to six photos, open them to browse, and save a title, date, story, and category privately in Supabase.</p>
+              </article>
+            </div>
+            <div class="feature-switch-media">
+              <figure class="active" data-feature-media="0">
+                <div class="switch-phone-shell">
+                  <img src="./assets/plantpal-current/home.png" alt="PlantPal Home with live reminders and a recent journal preview" />
+                </div>
+              </figure>
+              <figure data-feature-media="1">
+                <div class="switch-phone-shell">
+                  <img src="./assets/plantpal-current/identify.png" alt="PlantPal mobile photo identification entry" />
+                </div>
+              </figure>
+              <figure data-feature-media="2">
+                <div class="switch-phone-shell">
+                  <img src="./assets/plantpal-current/garden.png" alt="PlantPal private Garden with six saved plants" />
+                </div>
+              </figure>
+              <figure data-feature-media="3">
+                <div class="switch-phone-shell">
+                  <img src="./assets/plantpal-current/journal.png" alt="PlantPal saved photo journal with a three-photo stack" />
+                </div>
+              </figure>
+            </div>
+            <div class="feature-switch-dots" aria-hidden="true">
+              <span class="active"></span>
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="case-section" data-case-section="design">
+        <div class="case-section-title">
+          <p class="kicker">Final Solution</p>
+          <h2>The final system connects one action to the next.</h2>
+          <p>
+            PlantPal is structured as a single care loop. Identification is not an isolated feature:
+            it becomes the trigger for scheduling, daily action, and long-term growth records.
+          </p>
+        </div>
+        <div class="system-flow-line reveal" aria-label="PlantPal final system flow">
+          <article>
+            <span>01</span>
+            <h3>Identify</h3>
+            <p>Review the AI result, then save to Garden.</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>Plan Care</h3>
+            <p>Saved intervals guide in-app reminders.</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>Act Daily</h3>
+            <p>A filling drop confirms a saved watering.</p>
+          </article>
+          <article>
+            <span>04</span>
+            <h3>Record Growth</h3>
+            <p>Photo stacks keep notes and milestones.</p>
+          </article>
+        </div>
+      </section>
+
+      <section id="impact" class="case-section plantpal-impact-section" data-case-section="impact">
+        <div class="case-section-title reveal">
+          <p class="kicker">Implementation & Takeaways</p>
+          <h2>PlantPal connects identification, care, and saved records.</h2>
+          <p>
+            The final direction is not another feature-heavy plant app. It is a connected care
+            system where identification, reminders, and growth records support one core behavior.
+          </p>
+        </div>
+
+        <div class="impact-result-strip reveal" data-impact-metrics aria-label="PlantPal recorded technical walkthrough">
+          <article>
+            <span>Photo Identification</span>
+            <strong>Scan</strong>
+            <p>A November 12 technical walkthrough recorded a real photo identification response.</p>
+          </article>
+          <article>
+            <span>Saved Record</span>
+            <strong>Save</strong>
+            <p>The same walkthrough checked saving a private Garden record and reloading it.</p>
+          </article>
+          <article class="impact-check-note">
+            <span>Evidence Scope</span>
+            <svg class="draw-check" viewBox="0 0 64 64" aria-hidden="true">
+              <circle cx="32" cy="32" r="25" />
+              <path d="M20 33.5 29 42l16-20" />
+            </svg>
+            <p>One technical flow, not an accuracy or usability study. <a href="./assets/evidence/project-sources.txt">View the dated record.</a></p>
+          </article>
+        </div>
+
+        <div class="impact-field reveal">
+          <article>
+            <p class="kicker">Product Focus</p>
+            <h3>Reducing distraction was the design goal.</h3>
+            <p>
+              The process book describes simplifying navigation and removing distracting controls.
+              The final system centers on <strong>scan, schedule, and journal</strong>; its effect on user behavior is not yet measured.
+            </p>
+          </article>
+          <article>
+            <p class="kicker">AI UX</p>
+            <h3>Make uncertainty visible to support trust.</h3>
+            <p>
+              Real photo identification, save confirmation, and reload checks moved the app beyond mockups.
+              Likely-match labels and retry paths keep AI uncertainty visible.
+            </p>
+          </article>
+        </div>
+
+        <div class="reflection-panel reveal" aria-label="PlantPal reflection and future improvements">
+          <div class="case-section-title">
+            <p class="kicker">Reflection</p>
+            <h2>What I learned from turning research into a working product.</h2>
+          </div>
+          <div class="reflection-grid">
+            <article>
+              <p class="kicker">What I Learned</p>
+              <h3>AI is strongest when it supports a complete behavior loop.</h3>
+              <p>
+                The key design challenge was not adding AI for novelty. It was deciding where AI should enter the user journey,
+                how much confidence to show, and how the result should become a useful care action.
+              </p>
+            </article>
+            <article>
+              <p class="kicker">Future Improvement</p>
+              <h3>Keep care useful beyond one browser.</h3>
+              <p>
+                Guest access makes the first visit simple, but clearing browser data loses access.
+                Optional account recovery and cross-device continuity are next, alongside more adaptive care plans.
+              </p>
+            </article>
+          </div>
+        </div>
+
+      </section>
+    </main>
+    <div class="project-related reveal" aria-labelledby="related-projects-title">
+          <div class="project-related-heading">
+            <div>
+              <p class="project-related-label">Selected Projects</p>
+              <h2 id="related-projects-title">Choose another story.</h2>
+            </div>
+            <a class="project-related-all" href="./work.html">All work <img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></a>
+          </div>
+          <div class="project-related-grid">
+            <a class="project-related-card" href="./case-nightshift.html" aria-label="Read case study: NightShift">
+              <div class="project-related-media" style="--project-tint: #edf0f6">
+                <img src="./assets/nightshift-ui-clean/plan-notes.png" alt="NightShift sticky note planner" loading="lazy" />
+                <img src="./assets/nightshift-ui-clean/sapling-home.png" alt="NightShift sleep home interface" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">Sleep &amp; UI Design</span>
+                <h3>NightShift</h3>
+                <p>A calmer bedtime routine, explored through UI design.</p>
+                <span class="project-related-action">Read case study<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./case-deafconnect.html" aria-label="Read case study: Deaf Connect">
+              <div class="project-related-media project-related-media-single" style="--project-tint: #eaf3f1">
+                <img src="./assets/deafconnect/mint-v4/interface-overview.webp" alt="Deaf Connect care and booking interfaces" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">Accessible Healthcare</span>
+                <h3>Deaf Connect</h3>
+                <p>Visual-first communication for more accessible care.</p>
+                <span class="project-related-action">Read case study<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./case-skillswap.html" aria-label="Read case study: SkillSwap">
+              <div class="project-related-media" style="--project-tint: #f0edf3">
+                <img src="./assets/skillswap/capture-2026-11-13/home-current.jpg" alt="SkillSwap peer offers interface" loading="lazy" />
+                <img src="./assets/skillswap/capture-2026-11-13/communities-current.jpg" alt="SkillSwap communities interface" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">Peer Learning</span>
+                <h3>SkillSwap</h3>
+                <p>Peer learning through questions, skills, and sessions.</p>
+                <span class="project-related-action">Read case study<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+            <a class="project-related-card" href="./work.html#peloton" aria-label="View project introduction: Peloton Ecosystem">
+              <div class="project-related-media project-related-media-single" style="--project-tint: #eff0ee">
+                <img src="./assets/next-case-previews/peloton-preview.png" alt="Peloton connected fitness ecosystem concept" loading="lazy" />
+              </div>
+              <div class="project-related-copy">
+                <span class="project-related-category">Connected Fitness</span>
+                <h3>Peloton Ecosystem</h3>
+                <p>Connected fitness across app, bike, and studio.</p>
+                <span class="project-related-action">Preview project <small>In progress</small><img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+    <div class="cursor-hint" aria-hidden="true"></div>
+    <script src="./script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+PORTFOLIO EVIDENCE NOTES
+Audit date: November 13, 2026
+
+PLANTPAL
+
+Design process source: Aurora Sun's supplied "PlantPal Process Book.pptx",
+slide 10, "User Testing & Optimization". The supplied "PlantPal Process
+Book-2.pptx" contains the same feedback on slide 10.
+
+That slide records complex pages, confusing navigation, and distracting
+buttons, followed by removing redundant pages and focusing on scan, garden,
+and water. It does not document participant counts, a task-success rate,
+a satisfaction score, an instructor award, or a quantified Shop preference.
+Those unsupported measurements have been removed from the case study.
+
+The Shop content brief describes removing Shop, but it is a presentation
+brief, not a participant-level transcript or test log. The names, portraits,
+and dialogue shown in the case study are illustrative scenarios. They are
+not evidence of six real participants or verbatim quotations. Alex and
+Sarah are illustrative personas. Their ages and plant counts are scenario
+details, not a demographic dataset.
+
+Technical source: verification/guest-ai-funded-flow.json in the PlantPal
+implementation project, recorded 2026-11-12T07:14:23.781Z.
+Environment recorded: real OpenAI + Supabase anonymous guest.
+Recorded check: real anonymous photo upload -> OpenAI identification ->
+private photo and Garden record -> reload. Result: passed. The returned
+common name was Monstera. Account and record identifiers are omitted here.
+This single recorded technical walkthrough does not measure identification
+accuracy, participant task success, satisfaction, retention, or plant health.
+
+An earlier record, verification/guest-live-tests.json at
+2026-11-12T07:06:15.699Z, recorded guest plant/watering/journal persistence and
+isolation checks, but the AI endpoint returned an account-limit error at
+that time. The later funded-flow record above is the evidence for a real
+identification response. These are dated checks, not a current uptime claim.
+
+The case-study confidence percentages are explicitly labeled UI examples,
+not measured model accuracy. No market-size or plant-mortality estimate is
+retained without a verifiable source matching its population and period.
+
+PELOTON REIMAGINED
+
+Design source: team-supplied "Peloton process book.pdf". Pages 6 and 10
+frame the hardware-access concern; pages 19-21 develop personas. This is
+a student strategy and UI concept, not work released by Peloton.
+
+Business context source: Peloton Interactive, Inc., FY2024 Form 10-K,
+Results of Operations, fiscal year ended June 30, 2024.
+https://www.sec.gov/Archives/edgar/data/1639825/000163982524000128/pton-20240630.htm
+The report describes lower connected-fitness product revenue and demand.
+It does not validate the proposed league concept or its potential impact.
+
+The undated valuation-drop and equipment-price claims were removed.
+The six research themes are a count of the themes listed in the case study,
+not a statistic about market prevalence. Personas and their dialogue are
+illustrative. Ranks, scores, prices, team sizes, and growth targets inside
+concept visuals are design examples or proposed specifications, not actual
+customer, usage, or revenue measurements.
+
+Retention, adoption, community engagement, and revenue are intended
+outcomes requiring future validation. Strategy frameworks are design
+rationale, not experimental validation or business-result evidence.
+
+DEAF CONNECT
+
+Background source: World Health Organization, "Deafness and hearing loss",
+March 3, 2026, Overview. It states that 430 million people require
+rehabilitation to address disabling hearing loss. This is a global
+background figure, not this project's sample or a product outcome.
+https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss
+
+Project source: assets/deafconnect/research-board.jpg, Questionnaire and
+Interview panels. Readable questionnaire values are reproduced as
+reported in that artifact, not independently verified population rates.
+The author confirmed an overall questionnaire sample of 200 on November
+13, 2026. The board does not provide per-question denominators, raw
+responses, recruitment details, or a collection date. No per-answer
+participant counts are inferred from the overall sample.
+
+Question 2: the highlighted value cannot be reliably assigned to an
+answer category, so it is omitted.
+Question 4: the printed proportions are inconsistent, so they are omitted
+rather than normalized, repaired, or interpreted as valid results.
+Questions 1, 3, 5, and 6: the retained percentages match the readable
+original project chart. Question 5 categories are shown independently;
+they must not be interpreted as a single-choice distribution.
+
+The board contains three interview profiles. Their page summaries are
+anonymized synthesis; current portraits are illustrative. The journey map
+is qualitative synthesis, not a measured before/after emotional score.
+Deaf Connect is a UI concept, not a released clinical service or a proven
+accessibility/health outcome.
+
+SKILLSWAP
+
+See skillswap-checks.txt in this folder for dated log excerpts, source
+revisions, and the limits of the retained technical test counts.
+The case study's engineering notebook separately documents human sessions,
+assistance, partial task coverage, and local-model experiment limitations.

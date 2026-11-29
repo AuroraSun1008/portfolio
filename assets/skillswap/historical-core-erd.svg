@@ -1,0 +1,482 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="3670" viewBox="0 0 1920 3670" role="img" aria-labelledby="title desc">
+<title id="title">SkillSwap local backend core Entity Relationship Diagram</title>
+<desc id="desc">Five bounded ER views. Shared table cards repeat by reference. Core domain model through runtime migration 5. Apply schema.sql and all server migrations for the complete database.</desc>
+<defs><marker id="arrow" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7" fill="none" stroke="#687078" stroke-width="1.2"/></marker></defs>
+<rect width="100%" height="100%" fill="#F9F9F5"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#30334B">
+<text x="50" y="64" font-size="34" font-weight="700">SkillSwap · Local backend core ERD</text>
+<text x="50" y="105" font-size="21">17 domain tables · PostgreSQL · PK = primary key · FK = foreign key · UK = unique key</text>
+<text x="50" y="141" font-size="19" fill="#626776">Local API + durable database, not cloud-hosted. Auth/idempotency tables are separate in migration 2; REF cards repeat domain tables.</text>
+<text x="50" y="173" font-size="18" fill="#626776">Current core model through migration 5. Apply schema.sql plus server migrations 2–5. Requests retain slot versions and replacement history.</text>
+<g transform="translate(0 200)">
+<rect x="24" y="0" width="1872" height="590" rx="20" fill="#E7EFF2"/>
+<text x="50" y="43" font-size="23" font-weight="700">1  PEOPLE &amp; PUBLIC PROFILES</text>
+<text x="50" y="76" font-size="18" fill="#515765">A user has at most one public profile; profile links and community membership are separate records.</text>
+<path d="M 430,203 L 530,203 L 530,239" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="438.6" y="180" width="82.8" height="22" rx="4" fill="#E7EFF2"/>
+<text x="480" y="195" text-anchor="middle" font-size="16" fill="#515765">1 : 0..1</text>
+<path d="M 910,239 L 1010,239" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="931.5" y="216" width="57" height="22" rx="4" fill="#E7EFF2"/>
+<text x="960" y="231" text-anchor="middle" font-size="16" fill="#515765">1 : N</text>
+<path d="M 240,271 L 240,466 L 530,466 L 530,458" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="356.5" y="443" width="57" height="22" rx="4" fill="#E7EFF2"/>
+<text x="385" y="458" text-anchor="middle" font-size="16" fill="#515765">1 : N</text>
+<path d="M 1010,458 L 910,458" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="931.5" y="435" width="57" height="22" rx="4" fill="#E7EFF2"/>
+<text x="960" y="450" text-anchor="middle" font-size="16" fill="#515765">1 : N</text>
+<g id="view200-users"><rect x="50" y="135" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M62,135 H418 Q430,135 430,147 V181 H50 V147 Q50,135 62,135" fill="#30334B"/>
+<text x="66" y="165" font-size="20" font-weight="700" fill="#FFFFFF">users</text>
+<text x="66" y="208" font-size="16">id</text>
+<text x="414" y="208" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="66" y="232" font-size="16">auth_subject</text>
+<text x="414" y="232" font-size="13" text-anchor="end" fill="#717887">UK</text>
+<text x="66" y="256" font-size="16">email</text>
+<text x="414" y="256" font-size="13" text-anchor="end" fill="#717887">UK</text>
+</g>
+<g id="view200-profiles"><rect x="530" y="135" width="380" height="208" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,135 H898 Q910,135 910,147 V181 H530 V147 Q530,135 542,135" fill="#30334B"/>
+<text x="546" y="165" font-size="20" font-weight="700" fill="#FFFFFF">profiles</text>
+<text x="546" y="208" font-size="16">user_id</text>
+<text x="894" y="208" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="546" y="232" font-size="16">display_name</text>
+<text x="894" y="232" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="546" y="256" font-size="16">headline</text>
+<text x="894" y="256" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="546" y="280" font-size="16">bio</text>
+<text x="894" y="280" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="546" y="304" font-size="16">avatar_url</text>
+<text x="894" y="304" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="546" y="328" font-size="16">time_zone</text>
+<text x="894" y="328" font-size="13" text-anchor="end" fill="#717887">text</text>
+</g>
+<g id="view200-profileLinks"><rect x="1010" y="135" width="380" height="208" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1022,135 H1378 Q1390,135 1390,147 V181 H1010 V147 Q1010,135 1022,135" fill="#30334B"/>
+<text x="1026" y="165" font-size="20" font-weight="700" fill="#FFFFFF">profile_links</text>
+<text x="1026" y="208" font-size="16">id</text>
+<text x="1374" y="208" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1026" y="232" font-size="16">user_id</text>
+<text x="1374" y="232" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="256" font-size="16">kind</text>
+<text x="1374" y="256" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1026" y="280" font-size="16">label</text>
+<text x="1374" y="280" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1026" y="304" font-size="16">url</text>
+<text x="1374" y="304" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1026" y="328" font-size="16">display_order</text>
+<text x="1374" y="328" font-size="13" text-anchor="end" fill="#717887">int</text>
+</g>
+<g id="view200-memberships"><rect x="530" y="390" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,390 H898 Q910,390 910,402 V436 H530 V402 Q530,390 542,390" fill="#30334B"/>
+<text x="546" y="420" font-size="20" font-weight="700" fill="#FFFFFF">memberships</text>
+<text x="546" y="463" font-size="16">user_id</text>
+<text x="894" y="463" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="546" y="487" font-size="16">community_id</text>
+<text x="894" y="487" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="546" y="511" font-size="16">joined_at</text>
+<text x="894" y="511" font-size="13" text-anchor="end" fill="#717887">datetime</text>
+</g>
+<g id="view200-communities"><rect x="1010" y="390" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1022,390 H1378 Q1390,390 1390,402 V436 H1010 V402 Q1010,390 1022,390" fill="#30334B"/>
+<text x="1026" y="420" font-size="20" font-weight="700" fill="#FFFFFF">communities</text>
+<text x="1026" y="463" font-size="16">id</text>
+<text x="1374" y="463" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1026" y="487" font-size="16">slug</text>
+<text x="1374" y="487" font-size="13" text-anchor="end" fill="#717887">UK</text>
+<text x="1026" y="511" font-size="16">name</text>
+<text x="1374" y="511" font-size="13" text-anchor="end" fill="#717887">UK</text>
+</g>
+</g>
+<g transform="translate(0 814)">
+<rect x="24" y="0" width="1872" height="720" rx="20" fill="#EEEBDC"/>
+<text x="50" y="43" font-size="23" font-weight="700">2  SKILLS, OFFERS &amp; LISTED AVAILABILITY</text>
+<text x="50" y="76" font-size="18" fill="#515765">An offer belongs to one helper and community + skill pair. Active slot versions are bookable; retired versions preserve history.</text>
+<path d="M 720,150 L 720,110 L 1680,110 L 1680,150" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1128.5" y="87" width="143" height="22" rx="4" fill="#EEEBDC"/>
+<text x="1200" y="102" text-anchor="middle" font-size="16" fill="#515765">community 1 : N</text>
+<path d="M 1390,218 L 1490,218 L 1490,206" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1385.7" y="195" width="108.6" height="22" rx="4" fill="#EEEBDC"/>
+<text x="1440" y="210" text-anchor="middle" font-size="16" fill="#515765">skill 1 : N</text>
+<path d="M 1680,262 L 1680,546 L 1390,546" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1506.5" y="523" width="57" height="22" rx="4" fill="#EEEBDC"/>
+<text x="1535" y="538" text-anchor="middle" font-size="16" fill="#515765">1 : N</text>
+<path d="M 240,358 L 240,400 L 1200,400 L 1200,430" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="661.4" y="377" width="117.2" height="22" rx="4" fill="#EEEBDC"/>
+<text x="720" y="392" text-anchor="middle" font-size="16" fill="#515765">helper 1 : N</text>
+<path d="M 1010,546 L 910,546 L 910,498" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="931.5" y="523" width="57" height="22" rx="4" fill="#EEEBDC"/>
+<text x="960" y="538" text-anchor="middle" font-size="16" fill="#515765">1 : N</text>
+<path d="M 1200,662 L 1200,690 L 240,690 L 240,614" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="691.5" y="667" width="57" height="22" rx="4" fill="#EEEBDC"/>
+<text x="720" y="682" text-anchor="middle" font-size="16" fill="#515765">1 : N</text>
+<g id="view814-profiles"><rect x="50" y="150" width="380" height="208" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M62,150 H418 Q430,150 430,162 V196 H50 V162 Q50,150 62,150" fill="#30334B"/>
+<text x="66" y="180" font-size="20" font-weight="700" fill="#FFFFFF">profiles</text>
+<text x="414" y="180" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="66" y="223" font-size="16">user_id</text>
+<text x="414" y="223" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="66" y="247" font-size="16">display_name</text>
+<text x="414" y="247" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="66" y="271" font-size="16">headline</text>
+<text x="414" y="271" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="66" y="295" font-size="16">bio</text>
+<text x="414" y="295" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="66" y="319" font-size="16">avatar_url</text>
+<text x="414" y="319" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="66" y="343" font-size="16">time_zone</text>
+<text x="414" y="343" font-size="13" text-anchor="end" fill="#717887">text</text>
+</g>
+<g id="view814-communities"><rect x="530" y="150" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,150 H898 Q910,150 910,162 V196 H530 V162 Q530,150 542,150" fill="#30334B"/>
+<text x="546" y="180" font-size="20" font-weight="700" fill="#FFFFFF">communities</text>
+<text x="894" y="180" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="546" y="223" font-size="16">id</text>
+<text x="894" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="546" y="247" font-size="16">slug</text>
+<text x="894" y="247" font-size="13" text-anchor="end" fill="#717887">UK</text>
+<text x="546" y="271" font-size="16">name</text>
+<text x="894" y="271" font-size="13" text-anchor="end" fill="#717887">UK</text>
+</g>
+<g id="view814-skills"><rect x="1010" y="150" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1022,150 H1378 Q1390,150 1390,162 V196 H1010 V162 Q1010,150 1022,150" fill="#30334B"/>
+<text x="1026" y="180" font-size="20" font-weight="700" fill="#FFFFFF">skills</text>
+<text x="1026" y="223" font-size="16">id</text>
+<text x="1374" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1026" y="247" font-size="16">slug</text>
+<text x="1374" y="247" font-size="13" text-anchor="end" fill="#717887">UK</text>
+<text x="1026" y="271" font-size="16">name</text>
+<text x="1374" y="271" font-size="13" text-anchor="end" fill="#717887">UK</text>
+</g>
+<g id="view814-communitySkills"><rect x="1490" y="150" width="380" height="112" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1502,150 H1858 Q1870,150 1870,162 V196 H1490 V162 Q1490,150 1502,150" fill="#30334B"/>
+<text x="1506" y="180" font-size="20" font-weight="700" fill="#FFFFFF">community_skills</text>
+<text x="1506" y="223" font-size="16">community_id</text>
+<text x="1854" y="223" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="1506" y="247" font-size="16">skill_id</text>
+<text x="1854" y="247" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+</g>
+<g id="view814-offers"><rect x="1010" y="430" width="380" height="232" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1022,430 H1378 Q1390,430 1390,442 V476 H1010 V442 Q1010,430 1022,430" fill="#30334B"/>
+<text x="1026" y="460" font-size="20" font-weight="700" fill="#FFFFFF">offers</text>
+<text x="1026" y="503" font-size="16">id</text>
+<text x="1374" y="503" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1026" y="527" font-size="16">helper_id</text>
+<text x="1374" y="527" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="551" font-size="16">community_id</text>
+<text x="1374" y="551" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="575" font-size="16">skill_id</text>
+<text x="1374" y="575" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="599" font-size="16">hourly_rate</text>
+<text x="1374" y="599" font-size="13" text-anchor="end" fill="#717887">decimal</text>
+<text x="1026" y="623" font-size="16">format</text>
+<text x="1374" y="623" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1026" y="647" font-size="16">active</text>
+<text x="1374" y="647" font-size="13" text-anchor="end" fill="#717887">bool</text>
+</g>
+<g id="view814-offerDurations"><rect x="530" y="430" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,430 H898 Q910,430 910,442 V476 H530 V442 Q530,430 542,430" fill="#30334B"/>
+<text x="546" y="460" font-size="20" font-weight="700" fill="#FFFFFF">offer_durations</text>
+<text x="546" y="503" font-size="16">offer_id</text>
+<text x="894" y="503" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="546" y="527" font-size="16">minutes</text>
+<text x="894" y="527" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="546" y="551" font-size="16">active</text>
+<text x="894" y="551" font-size="13" text-anchor="end" fill="#717887">bool</text>
+</g>
+<g id="view814-availabilitySlots"><rect x="50" y="430" width="380" height="184" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M62,430 H418 Q430,430 430,442 V476 H50 V442 Q50,430 62,430" fill="#30334B"/>
+<text x="66" y="460" font-size="20" font-weight="700" fill="#FFFFFF">availability_slots</text>
+<text x="66" y="503" font-size="16">id</text>
+<text x="414" y="503" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="66" y="527" font-size="16">offer_id</text>
+<text x="414" y="527" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="66" y="551" font-size="16">starts_at</text>
+<text x="414" y="551" font-size="13" text-anchor="end" fill="#717887">datetime</text>
+<text x="66" y="575" font-size="16">ends_at</text>
+<text x="414" y="575" font-size="13" text-anchor="end" fill="#717887">datetime</text>
+<text x="66" y="599" font-size="16">active</text>
+<text x="414" y="599" font-size="13" text-anchor="end" fill="#717887">bool</text>
+</g>
+</g>
+<g transform="translate(0 1558)">
+<rect x="24" y="0" width="1872" height="580" rx="20" fill="#EEE8F3"/>
+<text x="50" y="43" font-size="23" font-weight="700">3  PUBLISHED QUESTIONS &amp; IMMUTABLE REVISIONS</text>
+<text x="50" y="76" font-size="18" fill="#515765">Editing appends a revision; request context keeps its original question_id + revision.</text>
+<path d="M 430,218 L 530,218 L 530,230" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="421.4" y="195" width="117.2" height="22" rx="4" fill="#EEE8F3"/>
+<text x="480" y="210" text-anchor="middle" font-size="16" fill="#515765">author 1 : N</text>
+<path d="M 910,230 L 1010,230 L 1010,254" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="892.8" y="207" width="134.4" height="22" rx="4" fill="#EEE8F3"/>
+<text x="960" y="222" text-anchor="middle" font-size="16" fill="#515765">1 : N versions</text>
+<path d="M 1390,254 L 1490,254 L 1490,278" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1411.5" y="231" width="57" height="22" rx="4" fill="#EEE8F3"/>
+<text x="1440" y="246" text-anchor="middle" font-size="16" fill="#515765">1 : 1</text>
+<path d="M 910,458 L 1200,458 L 1200,358" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1026.5" y="435" width="57" height="22" rx="4" fill="#EEE8F3"/>
+<text x="1055" y="450" text-anchor="middle" font-size="16" fill="#515765">1 : N</text>
+<g id="view1558-users"><rect x="50" y="150" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M62,150 H418 Q430,150 430,162 V196 H50 V162 Q50,150 62,150" fill="#30334B"/>
+<text x="66" y="180" font-size="20" font-weight="700" fill="#FFFFFF">users</text>
+<text x="414" y="180" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="66" y="223" font-size="16">id</text>
+<text x="414" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="66" y="247" font-size="16">auth_subject</text>
+<text x="414" y="247" font-size="13" text-anchor="end" fill="#717887">UK</text>
+<text x="66" y="271" font-size="16">email</text>
+<text x="414" y="271" font-size="13" text-anchor="end" fill="#717887">UK</text>
+</g>
+<g id="view1558-questions"><rect x="530" y="150" width="380" height="160" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,150 H898 Q910,150 910,162 V196 H530 V162 Q530,150 542,150" fill="#30334B"/>
+<text x="546" y="180" font-size="20" font-weight="700" fill="#FFFFFF">questions</text>
+<text x="546" y="223" font-size="16">id</text>
+<text x="894" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="546" y="247" font-size="16">author_id</text>
+<text x="894" y="247" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="271" font-size="16">current_revision</text>
+<text x="894" y="271" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="295" font-size="16">status</text>
+<text x="894" y="295" font-size="13" text-anchor="end" fill="#717887">text</text>
+</g>
+<g id="view1558-questionRevisions"><rect x="1010" y="150" width="380" height="208" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1022,150 H1378 Q1390,150 1390,162 V196 H1010 V162 Q1010,150 1022,150" fill="#30334B"/>
+<text x="1026" y="180" font-size="20" font-weight="700" fill="#FFFFFF">question_revisions</text>
+<text x="1026" y="223" font-size="16">question_id</text>
+<text x="1374" y="223" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="1026" y="247" font-size="16">revision</text>
+<text x="1374" y="247" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1026" y="271" font-size="16">community_id</text>
+<text x="1374" y="271" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="295" font-size="16">title</text>
+<text x="1374" y="295" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1026" y="319" font-size="16">tried</text>
+<text x="1374" y="319" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1026" y="343" font-size="16">goal</text>
+<text x="1374" y="343" font-size="13" text-anchor="end" fill="#717887">text</text>
+</g>
+<g id="view1558-questionPreferences"><rect x="1490" y="150" width="380" height="256" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1502,150 H1858 Q1870,150 1870,162 V196 H1490 V162 Q1490,150 1502,150" fill="#30334B"/>
+<text x="1506" y="180" font-size="20" font-weight="700" fill="#FFFFFF">question_preferences</text>
+<text x="1506" y="223" font-size="16">question_id</text>
+<text x="1854" y="223" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="1506" y="247" font-size="16">revision</text>
+<text x="1854" y="247" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="1506" y="271" font-size="16">start_date</text>
+<text x="1854" y="271" font-size="13" text-anchor="end" fill="#717887">date</text>
+<text x="1506" y="295" font-size="16">end_date</text>
+<text x="1854" y="295" font-size="13" text-anchor="end" fill="#717887">date</text>
+<text x="1506" y="319" font-size="16">time_zone</text>
+<text x="1854" y="319" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1506" y="343" font-size="16">duration_kind</text>
+<text x="1854" y="343" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1506" y="367" font-size="16">paid_help</text>
+<text x="1854" y="367" font-size="13" text-anchor="end" fill="#717887">bool</text>
+<text x="1506" y="391" font-size="16">skill_exchange</text>
+<text x="1854" y="391" font-size="13" text-anchor="end" fill="#717887">bool</text>
+</g>
+<g id="view1558-communities"><rect x="530" y="390" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,390 H898 Q910,390 910,402 V436 H530 V402 Q530,390 542,390" fill="#30334B"/>
+<text x="546" y="420" font-size="20" font-weight="700" fill="#FFFFFF">communities</text>
+<text x="894" y="420" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="546" y="463" font-size="16">id</text>
+<text x="894" y="463" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="546" y="487" font-size="16">slug</text>
+<text x="894" y="487" font-size="13" text-anchor="end" fill="#717887">UK</text>
+<text x="546" y="511" font-size="16">name</text>
+<text x="894" y="511" font-size="13" text-anchor="end" fill="#717887">UK</text>
+</g>
+<text x="50" y="563" font-size="17" fill="#515765">current_revision is a deferred FK to one retained revision. Dates, daily window, budget and duration live in preferences.</text>
+</g>
+<g transform="translate(0 2162)">
+<rect x="24" y="0" width="1872" height="930" rx="20" fill="#E5EEE9"/>
+<text x="50" y="43" font-size="23" font-weight="700">4  REQUESTS &amp; ACCEPTED SESSIONS</text>
+<text x="50" y="76" font-size="18" fill="#515765">Requester and helper are different users. A pending request is not a booking or a payment.</text>
+<path d="M 240,286 L 240,430 L 720,430 L 720,480" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="369.8" y="407" width="220.4" height="22" rx="4" fill="#E5EEE9"/>
+<text x="480" y="422" text-anchor="middle" font-size="16" fill="#515765">requester + helper 1 : N</text>
+<path d="M 720,382 L 720,480" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="665.7" y="408" width="108.6" height="22" rx="4" fill="#E5EEE9"/>
+<text x="720" y="423" text-anchor="middle" font-size="16" fill="#515765">offer 1 : N</text>
+<path d="M 1200,334 L 1200,460 L 940,460 L 940,570 L 910,570 L 910,668" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1007.1" y="437" width="125.8" height="22" rx="4" fill="#E5EEE9"/>
+<text x="1070" y="452" text-anchor="middle" font-size="16" fill="#515765">slot 0..1 : N</text>
+<path d="M 1680,358 L 1680,450 L 970,450 L 970,650 L 910,650 L 910,668" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="1257.8" y="427" width="134.4" height="22" rx="4" fill="#E5EEE9"/>
+<text x="1325" y="442" text-anchor="middle" font-size="16" fill="#515765">revision 1 : N</text>
+<path d="M 430,628 L 530,628 L 530,668" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="412.8" y="605" width="134.4" height="22" rx="4" fill="#E5EEE9"/>
+<text x="480" y="620" text-anchor="middle" font-size="16" fill="#515765">duration 1 : N</text>
+<path d="M 910,668 L 1010,668 L 1010,640" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="918.6" y="645" width="82.8" height="22" rx="4" fill="#E5EEE9"/>
+<text x="960" y="660" text-anchor="middle" font-size="16" fill="#515765">1 : 0..1</text>
+<path d="M 720,856 L 720,890 L 485,890 L 485,668 L 530,668" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="539.6" y="867" width="125.8" height="22" rx="4" fill="#E5EEE9"/>
+<text x="602.5" y="882" text-anchor="middle" font-size="16" fill="#515765">replaces 0..1</text>
+<g id="view2162-users"><rect x="50" y="150" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M62,150 H418 Q430,150 430,162 V196 H50 V162 Q50,150 62,150" fill="#30334B"/>
+<text x="66" y="180" font-size="20" font-weight="700" fill="#FFFFFF">users</text>
+<text x="414" y="180" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="66" y="223" font-size="16">id</text>
+<text x="414" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="66" y="247" font-size="16">auth_subject</text>
+<text x="414" y="247" font-size="13" text-anchor="end" fill="#717887">UK</text>
+<text x="66" y="271" font-size="16">email</text>
+<text x="414" y="271" font-size="13" text-anchor="end" fill="#717887">UK</text>
+</g>
+<g id="view2162-offers"><rect x="530" y="150" width="380" height="232" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,150 H898 Q910,150 910,162 V196 H530 V162 Q530,150 542,150" fill="#30334B"/>
+<text x="546" y="180" font-size="20" font-weight="700" fill="#FFFFFF">offers</text>
+<text x="894" y="180" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="546" y="223" font-size="16">id</text>
+<text x="894" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="546" y="247" font-size="16">helper_id</text>
+<text x="894" y="247" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="271" font-size="16">community_id</text>
+<text x="894" y="271" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="295" font-size="16">skill_id</text>
+<text x="894" y="295" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="319" font-size="16">hourly_rate</text>
+<text x="894" y="319" font-size="13" text-anchor="end" fill="#717887">decimal</text>
+<text x="546" y="343" font-size="16">format</text>
+<text x="894" y="343" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="546" y="367" font-size="16">active</text>
+<text x="894" y="367" font-size="13" text-anchor="end" fill="#717887">bool</text>
+</g>
+<g id="view2162-availabilitySlots"><rect x="1010" y="150" width="380" height="184" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1022,150 H1378 Q1390,150 1390,162 V196 H1010 V162 Q1010,150 1022,150" fill="#30334B"/>
+<text x="1026" y="180" font-size="20" font-weight="700" fill="#FFFFFF">availability_slots</text>
+<text x="1374" y="180" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="1026" y="223" font-size="16">id</text>
+<text x="1374" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1026" y="247" font-size="16">offer_id</text>
+<text x="1374" y="247" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="271" font-size="16">starts_at</text>
+<text x="1374" y="271" font-size="13" text-anchor="end" fill="#717887">datetime</text>
+<text x="1026" y="295" font-size="16">ends_at</text>
+<text x="1374" y="295" font-size="13" text-anchor="end" fill="#717887">datetime</text>
+<text x="1026" y="319" font-size="16">active</text>
+<text x="1374" y="319" font-size="13" text-anchor="end" fill="#717887">bool</text>
+</g>
+<g id="view2162-questionRevisions"><rect x="1490" y="150" width="380" height="208" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1502,150 H1858 Q1870,150 1870,162 V196 H1490 V162 Q1490,150 1502,150" fill="#30334B"/>
+<text x="1506" y="180" font-size="20" font-weight="700" fill="#FFFFFF">question_revisions</text>
+<text x="1854" y="180" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="1506" y="223" font-size="16">question_id</text>
+<text x="1854" y="223" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="1506" y="247" font-size="16">revision</text>
+<text x="1854" y="247" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1506" y="271" font-size="16">community_id</text>
+<text x="1854" y="271" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1506" y="295" font-size="16">title</text>
+<text x="1854" y="295" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1506" y="319" font-size="16">tried</text>
+<text x="1854" y="319" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1506" y="343" font-size="16">goal</text>
+<text x="1854" y="343" font-size="13" text-anchor="end" fill="#717887">text</text>
+</g>
+<g id="view2162-offerDurations"><rect x="50" y="560" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M62,560 H418 Q430,560 430,572 V606 H50 V572 Q50,560 62,560" fill="#30334B"/>
+<text x="66" y="590" font-size="20" font-weight="700" fill="#FFFFFF">offer_durations</text>
+<text x="414" y="590" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="66" y="633" font-size="16">offer_id</text>
+<text x="414" y="633" font-size="13" text-anchor="end" fill="#717887">PK, FK</text>
+<text x="66" y="657" font-size="16">minutes</text>
+<text x="414" y="657" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="66" y="681" font-size="16">active</text>
+<text x="414" y="681" font-size="13" text-anchor="end" fill="#717887">bool</text>
+</g>
+<g id="view2162-sessionRequests"><rect x="530" y="480" width="380" height="376" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,480 H898 Q910,480 910,492 V526 H530 V492 Q530,480 542,480" fill="#30334B"/>
+<text x="546" y="510" font-size="20" font-weight="700" fill="#FFFFFF">session_requests</text>
+<text x="546" y="553" font-size="16">id</text>
+<text x="894" y="553" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="546" y="577" font-size="16">requester_id</text>
+<text x="894" y="577" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="601" font-size="16">helper_id</text>
+<text x="894" y="601" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="625" font-size="16">offer_id</text>
+<text x="894" y="625" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="649" font-size="16">question_id</text>
+<text x="894" y="649" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="673" font-size="16">question_revision</text>
+<text x="894" y="673" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="697" font-size="16">availability_slot_id</text>
+<text x="894" y="697" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="721" font-size="16">duration_minutes</text>
+<text x="894" y="721" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="745" font-size="16">starts_at</text>
+<text x="894" y="745" font-size="13" text-anchor="end" fill="#717887">datetime</text>
+<text x="546" y="769" font-size="16">total_snapshot</text>
+<text x="894" y="769" font-size="13" text-anchor="end" fill="#717887">decimal</text>
+<text x="546" y="793" font-size="16">preferences_agreed_at</text>
+<text x="894" y="793" font-size="13" text-anchor="end" fill="#717887">datetime</text>
+<text x="546" y="817" font-size="16">replaces_request_id</text>
+<text x="894" y="817" font-size="13" text-anchor="end" fill="#717887">FK, UK</text>
+<text x="546" y="841" font-size="16">status</text>
+<text x="894" y="841" font-size="13" text-anchor="end" fill="#717887">text</text>
+</g>
+<g id="view2162-sessions"><rect x="1010" y="560" width="380" height="160" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1022,560 H1378 Q1390,560 1390,572 V606 H1010 V572 Q1010,560 1022,560" fill="#30334B"/>
+<text x="1026" y="590" font-size="20" font-weight="700" fill="#FFFFFF">sessions</text>
+<text x="1026" y="633" font-size="16">id</text>
+<text x="1374" y="633" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1026" y="657" font-size="16">request_id</text>
+<text x="1374" y="657" font-size="13" text-anchor="end" fill="#717887">FK, UK</text>
+<text x="1026" y="681" font-size="16">request_status</text>
+<text x="1374" y="681" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="705" font-size="16">status</text>
+<text x="1374" y="705" font-size="13" text-anchor="end" fill="#717887">text</text>
+</g>
+<text x="50" y="913" font-size="17" fill="#515765">Preference consent is per request. Pending edits withdraw the original and create a linked replacement with the same participants.</text>
+</g>
+<g transform="translate(0 3116)">
+<rect x="24" y="0" width="1872" height="430" rx="20" fill="#F3E9E0"/>
+<text x="50" y="43" font-size="23" font-weight="700">5  TWO-PERSON CONVERSATIONS</text>
+<text x="50" y="76" font-size="18" fill="#515765">The local API persists conversations and messages and checks participant permissions. No cloud deployment.</text>
+<path d="M 430,218 L 530,218" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="421.4" y="195" width="117.2" height="22" rx="4" fill="#F3E9E0"/>
+<text x="480" y="210" text-anchor="middle" font-size="16" fill="#515765">2 user roles</text>
+<path d="M 910,218 L 1010,218 L 1010,242" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="931.5" y="195" width="57" height="22" rx="4" fill="#F3E9E0"/>
+<text x="960" y="210" text-anchor="middle" font-size="16" fill="#515765">1 : N</text>
+<path d="M 240,150 L 240,110 L 1200,110 L 1200,150" fill="none" stroke="#687078" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="661.4" y="87" width="117.2" height="22" rx="4" fill="#F3E9E0"/>
+<text x="720" y="102" text-anchor="middle" font-size="16" fill="#515765">sender 1 : N</text>
+<g id="view3116-users"><rect x="50" y="150" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M62,150 H418 Q430,150 430,162 V196 H50 V162 Q50,150 62,150" fill="#30334B"/>
+<text x="66" y="180" font-size="20" font-weight="700" fill="#FFFFFF">users</text>
+<text x="414" y="180" font-size="12" text-anchor="end" fill="#DDE3E7">REF</text>
+<text x="66" y="223" font-size="16">id</text>
+<text x="414" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="66" y="247" font-size="16">auth_subject</text>
+<text x="414" y="247" font-size="13" text-anchor="end" fill="#717887">UK</text>
+<text x="66" y="271" font-size="16">email</text>
+<text x="414" y="271" font-size="13" text-anchor="end" fill="#717887">UK</text>
+</g>
+<g id="view3116-conversations"><rect x="530" y="150" width="380" height="136" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M542,150 H898 Q910,150 910,162 V196 H530 V162 Q530,150 542,150" fill="#30334B"/>
+<text x="546" y="180" font-size="20" font-weight="700" fill="#FFFFFF">conversations</text>
+<text x="546" y="223" font-size="16">id</text>
+<text x="894" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="546" y="247" font-size="16">user_one_id</text>
+<text x="894" y="247" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="546" y="271" font-size="16">user_two_id</text>
+<text x="894" y="271" font-size="13" text-anchor="end" fill="#717887">FK</text>
+</g>
+<g id="view3116-messages"><rect x="1010" y="150" width="380" height="184" rx="12" fill="#FFFFFF" stroke="#BAC1C5" stroke-width="1.5"/>
+<path d="M1022,150 H1378 Q1390,150 1390,162 V196 H1010 V162 Q1010,150 1022,150" fill="#30334B"/>
+<text x="1026" y="180" font-size="20" font-weight="700" fill="#FFFFFF">messages</text>
+<text x="1026" y="223" font-size="16">id</text>
+<text x="1374" y="223" font-size="13" text-anchor="end" fill="#717887">PK</text>
+<text x="1026" y="247" font-size="16">conversation_id</text>
+<text x="1374" y="247" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="271" font-size="16">sender_id</text>
+<text x="1374" y="271" font-size="13" text-anchor="end" fill="#717887">FK</text>
+<text x="1026" y="295" font-size="16">body</text>
+<text x="1374" y="295" font-size="13" text-anchor="end" fill="#717887">text</text>
+<text x="1026" y="319" font-size="16">client_message_key</text>
+<text x="1374" y="319" font-size="13" text-anchor="end" fill="#717887">text</text>
+</g>
+<text x="50" y="413" font-size="17" fill="#515765">Conversation pairs are unique and ordered. The sender must be one of the two participants; the API also controls who can read.</text>
+</g>
+<text x="50" y="3605" font-size="18" fill="#626776">Updated 2026-10-18 · Immutable revisions, slot versions and request snapshots · Acceptance, replacement and overlap checks run in API transactions.</text>
+</g></svg>

@@ -1,0 +1,231 @@
+{
+  "capture_date": "2026-11-13",
+  "source_commit": "e8a7b2ab97f98ee7cc838a09af8419962c2a1693",
+  "evidence_type": "Responsive browser interface catalogue",
+  "screens": [
+    {
+      "id": "home",
+      "title": "Discover your next step",
+      "group": "Discovery",
+      "file": "screens/home.jpg"
+    },
+    {
+      "id": "search",
+      "title": "Search posts, peers and communities",
+      "group": "Discovery",
+      "file": "screens/search.jpg"
+    },
+    {
+      "id": "communities",
+      "title": "Find a learning community",
+      "group": "Discovery",
+      "file": "screens/communities.jpg"
+    },
+    {
+      "id": "community",
+      "title": "Explore a community",
+      "group": "Discovery",
+      "file": "screens/community.jpg"
+    },
+    {
+      "id": "community-question",
+      "title": "Read another student\u2019s question",
+      "group": "Questions",
+      "file": "screens/community-question.jpg"
+    },
+    {
+      "id": "ask",
+      "title": "Describe the problem",
+      "group": "Questions",
+      "file": "screens/ask.jpg"
+    },
+    {
+      "id": "preferences",
+      "title": "Choose flexible preferences",
+      "group": "Questions",
+      "file": "screens/preferences.jpg"
+    },
+    {
+      "id": "review-question",
+      "title": "Review before publishing",
+      "group": "Questions",
+      "file": "screens/review-question.jpg"
+    },
+    {
+      "id": "open-questions",
+      "title": "Return to your questions",
+      "group": "Questions",
+      "file": "screens/open-questions.jpg"
+    },
+    {
+      "id": "question",
+      "title": "Revisit a published question",
+      "group": "Questions",
+      "file": "screens/question.jpg"
+    },
+    {
+      "id": "question-drafts",
+      "title": "Keep unfinished work",
+      "group": "Questions",
+      "file": "screens/question-drafts.jpg"
+    },
+    {
+      "id": "recommended",
+      "title": "Compare relevant helpers",
+      "group": "Peer help",
+      "file": "screens/recommended.jpg"
+    },
+    {
+      "id": "peer",
+      "title": "Know who you are learning with",
+      "group": "Peer help",
+      "file": "screens/peer.jpg"
+    },
+    {
+      "id": "booking",
+      "title": "Choose session details",
+      "group": "Booking",
+      "file": "screens/booking.jpg"
+    },
+    {
+      "id": "scope",
+      "title": "Review scope and terms",
+      "group": "Booking",
+      "file": "screens/scope.jpg"
+    },
+    {
+      "id": "request",
+      "title": "See the confirmed request",
+      "group": "Booking",
+      "file": "screens/request.jpg"
+    },
+    {
+      "id": "sessions",
+      "title": "Separate questions, offers and activity",
+      "group": "Activity",
+      "file": "screens/sessions.jpg"
+    },
+    {
+      "id": "pending-requests",
+      "title": "Check pending activity",
+      "group": "Activity",
+      "file": "screens/pending-requests.jpg"
+    },
+    {
+      "id": "confirmed-sessions",
+      "title": "Find your upcoming session",
+      "group": "Activity",
+      "file": "screens/confirmed-sessions.jpg"
+    },
+    {
+      "id": "offer-history",
+      "title": "Preserve historical records",
+      "group": "Activity",
+      "file": "screens/offer-history.jpg"
+    },
+    {
+      "id": "open-offers",
+      "title": "Manage your skills",
+      "group": "Helping",
+      "file": "screens/open-offers.jpg"
+    },
+    {
+      "id": "my-offer",
+      "title": "Inspect an owned offer",
+      "group": "Helping",
+      "file": "screens/my-offer.jpg"
+    },
+    {
+      "id": "edit-offer",
+      "title": "Edit availability and terms",
+      "group": "Helping",
+      "file": "screens/edit-offer.jpg"
+    },
+    {
+      "id": "new-offer",
+      "title": "Share a new skill",
+      "group": "Helping",
+      "file": "screens/new-offer.jpg"
+    },
+    {
+      "id": "offer-skills",
+      "title": "Respond with relevant help",
+      "group": "Helping",
+      "file": "screens/offer-skills.jpg"
+    },
+    {
+      "id": "question-offers",
+      "title": "Track offers of help",
+      "group": "Helping",
+      "file": "screens/question-offers.jpg"
+    },
+    {
+      "id": "messages",
+      "title": "Continue the conversation",
+      "group": "Communication",
+      "file": "screens/messages.jpg"
+    },
+    {
+      "id": "chat",
+      "title": "Keep the conversation focused",
+      "group": "Communication",
+      "file": "screens/chat.jpg"
+    },
+    {
+      "id": "notifications",
+      "title": "Review session updates",
+      "group": "Activity",
+      "file": "screens/notifications.jpg"
+    },
+    {
+      "id": "you",
+      "title": "A single account, two roles",
+      "group": "Profile",
+      "file": "screens/you.jpg"
+    },
+    {
+      "id": "profile",
+      "title": "Share your work and experience",
+      "group": "Profile",
+      "file": "screens/profile.jpg"
+    },
+    {
+      "id": "auth",
+      "title": "Access your account",
+      "group": "Account",
+      "file": "screens/auth.jpg"
+    }
+  ],
+  "actual_image_pixels": {
+    "width": 880,
+    "height": 1912
+  },
+  "css_viewport": {
+    "width": 440,
+    "height": 956
+  },
+  "fictional_data": true,
+  "feature_aliases": {
+    "question": "ask",
+    "community": "community",
+    "discovery": "recommended",
+    "profile": "peer",
+    "offer": "edit-offer",
+    "review": "scope",
+    "sessions": "confirmed-sessions",
+    "messages": "chat"
+  },
+  "excluded_from_catalogue": [
+    "Developer design-system reference",
+    "Redirect aliases",
+    "Legacy fixture-only thread",
+    "Infrastructure and not-found routes",
+    "Unseeded individual offer-of-help detail"
+  ],
+  "limits": [
+    "Distinct screens and states, not every possible state or long-form scroll position.",
+    "Browser presentation is separate from native-device acceptance.",
+    "Prepared demonstration data is separate from participant-study evidence.",
+    "No credentials or private participant records are included."
+  ]
+}

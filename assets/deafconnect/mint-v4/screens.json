@@ -1,0 +1,229 @@
+{
+  "figmaFile": "7annlgZJJ5uFOg7hOpKdup",
+  "page": "05 · Editorial Mint / V4",
+  "source": "Native Figma PNG exports; screen 18 via native screenshot API",
+  "fee": {
+    "currency": "USD",
+    "amount": 30,
+    "unit": "visit",
+    "sample": true
+  },
+  "screens": [
+    {
+      "number": 1,
+      "name": "Welcome",
+      "source": "01.png",
+      "web": "01.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "75b671bba6eb7245528fd30801cc3f009bcd8d9a9f19c7aa837550a18abbe0cc"
+    },
+    {
+      "number": 2,
+      "name": "Sign in",
+      "source": "02.png",
+      "web": "02.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "506aa9952dd1c70db8eeb1b235f7660880b2f05be96affad1a3b75a463472fa0"
+    },
+    {
+      "number": 3,
+      "name": "Communication preferences",
+      "source": "03.png",
+      "web": "03.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "4ec18ffb8613bf1e798ed9fcbfe86ca3a1bec7f982ac41d3f29661fdbd898d57"
+    },
+    {
+      "number": 4,
+      "name": "Home",
+      "source": "04.png",
+      "web": "04.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "597c14f76a6b22ec6c6ee795a73a99946483f47cdafa37532684b61218c29c3b"
+    },
+    {
+      "number": 5,
+      "name": "My care",
+      "source": "05.png",
+      "web": "05.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "b062a996b735f7d0428c413f400fe3045077f2fdba7debb7b24da5f7ee729dcd"
+    },
+    {
+      "number": 6,
+      "name": "Talk together",
+      "source": "06.png",
+      "web": "06.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "123c645fe627701fc8429c84b630769ea9877af3bf8b2734cfe422e9dd2c5d6e"
+    },
+    {
+      "number": 7,
+      "name": "Review appointment",
+      "source": "07.png",
+      "web": "07.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "a813f0c86ed7c4ecc74d1bac1608d6246d1e374b6d84a0c9e4c884681c738f92"
+    },
+    {
+      "number": 8,
+      "name": "Appointment confirmed",
+      "source": "08.png",
+      "web": "08.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "fb2b5263c5493d35cc8656cd31454cd68a3b7bc98ded520a9d097280e2451342"
+    },
+    {
+      "number": 9,
+      "name": "How shared reading works",
+      "source": "09.png",
+      "web": "09.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "b42cb6dcb89b83f38b64bbcb8e36ca4871e59c7ef3cd4308bbfa1aa4d419d86d"
+    },
+    {
+      "number": 10,
+      "name": "Write a private message",
+      "source": "10.png",
+      "web": "10.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "f4f1484ad1e90f93e1dbd3a7926a69995d88eea76034d732c5a7f909b9a986c4"
+    },
+    {
+      "number": 11,
+      "name": "Capture a sign message",
+      "source": "11.png",
+      "web": "11.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "ea92e7f8fbc4624e26b8c5ad1e246bffa551cd833d0230f4be30f388d404fd0c"
+    },
+    {
+      "number": 12,
+      "name": "Review sign translation",
+      "source": "12.png",
+      "web": "12.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "9773b972bf26f24eef81ef739af528f7278011c2aa63c6cb062fe0a25e769500"
+    },
+    {
+      "number": 13,
+      "name": "Shared conversation — patient",
+      "source": "13.png",
+      "web": "13.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "73b993a5f8d38257a4083216ac5915148f2dd08f26eadb9969aad4ead346b71f"
+    },
+    {
+      "number": 14,
+      "name": "Shared conversation — care team",
+      "source": "14.png",
+      "web": "14.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "3f1759ae01495526483a0f3b126009bbdc6d498c7d4ca3eb63ba87855820a713"
+    },
+    {
+      "number": 15,
+      "name": "Conversation record",
+      "source": "15.png",
+      "web": "15.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "925e2ebd340a4644aaf3b0809c223a522c213e3cd09aef60ec5d2d7ab976fdb3"
+    },
+    {
+      "number": 16,
+      "name": "Shared large text",
+      "source": "16.png",
+      "web": "16.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "2cc105ce4b64dacabb17b42b7fa7919441072d2e72e580de8d2a5e401223ddaa"
+    },
+    {
+      "number": 17,
+      "name": "Prepare for a video visit",
+      "source": "17.png",
+      "web": "17.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "6fb057c8078d36cc1e64c76260479a0327b03c1d5fa210cf308b4ef9885b5cd8"
+    },
+    {
+      "number": 18,
+      "name": "Captioned video follow-up",
+      "source": "18.png",
+      "web": "18.webp",
+      "width": 402,
+      "height": 874,
+      "sha256": "0e1864c41fcbce76b63dab9665dddf93c70b75fc4218e4e5e011ff0e51142001"
+    },
+    {
+      "number": 19,
+      "name": "Choose a department",
+      "source": "19.png",
+      "web": "19.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "37ea37a833722ea264b5d895bd379dfa0b7cd4f6cfc55af51060e9b3cd43a216"
+    },
+    {
+      "number": 20,
+      "name": "Describe symptoms",
+      "source": "20.png",
+      "web": "20.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "5c9162169ad8155f70e11a732e8c61b55d0bc7a4e5dcb6158a682e968ced40ca"
+    },
+    {
+      "number": 21,
+      "name": "Focused follow-up",
+      "source": "21.png",
+      "web": "21.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "db85101a1be0563e6391d5fba1deb1ddc8f7f8830c9349c1c2c4a1d2c28b2e3b"
+    },
+    {
+      "number": 22,
+      "name": "Suggested department",
+      "source": "22.png",
+      "web": "22.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "1b0eb06ea810ce9b62221a223523b765ad40f96777552bcc5f400be40c69b17a"
+    },
+    {
+      "number": 23,
+      "name": "Doctor and time",
+      "source": "23.png",
+      "web": "23.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "2fe5263a32539610db921e36b8561cf5c6c9ab2f728a10b92fbecb5869161910"
+    },
+    {
+      "number": 24,
+      "name": "Care team — private reply",
+      "source": "24.png",
+      "web": "24.webp",
+      "width": 804,
+      "height": 1748,
+      "sha256": "ca6fc399ea23eb2f71871f4a0cfd9e8d16c9a1fb62b0a43ae63790244c271c31"
+    }
+  ]
+}

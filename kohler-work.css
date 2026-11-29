@@ -1,0 +1,35 @@
+.home-work-card.home-kohler {
+  background: #eaf0ed;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+.home-kohler .home-work-copy { position: relative; z-index: 1; }
+.home-kohler .kohler-card-cover {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 156px;
+  object-fit: cover;
+}
+#kohler .kohler-work-cover {
+  display: block;
+  align-self: center;
+  overflow: hidden;
+  border-radius: 22px;
+  aspect-ratio: 4 / 3;
+  background: #c4d6d1;
+}
+#kohler .kohler-work-cover img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+}
+#kohler .button-link { margin-top: 12px; }
+.work-rail a[data-project-link="kohler"].active {
+  color: #285951;
+  box-shadow: 0 0 0 9px rgba(40,89,81,.1);
+}
+@media (max-width: 850px) {
+  #kohler { grid-template-columns: minmax(0,1fr); }
+  #kohler .kohler-work-cover { width: 100%; max-height: 55svh; }
+}

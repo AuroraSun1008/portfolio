@@ -1,0 +1,82 @@
+/* Deaf Connect only: final prototype previews within the existing Work story. */
+#deafconnect .deaf-icon {
+  background: linear-gradient(135deg, #e6f3ef, #75c9c8);
+}
+
+#deafconnect .deaf-icon svg {
+  width: 40px;
+  height: 40px;
+  fill: none;
+  stroke: #205b56;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.6;
+}
+
+#deafconnect .project-stats span {
+  border-color: rgba(53, 143, 136, 0.2);
+  background: #e6f3ef;
+  color: #205b56;
+}
+
+#deafconnect .button-link:hover {
+  border-color: #358f88;
+  background: #e6f3ef;
+  color: #205b56;
+}
+
+.work-rail a[data-project-link="deafconnect"].active {
+  color: #358f88;
+  box-shadow: 0 0 0 9px rgba(53, 143, 136, 0.1);
+}
+
+#deafconnect .deafconnect-work-strip {
+  align-items: end;
+  scrollbar-color: #358f88 transparent;
+}
+
+#deafconnect .deafconnect-work-shot {
+  flex: 0 0 246px;
+  margin: 0;
+  scroll-snap-align: center;
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+#deafconnect .deafconnect-work-shot img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border: 10px solid rgba(255, 255, 255, 0.82);
+  border-radius: 28px;
+  background: #e6f3ef;
+  box-shadow: 0 22px 70px rgba(23, 23, 29, 0.12);
+}
+
+#deafconnect .deafconnect-work-shot figcaption {
+  padding: 18px 4px 0;
+}
+
+#deafconnect .deafconnect-work-shot h2 {
+  margin: 0 0 8px;
+  font-family: var(--serif);
+  font-size: 34px;
+  letter-spacing: -0.045em;
+}
+
+#deafconnect .deafconnect-work-shot p {
+  margin: 0;
+  color: rgba(23, 23, 29, 0.68);
+  font-size: 14px;
+  line-height: 1.42;
+}
+
+#deafconnect .deafconnect-work-shot:hover {
+  transform: translateY(-14px) scale(1.03);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #deafconnect .deafconnect-work-shot {
+    transition: none;
+  }
+}

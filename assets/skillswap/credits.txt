@@ -1,0 +1,100 @@
+SkillSwap portfolio media credits — updated November 16, 2026
+
+Team product: Jiumo Li, Judy Gao, Aurora Sun.
+Aurora: the complete mobile app UI/UX redesign and visual system after the shift from web to phone, including the color palette, discovery, questions, profiles, messaging and booking; implementation contributions across recommendations/matching, profiles, booking, the data model and booking backend; engineering review and video script.
+Teammates: the original hand-drawn, low-fidelity web concept sketches. After professor feedback, the team changed direction to a phone app. Individual sketch artists are not identified in these credits.
+Judy: usability testing, design and revision feedback, and supplied Home and Communities captures.
+Jiumo: usability testing, design and revision feedback, team documentation, original screen recordings, rough cut and sound.
+Backend integration and shared product implementation evolved through coordinated work and review.
+
+home-before-judy.png / home-after-judy.png / communities-after-judy.png
+Mobile app UI/UX and visual design by Aurora Sun. Captures supplied by Judy on November 1, 2026. Prototype/demo content.
+Stock portraits and community imagery are illustrative, not account owners or study participants. Pexels creators: Andrea Piacquadio, SHVETS production, fauxels and Ron Lach. Detailed original-source attribution follows below.
+
+booking-scope-consent.jpg / booking-accepted-narrow.jpg
+October 18 engineering walkthrough of Aurora's booking revision (PR10, 5c19efb). Disposable QA accounts. Browser captures, not physical-device research or collected payments.
+
+team-paper-prototype.png
+Original hand-drawn, low-fidelity web concept by teammates, captured September 27. This process artifact preceded professor feedback and the shift to a phone app. Aurora designed the later mobile app UI/UX and visual system.
+
+historical-core-erd.svg
+Historical core model through migration 5, October 18. Not the entire later hosted schema.
+
+acceptance-demo.mp4 / poster.png
+Derived from Jiumo's November 11 SkillSwap_Vision_Full_Preview_Discord.mp4, original 50.000–55.500 seconds. Silent 5.5-second excerpt and confirmed-screen still. Recording/editing: Jiumo; script and mobile app UI/UX/visual design: Aurora. Team project with collaborative implementation. Fictional demo accounts. No soundtrack or dramatized opening included.
+
+
+## Phone media re-capture — November 13, 2026
+
+The displayed phone screenshots and acceptance recording in capture-2026-11-13/ were captured by Aurora Sun with Codex assistance in a 440 × 956 CSS-pixel responsive browser viewport, with 3× raster capture (1320 × 2868). This matches the iPhone 17 Pro Max display proportion; it is browser presentation evidence, not a native-device test. No screenshot content was stretched to fill a frame.
+
+home-current.jpg / communities-current.jpg / booking-review.jpg / booking-confirmed.jpg / acceptance-demo.mp4 / poster.jpg / acceptance-demo.vtt
+Merged develop build e8a7b2ab97f98ee7cc838a09af8419962c2a1693. Fresh fictional accounts and prepared session data; genuine interface actions. UI/UX: Aurora Sun. Responsive capture and edit: Aurora, Codex-assisted. The caption track describes the recorded actions. These are technical product demonstrations, not participant sessions.
+
+home-historical.jpg
+Historical October 9 source snapshot 8173f53a3e0505edeaf1e5b3b1b303621559ce63, re-captured November 13 with fictional fixtures. This earlier Home interface is not the current release.
+
+history-before.jpg
+Historical October 31 source snapshot 9206f368be5c00b9b1406b9b76da35bd6d8fc4a7, re-captured November 13 with fictional fixtures.
+
+history-after.jpg
+Historical repair snapshot: 94cf66b plus the retained beta-flow-recovery repair files, re-captured November 13 with matching fictional fixtures. This reproduction demonstrates the historical grouping change; it is not a participant retest or current hosted-release claim.
+
+The earlier originals remain archived in this folder: home-before-judy.png, home-after-judy.png, communities-after-judy.png, history-before.jpg, history-after.jpg, booking-scope-consent.jpg, booking-accepted-narrow.jpg, acceptance-demo.mp4, poster.png and acceptance-demo.vtt. Judy’s original supplied captures and Jiumo’s original team recording retain their credits below. No new capture is attributed to them.
+
+# Bundled beta stock photography
+
+These are illustrative stock photos for the beta interface. They do not depict or identify SkillSwap account owners and do not imply endorsement by the people pictured. Existing member-supplied photo URLs take precedence. Accounts without a supplied photo receive a deterministic choice from the three bundled portraits; multiple accounts can share a stock photo. The same account identity chooses the same photo on its profile, skill posts and question posts.
+
+Downloaded from the original Pexels image pages under the [Pexels License](https://www.pexels.com/license/). Pexels describes these photos as free to use in websites/apps; do not imply endorsement, redistribute as a stock service, or sell unaltered copies. Cropped/resized and JPEG optimized for this app. Exact download URLs are in `assets/stock/credits.json`.
+
+| Asset | Photographer | Original source |
+| --- | --- | --- |
+| portrait-1.jpg | Andrea Piacquadio | https://www.pexels.com/photo/woman-in-collared-shirt-774909/ |
+| portrait-2.jpg | SHVETS production | https://www.pexels.com/photo/close-up-shot-of-a-man-smiling-7191768/ |
+| portrait-3.jpg | nappy | https://www.pexels.com/photo/portrait-photo-of-woman-smiling-2362887/ |
+| community-design.jpg | fauxels | https://www.pexels.com/photo/person-using-computer-3183184/ |
+| community-motion.jpg | Ron Lach | https://www.pexels.com/photo/editor-working-on-a-computer-8100060/ |
+| community-research.jpg | Walls.io | https://www.pexels.com/photo/white-board-with-colorful-sticky-notes-15543114/ |
+
+Figma/design communities use the creative computer-work image; film/motion/video communities use the editing workspace; research/interview/survey communities use the sticky-note board. Other new topics receive the general creative-work cover. This limited bundled collection does not automatically search or generate a unique cover for every possible new community topic. No runtime calls to a stock-photo service, keys, subscriptions or per-image charges are introduced.
+
+
+## Additional sample-profile study images
+
+The ten-account showcase assigns the existing six photos plus these four, one distinct image per sample account. Known assigned Pexels image URLs resolve to the bundled copy; unrelated custom profile URLs are preserved.
+
+| Asset | Photographer | Original source |
+| --- | --- | --- |
+| study-code.jpg | Mikhail Nilov | https://www.pexels.com/photo/a-person-doing-computer-programming-7988086/ |
+| study-pencils.jpg | Prathyusha Mettupalle | https://www.pexels.com/photo/close-up-photo-of-colored-pencils-4117257/ |
+| study-camera.jpg | Sami Abdullah | https://www.pexels.com/photo/camera-and-laptop-on-the-desk-12193430/ |
+| study-books.jpg | Tima Miroshnichenko | https://www.pexels.com/photo/notebook-and-books-on-wooden-desk-6550408/ |
+
+Figma process artifacts added November 11, 2026
+Original web sketches: teammates. Mobile app UI/UX redesign, visual system and selected colors: Aurora Sun. Judy and Jiumo contributed testing and revision feedback.
+figma-wireframes.png: five original hand-drawn, low-fidelity desktop web screens by teammates, connected by red flow arrows; FigJam node 53:326. This preceded the mobile direction.
+https://www.figma.com/board/FicnmvCvpZL4arD92X39Rx/IXDS-754?node-id=53-326
+figma-ui-process.png: mobile app Foundations by Aurora Sun; her selected color palette, typography, spacing and corners; Design node 21:11.
+https://www.figma.com/design/BVgYqLUqGULWpFvxVp9wnU/IXDS-754-2?node-id=21-11
+figma-flow.png: single Mobile/Booking prototype frame; Design node 174:3254. This file is a booking screen, not a flow diagram.
+https://www.figma.com/design/BVgYqLUqGULWpFvxVp9wnU/IXDS-754-2?node-id=174-3254
+
+November 11 notebook/evidence additions:
+- LM Studio local API and Docker Desktop screenshots: Aurora's October 31 local setup and technical verification.
+- GitHub Desktop integration screenshot: PR10 merged source history, October18 review record.
+- GitHub Desktop review screenshot: Aurora's November1 review/evidence handoff branch; not finalreleaseapproval.
+- Request-history before/after: Aurora's Oct31 local technical review and repair branch, fictional fixtures; not participant retest.
+- Human research synthesis: Judy's J01/J02 reports and later J03 supplement; anonymized paraphrase only. No participant quotes or raw records.
+- F01: AI-assisted deterministic Playwright functional checks; persona-informed analyst interpretation. No autonomous persona sessions established.
+- iPhone17ProMax screen frame ratio:1320:2868, from Apple Support technical specifications https://support.apple.com/en-us/125091. Archival captures retain their own aspect inside the frame; this is not native-device validation.
+
+
+November 13 feature guide and screen atlas
+32 main user-facing screens and representative workflow states were captured from the merged e8a7b2a browser build using prepared fictional accounts, questions and planning messages. Each image preserves its full responsive viewport. The screen-overview JPEG is a browser capture of screen-atlas.html, which retains links to all 32 source screenshots. Feature illustrations may show a relevant scroll position within a form. Captures and editorial assembly: Aurora Sun, Codex-assisted. These are product demonstration materials, separate from participant-study evidence.
+The earlier three-screen mobile overview (Home, Recommendations, Peer Profile) is preserved as historical UI/UX process work by Aurora.
+
+Final browser release and Vision Video · November 15, 2026
+Final Vision Video, 1:46. Story and revised script by Aurora Sun. Original voiceover, app demos and final edit by Judy Gao. Original Maya/Alex captures, rough cut and sound by Jiumo Li. Stock footage through InVideo/iStock and music from the InVideo music library. The portfolio player uses a web-optimized copy of the complete film and English captions.
+Release screenshots 01–06: original 460 × 930 Chromium captures, prepared Maya and Priya accounts, local schema 9 build 1edd3c9. Mobile UI and visual system by Aurora Sun. Screens captured and assembled by Aurora with Playwright and Codex assistance. Hosted acceptance was checked separately. These captures show the working product.
+Final ERD: generated from the migrated schema 9 catalog. The earlier core model is retained in the engineering notebook as part of the design history.

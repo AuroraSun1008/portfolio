@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Playground - Aurora Sun</title>
+    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,100..900,0..100,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./styles.css" />
+  <link rel="alternate" hreflang="en" href="./playground.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./playground-zh.html" />
+    <link rel="stylesheet" href="./portfolio-language.css" />
+    <script src="./portfolio-language.js" defer></script>
+  </head>
+  <body class="content-page playground-page">
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <nav class="socials" aria-label="Contact links">
+        <a href="https://www.linkedin.com/in/qiuqisun1008" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
+        <a href="mailto:qiuqisun@gmail.com" aria-label="Email">@</a>
+      </nav>
+      <a class="brand" href="./index.html">aurora sun</a>
+      <nav class="page-nav" aria-label="Main navigation">
+        <a href="./index.html">home</a>
+        <a href="./work.html">work</a>
+        <a href="./playground.html" aria-current="page">playground</a>
+        <a href="./about.html">about</a>
+      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="playground-title botton-project-title">
+    <a href="./playground.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
+    <a href="./playground-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
+  </span></nav>
+    </header>
+
+    <main class="page-shell playground-shell">
+      <section class="page-title reveal" aria-labelledby="playground-title">
+        <p class="kicker">interaction studies / hardware / motion</p>
+        <h1 id="playground-title">playground</h1>
+        <p class="lead">Tactile interface studies in physical light, reveal, inertia, privacy, and kinetic type.</p>
+      </section>
+
+      <section class="playground-lab" aria-label="Interactive playground modules">
+        <article class="bento-card phygital-card reveal" data-phygital-console>
+          <div class="bento-card-head">
+            <span>01</span>
+            <p class="kicker">Physical light console</p>
+          </div>
+          <div class="phygital-layout">
+            <div class="lamp-film" aria-label="Virtual lamp feedback preview">
+              <div class="film-ambient" aria-hidden="true">
+                <span></span>
+                <i></i>
+              </div>
+              <div class="film-badge">
+                <span>virtual light twin</span>
+                <strong>interactive console</strong>
+              </div>
+            </div>
+            <div class="control-console">
+              <div class="lamp-preview" aria-hidden="true">
+                <span class="lamp-aura"></span>
+                <span class="lamp-bulb"></span>
+                <span class="lamp-base"></span>
+              </div>
+              <div class="console-readouts" aria-label="Lamp status">
+                <span><strong data-intensity-output>62</strong>% intensity</span>
+                <span><strong data-hue-output>42</strong> hue</span>
+                <span><strong>10</strong>sec loop</span>
+              </div>
+              <div class="knob-field">
+                <button class="control-knob" type="button" role="slider" aria-label="Lamp intensity" aria-valuemin="0" aria-valuemax="100" aria-valuenow="62" data-knob>
+                  <span class="knob-mark"></span>
+                  <span class="knob-core"></span>
+                </button>
+                <p>intensity</p>
+              </div>
+              <label class="hue-control">
+                <span>color temperature</span>
+                <input type="range" min="0" max="360" value="42" aria-label="Lamp hue" data-color-slider />
+              </label>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card botton-project-card reveal">
+          <div class="bento-card-head">
+            <span>02</span>
+            <p class="kicker">Botton timer lamp</p>
+          </div>
+          <div class="botton-project-layout">
+            <figure class="botton-project-video-panel">
+              <video class="botton-project-video" muted loop playsinline preload="metadata" data-video-src="./assets/playground/botton-timer-lamp.mp4" aria-label="Arduino timer lamp prototype video"></video>
+              <figcaption>Prototype recording: web timer feedback mapped to a physical Arduino light.</figcaption>
+            </figure>
+
+            <section class="botton-project-copy" aria-labelledby="botton-project-title">
+              <p class="kicker">Phygital prototype</p>
+              <h2 id="botton-project-title">A timer button that turns digital focus into soft physical feedback.</h2>
+              <p>
+                Botton connects a web-based timer flow to an Arduino/ESP32 light object. The lamp uses a
+                diffused WS2812B RGB LED strip to translate timer states into ambient color feedback,
+                making the passing of time visible without adding screen pressure.
+              </p>
+              <div class="botton-specs" aria-label="Botton hardware and interaction details">
+                <span><strong>Input</strong> physical button + web timer</span>
+                <span><strong>Output</strong> RGB feedback light</span>
+                <span><strong>Build</strong> ESP32, breadboard, LED strip</span>
+              </div>
+              <div class="phygital-actions" aria-label="Botton project links">
+                <a href="https://www.figma.com/design/HPup5k1BinZNLns7RIDFLh/Botton?node-id=0-1&t=VYdevAo1LFHF2786-1" target="_blank" rel="noreferrer" data-cursor="open Figma">figma process</a>
+              </div>
+            </section>
+
+            <figure class="botton-project-structure">
+              <img src="./assets/playground/botton-lamp-structure.png" alt="Exploded Botton lamp structure showing diffuser cover, WS2812B RGB LED strip, breadboard, ESP32 Arduino board, and ABS base with button" />
+              <figcaption>Structure diagram: diffuser cover, LED strip, breadboard, Arduino board, and base button.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="bento-card xray-card reveal" data-xray-card>
+          <div class="bento-card-head">
+            <span>03</span>
+            <p class="kicker">Hidden layer player</p>
+          </div>
+          <div class="xray-player" aria-label="Music player with masked alternate skin">
+            <div class="player-base">
+              <div class="album-art"></div>
+              <div class="track-copy">
+                <span>now playing</span>
+                <strong>Quiet Signal</strong>
+                <small>03:18</small>
+              </div>
+              <div class="player-lines" aria-hidden="true">
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+            <div class="xray-color-layer" aria-hidden="true">
+              <div class="album-art"></div>
+              <div class="track-copy">
+                <span>alternate state</span>
+                <strong>Signal Map</strong>
+                <small>masked</small>
+              </div>
+              <div class="skeleton-lines">
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card elastic-card reveal" data-elastic-slider>
+          <div class="bento-card-head">
+            <span>04</span>
+            <p class="kicker">Elastic value</p>
+          </div>
+          <div class="elastic-stage">
+            <div class="elastic-readout">
+              <strong data-elastic-value>64</strong>
+              <span>inertia test</span>
+            </div>
+            <div class="elastic-track" data-elastic-track>
+              <span class="elastic-fill" data-elastic-fill></span>
+              <button class="elastic-thumb" type="button" role="slider" aria-label="Elastic volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="64" data-elastic-thumb>
+                <span></span>
+              </button>
+            </div>
+          </div>
+        </article>
+
+        <article class="bento-card empathy-card reveal" data-empathy-form>
+          <div class="bento-card-head">
+            <span>05</span>
+            <p class="kicker">Private focus</p>
+          </div>
+          <div class="empathy-stage">
+            <svg class="empathy-sun" viewBox="0 0 220 168" aria-hidden="true">
+              <g class="sun-rays">
+                <path d="M110 14v18" />
+                <path d="M110 136v18" />
+                <path d="M40 84H22" />
+                <path d="M198 84h-18" />
+                <path d="m60 34 12 12" />
+                <path d="m160 122 12 12" />
+                <path d="m160 46 12-12" />
+                <path d="m60 134 12-12" />
+              </g>
+              <circle class="sun-face" cx="110" cy="84" r="48" />
+              <g class="sun-eyes sun-eyes-open">
+                <ellipse class="sun-open-eye sun-open-eye-left" cx="93" cy="76" rx="4.2" ry="8.2" />
+                <ellipse class="sun-open-eye sun-open-eye-right" cx="127" cy="76" rx="4.2" ry="8.2" />
+              </g>
+              <g class="sun-eyes sun-eyes-closed">
+                <path class="sun-eye sun-eye-left" d="M82 77c7-7 18-7 25-1" />
+                <path class="sun-eye sun-eye-right" d="M113 76c7-6 18-6 25 1" />
+              </g>
+              <path class="sun-smile" d="M91 99c10 12 28 12 38 0" />
+            </svg>
+            <form class="empathy-form">
+              <label>
+                <span>username</span>
+                <input type="text" autocomplete="username" placeholder="aurora.sun" data-empathy-name />
+              </label>
+              <label>
+                <span>password</span>
+                <input type="password" autocomplete="current-password" placeholder="........" data-empathy-password />
+              </label>
+              <button type="button">continue</button>
+            </form>
+          </div>
+        </article>
+
+        <article class="bento-card kinetic-card reveal" data-kinetic-type>
+          <div class="bento-card-head">
+            <span>06</span>
+            <p class="kicker">Variable wordmark</p>
+          </div>
+          <div class="kinetic-stage">
+            <h2 data-kinetic-word>AURORA</h2>
+            <div class="kinetic-readout" aria-label="Typography values">
+              <span>wght <strong data-kinetic-weight>520</strong></span>
+              <span>space <strong data-kinetic-space>0.10</strong>em</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>

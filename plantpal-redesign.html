@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PlantPal Mobile Prototype</title>
+    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="stylesheet" href="./plantpal-redesign.css" />
+  </head>
+  <body>
+    <main class="mobile-shell" data-app>
+      <div class="toast" data-toast role="status" aria-live="polite">
+        <span data-toast-icon>✓</span>
+        <div>
+          <strong data-toast-title>Saved</strong>
+          <p data-toast-message>PlantPal updated your care plan.</p>
+        </div>
+      </div>
+
+      <header class="app-header">
+        <div>
+          <h1 data-view-title>Identify Your Plant</h1>
+          <p data-view-subtitle>Upload a photo for AI identification</p>
+        </div>
+        <button class="circle-button" type="button" aria-label="Close">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m6 6 12 12" />
+            <path d="M18 6 6 18" />
+          </svg>
+        </button>
+      </header>
+
+      <section class="view active home-view" data-view="home">
+        <section class="home-hero">
+          <div class="home-topbar">
+            <strong>PlantPal</strong>
+            <div>
+              <button class="hero-identify" type="button" data-view-trigger="identify">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M4 7V5a1 1 0 0 1 1-1h2" />
+                  <path d="M17 4h2a1 1 0 0 1 1 1v2" />
+                  <path d="M20 17v2a1 1 0 0 1-1 1h-2" />
+                  <path d="M7 20H5a1 1 0 0 1-1-1v-2" />
+                </svg>
+                Identify
+              </button>
+              <button class="profile-dot" type="button" aria-label="Profile"></button>
+            </div>
+          </div>
+
+          <div class="hero-greeting">
+            <h2>Good Morning,<br />Aurora</h2>
+            <p>72°F · Sunny · Perfect for watering</p>
+          </div>
+
+          <section class="home-care-card">
+            <div class="care-card-head">
+              <h3>My Plants</h3>
+              <button type="button" data-view-trigger="watering">More</button>
+            </div>
+            <button class="care-row urgent" type="button" data-water-item="Monstera Deliciosa">
+              <span class="mini-thumb monstera"></span>
+              <span>
+                <strong>Monstera Deliciosa</strong>
+                <em>Thirsty</em>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11Z" />
+              </svg>
+            </button>
+            <button class="care-row" type="button" data-water-item="Pothos">
+              <span class="mini-thumb pothos"></span>
+              <span>
+                <strong>Pothos</strong>
+                <em>Water Soon</em>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11Z" />
+              </svg>
+            </button>
+            <button class="care-row" type="button" data-water-item="Fiddle Leaf Fig">
+              <span class="mini-thumb fiddle"></span>
+              <span>
+                <strong>Fiddle Leaf Fig</strong>
+                <em>Needs Attention</em>
+              </span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11Z" />
+              </svg>
+            </button>
+          </section>
+
+          <button class="identify-cta" type="button" data-view-trigger="identify">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7V5a1 1 0 0 1 1-1h2" />
+              <path d="M17 4h2a1 1 0 0 1 1 1v2" />
+              <path d="M20 17v2a1 1 0 0 1-1 1h-2" />
+              <path d="M7 20H5a1 1 0 0 1-1-1v-2" />
+            </svg>
+            Identify a New Plant
+          </button>
+        </section>
+
+        <section class="home-content">
+          <div class="quick-tabs" aria-label="Feature shortcuts">
+            <button type="button" data-view-trigger="home">My Garden</button>
+            <button type="button" data-view-trigger="watering">Watering</button>
+            <button type="button" data-view-trigger="identify">Identify</button>
+            <button type="button" data-view-trigger="shop">Shop</button>
+            <button type="button" data-view-trigger="journal">Journal</button>
+          </div>
+
+          <div class="stats-row" aria-label="Garden stats">
+            <article>
+              <strong>8</strong>
+              <span>Plants</span>
+            </article>
+            <article>
+              <strong data-need-water>3</strong>
+              <span>Need Water</span>
+            </article>
+            <article>
+              <strong>12</strong>
+              <span>Day Streak</span>
+            </article>
+          </div>
+
+          <div class="section-title">
+            <h2>My Garden</h2>
+            <button type="button" data-view-trigger="identify">Add Plant</button>
+          </div>
+
+          <div class="plant-card-grid">
+            <article class="garden-card">
+              <div class="garden-photo monstera"></div>
+              <h3>Monstera Deliciosa</h3>
+              <p>Thirsty</p>
+            </article>
+            <article class="garden-card">
+              <div class="garden-photo snake"></div>
+              <h3>Snake Plant</h3>
+              <p>Happy</p>
+            </article>
+          </div>
+        </section>
+      </section>
+
+      <section class="view" data-view="watering">
+        <div class="water-top">
+          <article>
+            <span data-water-count>3</span>
+            <p>Due today</p>
+          </article>
+          <article>
+            <span>1.4L</span>
+            <p>Total water</p>
+          </article>
+          <article>
+            <span>12</span>
+            <p>Day streak</p>
+          </article>
+        </div>
+
+        <section class="task-card">
+          <div class="section-title">
+            <h2>Watering Check-In</h2>
+            <button type="button" data-water-all>Done All</button>
+          </div>
+          <div class="water-list">
+            <button class="water-task" type="button" data-water-item="Monstera Deliciosa">
+              <time>09:30</time>
+              <span>
+                <strong>Monstera Deliciosa</strong>
+                <small>500ml · soil dry</small>
+              </span>
+              <em>Due</em>
+            </button>
+            <button class="water-task" type="button" data-water-item="Peace Lily">
+              <time>14:00</time>
+              <span>
+                <strong>Peace Lily</strong>
+                <small>400ml · mist leaves</small>
+              </span>
+              <em>Due</em>
+            </button>
+            <button class="water-task" type="button" data-water-item="Fiddle Leaf Fig">
+              <time>18:30</time>
+              <span>
+                <strong>Fiddle Leaf Fig</strong>
+                <small>350ml · rotate pot</small>
+              </span>
+              <em>Due</em>
+            </button>
+          </div>
+        </section>
+      </section>
+
+      <section class="view active" data-view="identify">
+        <section class="upload-card" data-upload-card>
+          <div class="camera-badge" aria-hidden="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M7 7h2l2-2h2l2 2h2a3 3 0 0 1 3 3v6a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3v-6a3 3 0 0 1 3-3Z" />
+              <circle cx="12" cy="13" r="3" />
+            </svg>
+          </div>
+          <h2 data-identify-heading>Take or Upload a Photo</h2>
+          <p data-identify-copy>For best results, capture the entire plant or a clear view of the leaves.</p>
+          <div class="upload-actions">
+            <label class="primary-button">
+              <input type="file" accept="image/*" data-file-input />
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4" />
+                <path d="m7 9 5-5 5 5" />
+                <path d="M5 20h14" />
+              </svg>
+              Choose Photo
+            </label>
+            <button class="ghost-button" type="button" data-scan-button>Use Sample Scan</button>
+          </div>
+          <div class="scan-progress" aria-hidden="true">
+            <span></span>
+          </div>
+        </section>
+
+        <div class="photo-tips" aria-label="Photo tips">
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 20c8-1 13-6 14-14-8 1-13 6-14 14Z" />
+              <path d="M5 20c3-5 7-8 14-14" />
+            </svg>
+            <strong>Clear Image</strong>
+            <span>Good lighting</span>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 7V5a1 1 0 0 1 1-1h2" />
+              <path d="M17 4h2a1 1 0 0 1 1 1v2" />
+              <path d="M20 17v2a1 1 0 0 1-1 1h-2" />
+              <path d="M7 20H5a1 1 0 0 1-1-1v-2" />
+              <circle cx="12" cy="12" r="3" />
+            </svg>
+            <strong>Full View</strong>
+            <span>Leaves & stems</span>
+          </article>
+          <article>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3v5" />
+              <path d="M12 16v5" />
+              <path d="M3 12h5" />
+              <path d="M16 12h5" />
+              <path d="m6 6 3 3" />
+              <path d="m15 15 3 3" />
+              <path d="m18 6-3 3" />
+              <path d="m9 15-3 3" />
+            </svg>
+            <strong>Close Up</strong>
+            <span>Show details</span>
+          </article>
+        </div>
+
+        <section class="species-card">
+          <h2>AI Can Identify 9+ Plant Species</h2>
+          <div class="species-grid">
+            <span>Monstera</span>
+            <span>Snake Plant</span>
+            <span>Pothos</span>
+            <span>Peace Lily</span>
+            <span>Fiddle Leaf</span>
+            <span>ZZ Plant</span>
+          </div>
+        </section>
+
+        <section class="identify-result" data-result-card>
+          <div class="result-photo">
+            <img src="./assets/plantpal-redesign/spider-plant.png" alt="Identified spider plant" />
+          </div>
+          <span class="success-chip">Plant Identified Successfully</span>
+          <h2>Spider Plant</h2>
+          <p>Chlorophytum comosum</p>
+          <div class="care-facts">
+            <article>
+              <strong>5-7</strong>
+              <span>Days Water</span>
+            </article>
+            <article>
+              <strong>Medium</strong>
+              <span>Light</span>
+            </article>
+          </div>
+          <button class="primary-button result-button" type="button" data-add-garden>Add to Garden</button>
+          <button class="secondary-button" type="button" data-view-trigger="shop">Recommended Tools</button>
+        </section>
+      </section>
+
+      <section class="view" data-view="shop">
+        <section class="shop-recommendation">
+          <span>Based on your latest scan</span>
+          <h2>Spider Plant Starter Kit</h2>
+          <p>Everything needed for a hanging spider plant: pot, airy soil, moisture meter, and plant food.</p>
+          <button type="button" data-bundle-button>Add full kit · $54</button>
+        </section>
+
+        <div class="shop-grid">
+          <article class="product-card">
+            <div class="product-visual plant"></div>
+            <div>
+              <span>Live Plant</span>
+              <h3>Spider Plant</h3>
+              <p>$18</p>
+            </div>
+            <button type="button" data-add-cart="Spider Plant">Add</button>
+          </article>
+          <article class="product-card">
+            <div class="product-visual pot"></div>
+            <div>
+              <span>Tool</span>
+              <h3>Hanging Pot</h3>
+              <p>$26</p>
+            </div>
+            <button type="button" data-add-cart="Hanging Pot">Add</button>
+          </article>
+          <article class="product-card">
+            <div class="product-visual meter"></div>
+            <div>
+              <span>Tool</span>
+              <h3>Moisture Meter</h3>
+              <p>$12</p>
+            </div>
+            <button type="button" data-add-cart="Moisture Meter">Add</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" data-view="journal">
+        <button class="journal-add" type="button" data-journal-button>Add Today's Note</button>
+        <div class="journal-feed">
+          <article>
+            <span>Today</span>
+            <h3>Spider Plant identified</h3>
+            <p>Care schedule added. Recommended medium light and weekly watering.</p>
+          </article>
+          <article>
+            <span>Yesterday</span>
+            <h3>Monstera leaf unfurled</h3>
+            <p>Humidity was raised after last week's care suggestion.</p>
+          </article>
+          <article>
+            <span>Jun 22</span>
+            <h3>Peace Lily recovered</h3>
+            <p>Leaves lifted two hours after watering.</p>
+          </article>
+        </div>
+      </section>
+
+      <nav class="bottom-nav" aria-label="PlantPal tabs">
+        <button class="active" type="button" data-view-trigger="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 20h16" />
+            <path d="M8 20c0-6 2-11 4-14 2 3 4 8 4 14" />
+            <path d="M8.5 11C5 10 4 7 4 4c4 0 6 2 6 5" />
+          </svg>
+          Home
+        </button>
+        <button type="button" data-view-trigger="watering">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M12 3s6 6 6 11a6 6 0 0 1-12 0c0-5 6-11 6-11Z" />
+          </svg>
+          Water
+          <strong data-water-badge>3</strong>
+        </button>
+        <button type="button" data-view-trigger="identify">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M4 7V5a1 1 0 0 1 1-1h2" />
+            <path d="M17 4h2a1 1 0 0 1 1 1v2" />
+            <path d="M20 17v2a1 1 0 0 1-1 1h-2" />
+            <path d="M7 20H5a1 1 0 0 1-1-1v-2" />
+          </svg>
+          Identify
+        </button>
+        <button type="button" data-view-trigger="shop">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 8h12l-1 12H7L6 8Z" />
+            <path d="M9 8a3 3 0 0 1 6 0" />
+          </svg>
+          Shop
+          <strong data-cart-badge>2</strong>
+        </button>
+        <button type="button" data-view-trigger="journal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M6 4h9l3 3v13H6V4Z" />
+            <path d="M15 4v4h4" />
+          </svg>
+          Journal
+        </button>
+      </nav>
+    </main>
+
+    <script src="./plantpal-redesign.js"></script>
+  </body>
+</html>

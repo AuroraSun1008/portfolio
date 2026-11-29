@@ -1,0 +1,1310 @@
+:root {
+  --paper: #fafafa;
+  --card: #ffffff;
+  --ink: #171717;
+  --muted: #5d5a55;
+  --line: #e5e2dd;
+  --soft: #f4f4f2;
+  --green: #07875a;
+  --deep-green: #006b49;
+  --mint: #cff9e1;
+  --blue: #3f8df5;
+  --yellow: #f6b740;
+  --rose: #ff7d96;
+  --shadow: 0 18px 48px rgba(31, 31, 31, 0.08);
+  --serif: Georgia, "Times New Roman", Times, serif;
+  --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: #eeeeec;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100svh;
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(207, 249, 225, 0.5), transparent 26rem),
+    linear-gradient(180deg, #f7f7f3, #e9ece6);
+  color: var(--ink);
+  font-family: var(--sans);
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  cursor: pointer;
+}
+
+svg {
+  display: block;
+}
+
+.mobile-shell {
+  position: relative;
+  width: min(100vw, 430px);
+  min-height: 100svh;
+  margin: 0 auto;
+  overflow: hidden;
+  background: var(--paper);
+  box-shadow: 0 22px 70px rgba(24, 24, 24, 0.14);
+}
+
+.mobile-shell::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  z-index: 0;
+  top: 0;
+  width: min(100vw, 430px);
+  height: 180px;
+  background:
+    radial-gradient(circle at 50% 20%, rgba(207, 249, 225, 0.8), transparent 110px),
+    linear-gradient(to bottom, rgba(250, 250, 250, 0.96), rgba(250, 250, 250, 0));
+}
+
+.mobile-shell[data-current-view="home"]::before {
+  display: none;
+}
+
+.app-header {
+  position: sticky;
+  z-index: 8;
+  top: 0;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 36px 18px 20px;
+  border-bottom: 1px solid var(--line);
+  background: rgba(250, 250, 250, 0.9);
+  backdrop-filter: blur(16px);
+}
+
+.mobile-shell[data-current-view="home"] .app-header {
+  display: none;
+}
+
+.app-header h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 0.98;
+  letter-spacing: 0;
+}
+
+.app-header p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 15px;
+  font-weight: 650;
+}
+
+.circle-button {
+  display: grid;
+  width: 48px;
+  height: 48px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #f0f0ef;
+  color: #53504c;
+}
+
+.circle-button svg,
+.bottom-nav svg,
+.primary-button svg,
+.photo-tips svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.circle-button svg {
+  width: 23px;
+  height: 23px;
+}
+
+.view {
+  position: relative;
+  z-index: 1;
+  display: none;
+  min-height: calc(100svh - 104px);
+  padding: 26px 18px 104px;
+  animation: view-in 260ms ease both;
+}
+
+.view.active {
+  display: block;
+}
+
+.home-view {
+  padding: 0 0 104px;
+  background: #444;
+  color: #fff;
+}
+
+.home-hero {
+  position: relative;
+  min-height: 650px;
+  overflow: hidden;
+  padding: 22px 20px 32px;
+  background:
+    linear-gradient(to bottom, rgba(42, 56, 42, 0.42), rgba(64, 78, 62, 0.48) 36%, rgba(62, 63, 58, 0.88)),
+    url("./assets/plantpal-redesign/home-eucalyptus-clean.png") center top / auto 270px no-repeat,
+    linear-gradient(to bottom, #8e9689, #53564f);
+}
+
+.home-hero::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  height: 190px;
+  background: linear-gradient(to bottom, transparent, rgba(66, 66, 62, 0.92));
+}
+
+.home-topbar,
+.hero-greeting,
+.home-care-card,
+.identify-cta {
+  position: relative;
+  z-index: 1;
+}
+
+.home-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.home-topbar strong {
+  font-family: var(--serif);
+  font-size: 29px;
+}
+
+.home-topbar > div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.hero-identify,
+.profile-dot,
+.identify-cta {
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  backdrop-filter: blur(14px);
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.hero-identify:hover,
+.profile-dot:hover,
+.identify-cta:hover,
+.care-row:hover,
+.bottom-nav button:hover {
+  transform: translateY(-2px);
+}
+
+.hero-identify:active,
+.profile-dot:active,
+.identify-cta:active,
+.care-row:active,
+.bottom-nav button:active {
+  transform: scale(0.97);
+}
+
+.hero-identify {
+  display: inline-flex;
+  min-height: 43px;
+  align-items: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 999px;
+  font-weight: 850;
+}
+
+.hero-identify svg,
+.identify-cta svg,
+.care-row svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2.2;
+}
+
+.profile-dot {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+}
+
+.hero-greeting {
+  margin-top: 92px;
+  text-align: center;
+}
+
+.hero-greeting h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(45px, 12vw, 62px);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: 0;
+}
+
+.hero-greeting p {
+  margin: 14px 0 0;
+  color: rgba(255, 255, 255, 0.86);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.home-care-card {
+  margin: 34px 8px 0;
+  padding: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.42);
+  border-radius: 28px;
+  background: rgba(255, 255, 255, 0.18);
+  box-shadow: 0 18px 46px rgba(0, 0, 0, 0.12);
+  backdrop-filter: blur(16px);
+}
+
+.care-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.care-card-head h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.care-card-head button {
+  min-height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.care-row {
+  display: grid;
+  grid-template-columns: 54px 1fr 24px;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 62px;
+  margin-top: 8px;
+  padding: 7px 10px;
+  border-radius: 21px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  text-align: left;
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.care-row strong,
+.care-row em {
+  display: block;
+}
+
+.care-row strong {
+  font-family: var(--serif);
+  font-size: 17px;
+  line-height: 1;
+}
+
+.care-row em {
+  margin-top: 3px;
+  color: #ffd83d;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.care-row svg {
+  color: #8bc8ff;
+}
+
+.mini-thumb {
+  width: 46px;
+  height: 46px;
+  border-radius: 14px;
+  background: #e9eee9 center / cover;
+}
+
+.mini-thumb.monstera {
+  background-image: url("./assets/plantpal-redesign/monstera-card.png");
+}
+
+.mini-thumb.pothos {
+  background-image: url("./assets/plantpal-redesign/spider-plant.png");
+}
+
+.mini-thumb.fiddle {
+  background-image: url("./assets/plantpal-redesign/fiddle-leaf.png");
+}
+
+.identify-cta {
+  display: flex;
+  width: min(310px, calc(100% - 32px));
+  min-height: 50px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin: 18px auto 0;
+  border-radius: 999px;
+  font-size: 18px;
+  font-weight: 850;
+}
+
+.home-content {
+  position: relative;
+  z-index: 2;
+  margin-top: -28px;
+  padding: 0 18px 26px;
+  color: var(--ink);
+}
+
+.quick-tabs {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+  margin-bottom: 16px;
+}
+
+.quick-tabs button {
+  min-height: 42px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  backdrop-filter: blur(12px);
+  transition:
+    transform 180ms ease,
+    background 180ms ease;
+}
+
+.quick-tabs button:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.28);
+}
+
+.mobile-shell[data-current-view="home"] .bottom-nav {
+  display: none;
+}
+
+.mobile-shell[data-current-view="home"] .view {
+  min-height: 100svh;
+}
+
+.home-content .stats-row {
+  margin-top: 0;
+}
+
+.plant-card-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.garden-card {
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.16);
+  color: #fff;
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.12);
+}
+
+.garden-photo {
+  height: 160px;
+  background: #e6ece6 center / cover;
+}
+
+.garden-photo.monstera {
+  background-image: url("./assets/plantpal-redesign/monstera-card.png");
+}
+
+.garden-photo.snake {
+  background-image: url("./assets/plantpal-redesign/snake-card.png");
+}
+
+.garden-card h3 {
+  margin: 16px 14px 4px;
+  font-family: var(--serif);
+  font-size: 23px;
+  line-height: 1;
+}
+
+.garden-card p {
+  margin: 0 14px 16px;
+  color: rgba(255, 255, 255, 0.78);
+  font-size: 15px;
+}
+
+.eyebrow {
+  margin: 0 0 8px;
+  color: rgba(23, 23, 23, 0.48);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.upload-card {
+  position: relative;
+  display: grid;
+  min-height: 360px;
+  place-items: center;
+  padding: 38px 24px 34px;
+  border: 2px dashed #d8d4ce;
+  border-radius: 26px;
+  background:
+    linear-gradient(#fbfbfa, #fbfbfa) padding-box,
+    linear-gradient(135deg, rgba(7, 135, 90, 0.18), rgba(246, 183, 64, 0.16)) border-box;
+  text-align: center;
+  transition:
+    border-color 220ms ease,
+    box-shadow 220ms ease,
+    transform 220ms ease;
+}
+
+.upload-card.scanning {
+  border-color: rgba(7, 135, 90, 0.5);
+  box-shadow: 0 18px 48px rgba(7, 135, 90, 0.12);
+}
+
+.upload-card.result-ready {
+  display: none;
+}
+
+.camera-badge {
+  display: grid;
+  width: 92px;
+  height: 92px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--green);
+  animation: soft-float 3.4s ease-in-out infinite;
+}
+
+.camera-badge svg {
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+.upload-card h2,
+.species-card h2,
+.garden-summary h2,
+.section-title h2,
+.task-card h2,
+.shop-recommendation h2,
+.identify-result h2,
+.journal-feed h3 {
+  margin: 0;
+  font-family: var(--serif);
+  letter-spacing: 0;
+}
+
+.upload-card h2 {
+  margin-top: 28px;
+  font-size: 32px;
+  line-height: 1.02;
+}
+
+.upload-card p {
+  max-width: 310px;
+  margin: 14px auto 0;
+  color: var(--muted);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.48;
+}
+
+.upload-actions {
+  display: grid;
+  gap: 10px;
+  justify-items: center;
+  margin-top: 28px;
+}
+
+.primary-button,
+.ghost-button,
+.secondary-button,
+.garden-summary button,
+.section-title button,
+.water-task,
+.task-card .section-title button,
+.shop-recommendation button,
+.product-card button,
+.journal-add,
+.plant-row button {
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    color 180ms ease,
+    box-shadow 180ms ease,
+    opacity 180ms ease;
+}
+
+.primary-button,
+.ghost-button,
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 56px;
+  padding: 0 28px;
+  border-radius: 999px;
+  font-weight: 850;
+}
+
+.primary-button {
+  background: var(--green);
+  color: #fff;
+}
+
+.primary-button input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.primary-button svg {
+  width: 21px;
+  height: 21px;
+}
+
+.ghost-button,
+.secondary-button {
+  background: #f0f0ee;
+  color: #23231f;
+}
+
+.primary-button:hover,
+.ghost-button:hover,
+.secondary-button:hover,
+.garden-summary button:hover,
+.section-title button:hover,
+.task-card .section-title button:hover,
+.shop-recommendation button:hover,
+.product-card button:hover,
+.journal-add:hover,
+.plant-row button:hover {
+  transform: translateY(-2px);
+}
+
+.scan-progress {
+  position: absolute;
+  right: 24px;
+  bottom: 20px;
+  left: 24px;
+  height: 5px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: #ece9e3;
+  opacity: 0;
+}
+
+.scan-progress span {
+  display: block;
+  width: 35%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--green);
+}
+
+.upload-card.scanning .scan-progress {
+  opacity: 1;
+}
+
+.upload-card.scanning .scan-progress span {
+  animation: scan-progress 1.25s ease-in-out infinite;
+}
+
+.photo-tips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 34px 0;
+}
+
+.photo-tips article {
+  display: grid;
+  justify-items: center;
+  gap: 7px;
+  text-align: center;
+}
+
+.photo-tips svg {
+  width: 38px;
+  height: 38px;
+  color: var(--green);
+}
+
+.photo-tips strong {
+  font-family: var(--serif);
+  font-size: 18px;
+  line-height: 1.05;
+}
+
+.photo-tips span {
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.species-card,
+.task-card,
+.shop-recommendation,
+.identify-result,
+.journal-feed article,
+.garden-summary,
+.plant-row,
+.product-card {
+  border: 1px solid rgba(229, 226, 221, 0.88);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.species-card {
+  padding: 28px 18px;
+  border-radius: 28px;
+  text-align: center;
+}
+
+.species-card h2 {
+  font-size: 26px;
+  line-height: 1.08;
+}
+
+.species-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px 10px;
+  margin-top: 24px;
+}
+
+.species-grid span {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.species-grid span::before {
+  content: "🌱";
+  display: grid;
+  width: 58px;
+  height: 58px;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--mint);
+  color: var(--green);
+  font-size: 24px;
+}
+
+.identify-result {
+  display: none;
+  overflow: hidden;
+  padding-bottom: 22px;
+  border-radius: 28px;
+}
+
+.identify-result.active {
+  display: block;
+  animation: result-in 360ms ease both;
+}
+
+.result-photo {
+  height: 250px;
+  overflow: hidden;
+  background: #e9eee8;
+}
+
+.result-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.success-chip {
+  display: flex;
+  width: fit-content;
+  min-height: 34px;
+  align-items: center;
+  margin: 18px auto 16px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: #e8fbf1;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 850;
+}
+
+.identify-result h2 {
+  padding: 0 22px;
+  font-size: 38px;
+}
+
+.identify-result > p {
+  margin: 8px 0 0;
+  padding: 0 22px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 22px;
+}
+
+.care-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 24px 22px;
+}
+
+.care-facts article {
+  display: grid;
+  min-height: 86px;
+  align-content: center;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 18px;
+  background: #f4f4f2;
+}
+
+.care-facts strong {
+  font-size: 21px;
+}
+
+.care-facts span {
+  color: rgba(23, 23, 23, 0.52);
+  font-size: 12px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.result-button,
+.identify-result .secondary-button {
+  width: calc(100% - 44px);
+  margin: 0 22px;
+}
+
+.identify-result .secondary-button {
+  margin-top: 10px;
+}
+
+.garden-summary {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #fff, #effbf3);
+}
+
+.garden-summary h2 {
+  font-size: 30px;
+  line-height: 1;
+}
+
+.garden-summary p:not(.eyebrow) {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.42;
+}
+
+.garden-summary button,
+.section-title button,
+.task-card .section-title button,
+.shop-recommendation button,
+.product-card button,
+.journal-add,
+.plant-row button {
+  min-height: 42px;
+  padding: 0 15px;
+  border-radius: 999px;
+  background: var(--green);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 850;
+  white-space: nowrap;
+}
+
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 16px 0 24px;
+}
+
+.stats-row article,
+.water-top article {
+  display: grid;
+  min-height: 86px;
+  place-items: center;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 12px 30px rgba(31, 31, 31, 0.06);
+}
+
+.stats-row strong,
+.water-top span {
+  font-family: var(--serif);
+  font-size: 30px;
+}
+
+.stats-row span,
+.water-top p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.section-title h2 {
+  font-size: 28px;
+}
+
+.plant-list,
+.water-list,
+.shop-grid,
+.journal-feed {
+  display: grid;
+  gap: 12px;
+}
+
+.plant-row {
+  display: grid;
+  grid-template-columns: 64px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 94px;
+  padding: 12px;
+  border-radius: 22px;
+}
+
+.plant-thumb {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  background-color: #e8eee8;
+  background-size: cover;
+  background-position: center;
+}
+
+.plant-thumb.monstera {
+  background-image: url("./assets/plantpal-redesign/monstera-card.png");
+}
+
+.plant-thumb.snake {
+  background-image: url("./assets/plantpal-redesign/snake-card.png");
+}
+
+.plant-thumb.spider {
+  background-image: url("./assets/plantpal-redesign/spider-plant.png");
+}
+
+.plant-row h3,
+.product-card h3 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.05;
+}
+
+.plant-row p,
+.product-card p,
+.journal-feed p,
+.shop-recommendation p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 1.35;
+}
+
+.water-top {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.water-top article:first-child {
+  background: #e8fbf1;
+}
+
+.task-card {
+  padding: 18px;
+  border-radius: 26px;
+}
+
+.water-task {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 78px;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: #fff;
+  color: var(--ink);
+  text-align: left;
+}
+
+.water-task.done {
+  opacity: 0.58;
+}
+
+.water-task time {
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.water-task strong {
+  display: block;
+  font-size: 16px;
+}
+
+.water-task small {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.water-task em {
+  padding: 7px 9px;
+  border-radius: 999px;
+  background: #fff0e9;
+  color: #9f4b2e;
+  font-size: 12px;
+  font-style: normal;
+  font-weight: 900;
+}
+
+.water-task.done em {
+  background: #e8fbf1;
+  color: var(--green);
+}
+
+.shop-recommendation {
+  padding: 22px;
+  border-radius: 26px;
+  background: linear-gradient(135deg, #ffffff, #f0fbf4);
+}
+
+.shop-recommendation span,
+.product-card span,
+.journal-feed span {
+  color: var(--green);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.shop-recommendation h2 {
+  margin-top: 8px;
+  font-size: 32px;
+  line-height: 1;
+}
+
+.shop-recommendation button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.product-card {
+  display: grid;
+  grid-template-columns: 76px 1fr auto;
+  align-items: center;
+  gap: 12px;
+  min-height: 104px;
+  padding: 12px;
+  border-radius: 22px;
+}
+
+.product-visual {
+  width: 76px;
+  height: 76px;
+  border-radius: 20px;
+  background: #f1f1ee;
+  background-size: cover;
+  background-position: center;
+}
+
+.product-visual.plant {
+  background-image: url("./assets/plantpal-redesign/spider-plant.png");
+}
+
+.product-visual.pot {
+  background:
+    radial-gradient(circle at center 36%, #f1caa7 0 24%, transparent 25%),
+    linear-gradient(105deg, transparent 0 46%, rgba(7, 135, 90, 0.3) 47% 50%, transparent 51%),
+    #f5f2e9;
+}
+
+.product-visual.meter {
+  background:
+    linear-gradient(90deg, transparent 47%, var(--deep-green) 47% 53%, transparent 53%),
+    radial-gradient(circle at center 38%, #fff 0 16%, #c8ead4 17% 34%, transparent 35%),
+    #f5f2e9;
+}
+
+.journal-add {
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+.journal-feed article {
+  padding: 18px;
+  border-radius: 22px;
+}
+
+.journal-feed h3 {
+  margin-top: 8px;
+  font-size: 24px;
+}
+
+.bottom-nav {
+  position: fixed;
+  z-index: 10;
+  right: max(0px, calc((100vw - 430px) / 2 + 10px));
+  bottom: 10px;
+  left: max(0px, calc((100vw - 430px) / 2 + 10px));
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  max-width: 410px;
+  margin: 0 auto;
+  padding: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 24px;
+  background: rgba(245, 245, 242, 0.9);
+  box-shadow: 0 12px 32px rgba(31, 31, 31, 0.15);
+  backdrop-filter: blur(18px);
+}
+
+.bottom-nav button {
+  position: relative;
+  display: grid;
+  min-width: 0;
+  min-height: 58px;
+  place-items: center;
+  gap: 3px;
+  border-radius: 18px;
+  background: transparent;
+  color: #66635e;
+  font-size: 10px;
+  font-weight: 850;
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.bottom-nav button.active {
+  background: var(--deep-green);
+  color: #fff;
+}
+
+.bottom-nav svg {
+  width: 22px;
+  height: 22px;
+}
+
+.bottom-nav strong {
+  position: absolute;
+  top: 4px;
+  right: 6px;
+  display: grid;
+  min-width: 19px;
+  height: 19px;
+  place-items: center;
+  border-radius: 999px;
+  background: #ffe7de;
+  color: #b45336;
+  font-size: 10px;
+}
+
+.bottom-nav button.active strong {
+  background: rgba(255, 255, 255, 0.22);
+  color: #fff;
+}
+
+.toast {
+  position: fixed;
+  z-index: 20;
+  right: max(12px, calc((100vw - 430px) / 2 + 12px));
+  left: max(12px, calc((100vw - 430px) / 2 + 12px));
+  top: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 406px;
+  margin: 0 auto;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 16px 38px rgba(31, 31, 31, 0.14);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-16px);
+  transition:
+    opacity 220ms ease,
+    transform 220ms ease;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.toast > span {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8fbf1;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.toast strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 14px;
+}
+
+.toast p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@keyframes view-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes scan-progress {
+  0% {
+    transform: translateX(-110%);
+  }
+
+  100% {
+    transform: translateX(310%);
+  }
+}
+
+@keyframes result-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.98);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 360px) {
+  .app-header h1 {
+    font-size: 30px;
+  }
+
+  .photo-tips strong {
+    font-size: 16px;
+  }
+
+  .species-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

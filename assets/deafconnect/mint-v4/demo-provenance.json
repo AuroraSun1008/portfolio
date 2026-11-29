@@ -1,0 +1,516 @@
+{
+  "method": "Simulated prototype walkthrough rendered from native Figma screenshots",
+  "live_ai": false,
+  "live_sign_recognition": false,
+  "live_video_session": false,
+  "sample_fee": {
+    "currency": "USD",
+    "amount": 30,
+    "per": "visit"
+  },
+  "source_screens": [
+    {
+      "screen": 4,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/04.png",
+      "sha256": "597c14f76a6b22ec6c6ee795a73a99946483f47cdafa37532684b61218c29c3b"
+    },
+    {
+      "screen": 6,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/06.png",
+      "sha256": "123c645fe627701fc8429c84b630769ea9877af3bf8b2734cfe422e9dd2c5d6e"
+    },
+    {
+      "screen": 7,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/07.png",
+      "sha256": "a813f0c86ed7c4ecc74d1bac1608d6246d1e374b6d84a0c9e4c884681c738f92"
+    },
+    {
+      "screen": 8,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/08.png",
+      "sha256": "fb2b5263c5493d35cc8656cd31454cd68a3b7bc98ded520a9d097280e2451342"
+    },
+    {
+      "screen": 9,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/09.png",
+      "sha256": "b42cb6dcb89b83f38b64bbcb8e36ca4871e59c7ef3cd4308bbfa1aa4d419d86d"
+    },
+    {
+      "screen": 10,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/10.png",
+      "sha256": "f4f1484ad1e90f93e1dbd3a7926a69995d88eea76034d732c5a7f909b9a986c4"
+    },
+    {
+      "screen": 11,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/11.png",
+      "sha256": "ea92e7f8fbc4624e26b8c5ad1e246bffa551cd833d0230f4be30f388d404fd0c"
+    },
+    {
+      "screen": 12,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/12.png",
+      "sha256": "9773b972bf26f24eef81ef739af528f7278011c2aa63c6cb062fe0a25e769500"
+    },
+    {
+      "screen": 13,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/13.png",
+      "sha256": "73b993a5f8d38257a4083216ac5915148f2dd08f26eadb9969aad4ead346b71f"
+    },
+    {
+      "screen": 14,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/14.png",
+      "sha256": "3f1759ae01495526483a0f3b126009bbdc6d498c7d4ca3eb63ba87855820a713"
+    },
+    {
+      "screen": 15,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/15.png",
+      "sha256": "925e2ebd340a4644aaf3b0809c223a522c213e3cd09aef60ec5d2d7ab976fdb3"
+    },
+    {
+      "screen": 16,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/16.png",
+      "sha256": "2cc105ce4b64dacabb17b42b7fa7919441072d2e72e580de8d2a5e401223ddaa"
+    },
+    {
+      "screen": 18,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/18.png",
+      "sha256": "0e1864c41fcbce76b63dab9665dddf93c70b75fc4218e4e5e011ff0e51142001"
+    },
+    {
+      "screen": 19,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/19.png",
+      "sha256": "37ea37a833722ea264b5d895bd379dfa0b7cd4f6cfc55af51060e9b3cd43a216"
+    },
+    {
+      "screen": 20,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/20.png",
+      "sha256": "5c9162169ad8155f70e11a732e8c61b55d0bc7a4e5dcb6158a682e968ced40ca"
+    },
+    {
+      "screen": 21,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/21.png",
+      "sha256": "db85101a1be0563e6391d5fba1deb1ddc8f7f8830c9349c1c2c4a1d2c28b2e3b"
+    },
+    {
+      "screen": 22,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/22.png",
+      "sha256": "1b0eb06ea810ce9b62221a223523b765ad40f96777552bcc5f400be40c69b17a"
+    },
+    {
+      "screen": 23,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/23.png",
+      "sha256": "2fe5263a32539610db921e36b8561cf5c6c9ab2f728a10b92fbecb5869161910"
+    },
+    {
+      "screen": 24,
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/24.png",
+      "sha256": "ca6fc399ea23eb2f71871f4a0cfd9e8d16c9a1fb62b0a43ae63790244c271c31"
+    }
+  ],
+  "outputs": [
+    {
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/deafconnect-demo.mp4",
+      "route": [
+        {
+          "screen": 4,
+          "start": 0,
+          "end": 1.6,
+          "caption": "Book a visit from Home.",
+          "tap": [
+            110,
+            604
+          ]
+        },
+        {
+          "screen": 19,
+          "start": 1.38,
+          "end": 3.6,
+          "caption": "Start with the AI department guide.",
+          "tap": [
+            201,
+            360
+          ]
+        },
+        {
+          "screen": 20,
+          "start": 3.38,
+          "end": 6.1,
+          "caption": "Describe symptoms or choose familiar tags.",
+          "tap": [
+            201,
+            812
+          ]
+        },
+        {
+          "screen": 21,
+          "start": 5.88,
+          "end": 8.8,
+          "caption": "Answer a short follow-up.",
+          "tap": [
+            201,
+            812
+          ]
+        },
+        {
+          "screen": 22,
+          "start": 8.58,
+          "end": 11.0,
+          "caption": "Review the suggested department.",
+          "tap": [
+            201,
+            643
+          ]
+        },
+        {
+          "screen": 23,
+          "start": 10.78,
+          "end": 14.2,
+          "caption": "Choose a time and see the $30 sample registration fee.",
+          "tap": [
+            201,
+            806
+          ]
+        },
+        {
+          "screen": 7,
+          "start": 13.98,
+          "end": 17.0,
+          "caption": "Check the appointment details and fee before confirming.",
+          "tap": [
+            201,
+            806
+          ]
+        },
+        {
+          "screen": 8,
+          "start": 16.78,
+          "end": 19.0,
+          "caption": "Keep the confirmed visit details visible.",
+          "tap": null
+        },
+        {
+          "screen": 6,
+          "start": 18.78,
+          "end": 21.0,
+          "caption": "Start face-to-face communication.",
+          "tap": [
+            201,
+            472
+          ]
+        },
+        {
+          "screen": 9,
+          "start": 20.78,
+          "end": 23.7,
+          "caption": "Place one phone between two people.",
+          "tap": [
+            201,
+            718
+          ]
+        },
+        {
+          "screen": 10,
+          "start": 23.48,
+          "end": 26.2,
+          "caption": "Compose a message privately.",
+          "tap": [
+            292,
+            432
+          ]
+        },
+        {
+          "screen": 11,
+          "start": 25.98,
+          "end": 28.5,
+          "caption": "Record a sign message for review.",
+          "tap": [
+            201,
+            718
+          ]
+        },
+        {
+          "screen": 12,
+          "start": 28.28,
+          "end": 31.0,
+          "caption": "Review the proposed translation before sharing.",
+          "tap": [
+            201,
+            656
+          ]
+        },
+        {
+          "screen": 13,
+          "start": 30.78,
+          "end": 34.8,
+          "caption": "The same message faces both readers, without exchanging the phone.",
+          "tap": [
+            201,
+            54
+          ]
+        },
+        {
+          "screen": 24,
+          "start": 34.58,
+          "end": 37.5,
+          "caption": "The clinician also reviews a private reply.",
+          "tap": [
+            201,
+            656
+          ]
+        },
+        {
+          "screen": 14,
+          "start": 37.28,
+          "end": 40.9,
+          "caption": "Confirm understanding or request another explanation.",
+          "tap": null
+        },
+        {
+          "screen": 16,
+          "start": 40.68,
+          "end": 43.7,
+          "caption": "Use large text while both people read the same words.",
+          "tap": [
+            292,
+            758
+          ]
+        },
+        {
+          "screen": 15,
+          "start": 43.48,
+          "end": 46.0,
+          "caption": "Save the conversation with the visit.",
+          "tap": null
+        },
+        {
+          "screen": 18,
+          "start": 45.78,
+          "end": 49.8,
+          "caption": "Captions appear inside the video, with visual call controls.",
+          "tap": null
+        }
+      ],
+      "verification": {
+        "bytes": 1102650,
+        "sha256": "93df95b8318c58ce276a5dfd08238d00c4f8ee5bb4a119fd0db545d562acf4ad",
+        "duration_seconds": 49.83,
+        "dimensions": [
+          388,
+          844
+        ],
+        "fps": 30,
+        "codec": "H.264",
+        "pixel_format": "yuv420p",
+        "audio": false,
+        "fast_start": true
+      }
+    },
+    {
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/ai-booking-demo.mp4",
+      "route": [
+        {
+          "screen": 4,
+          "start": 0,
+          "end": 1.84,
+          "caption": "Book a visit from Home.",
+          "tap": [
+            110,
+            604
+          ]
+        },
+        {
+          "screen": 19,
+          "start": 1.62,
+          "end": 4.14,
+          "caption": "Start with the AI department guide.",
+          "tap": [
+            201,
+            360
+          ]
+        },
+        {
+          "screen": 20,
+          "start": 3.92,
+          "end": 7.015,
+          "caption": "Describe symptoms or choose familiar tags.",
+          "tap": [
+            201,
+            812
+          ]
+        },
+        {
+          "screen": 21,
+          "start": 6.795,
+          "end": 10.12,
+          "caption": "Answer a short follow-up.",
+          "tap": [
+            201,
+            812
+          ]
+        },
+        {
+          "screen": 22,
+          "start": 9.9,
+          "end": 12.65,
+          "caption": "Review the suggested department.",
+          "tap": [
+            201,
+            643
+          ]
+        },
+        {
+          "screen": 23,
+          "start": 12.43,
+          "end": 16.33,
+          "caption": "Choose a time and see the $30 sample registration fee.",
+          "tap": [
+            201,
+            806
+          ]
+        },
+        {
+          "screen": 7,
+          "start": 16.11,
+          "end": 19.55,
+          "caption": "Check the appointment details and fee before confirming.",
+          "tap": [
+            201,
+            806
+          ]
+        },
+        {
+          "screen": 8,
+          "start": 19.33,
+          "end": 21.85,
+          "caption": "Keep the confirmed visit details visible.",
+          "tap": null
+        }
+      ],
+      "verification": {
+        "bytes": 482128,
+        "sha256": "5ec97c05526695b6b5df206bbbcbedb549daae1fc9b9e10f87456cad0b23a53f",
+        "duration_seconds": 21.87,
+        "dimensions": [
+          388,
+          844
+        ],
+        "fps": 30,
+        "codec": "H.264",
+        "pixel_format": "yuv420p",
+        "audio": false,
+        "fast_start": true
+      }
+    },
+    {
+      "file": "/Users/qiuqisun/Documents/\u4f5c\u54c1\u96c6/aurora-portfolio-playground/assets/deafconnect/mint-v4/face-to-face-demo.mp4",
+      "route": [
+        {
+          "screen": 6,
+          "start": 0,
+          "end": 2.0,
+          "caption": "Start face-to-face communication.",
+          "tap": [
+            201,
+            472
+          ]
+        },
+        {
+          "screen": 9,
+          "start": 1.78,
+          "end": 4.7,
+          "caption": "Place one phone between two people.",
+          "tap": [
+            201,
+            718
+          ]
+        },
+        {
+          "screen": 10,
+          "start": 4.48,
+          "end": 7.2,
+          "caption": "Compose a message privately.",
+          "tap": [
+            292,
+            432
+          ]
+        },
+        {
+          "screen": 11,
+          "start": 6.98,
+          "end": 9.5,
+          "caption": "Record a sign message for review.",
+          "tap": [
+            201,
+            718
+          ]
+        },
+        {
+          "screen": 12,
+          "start": 9.28,
+          "end": 12.0,
+          "caption": "Review the proposed translation before sharing.",
+          "tap": [
+            201,
+            656
+          ]
+        },
+        {
+          "screen": 13,
+          "start": 11.78,
+          "end": 15.8,
+          "caption": "The same message faces both readers, without exchanging the phone.",
+          "tap": [
+            201,
+            54
+          ]
+        },
+        {
+          "screen": 24,
+          "start": 15.58,
+          "end": 18.5,
+          "caption": "The clinician also reviews a private reply.",
+          "tap": [
+            201,
+            656
+          ]
+        },
+        {
+          "screen": 14,
+          "start": 18.28,
+          "end": 21.9,
+          "caption": "Confirm understanding or request another explanation.",
+          "tap": null
+        },
+        {
+          "screen": 16,
+          "start": 21.68,
+          "end": 24.7,
+          "caption": "Use large text while both people read the same words.",
+          "tap": [
+            292,
+            758
+          ]
+        },
+        {
+          "screen": 15,
+          "start": 24.48,
+          "end": 27.0,
+          "caption": "Save the conversation with the visit.",
+          "tap": null
+        }
+      ],
+      "verification": {
+        "bytes": 564358,
+        "sha256": "0129bdc5cf8a4c11574571c19d84d36da02fa030c0b036176427ce90c3e3231a",
+        "duration_seconds": 27.03,
+        "dimensions": [
+          388,
+          844
+        ],
+        "fps": 30,
+        "codec": "H.264",
+        "pixel_format": "yuv420p",
+        "audio": false,
+        "fast_start": true
+      }
+    }
+  ]
+}

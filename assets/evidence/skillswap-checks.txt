@@ -1,0 +1,66 @@
+SKILLSWAP: DATED TECHNICAL CHECK SOURCES
+November 15, 2026 | Final browser release and earlier review builds
+Each result belongs to the dated build and environment named below.
+
+OCTOBER 18, 2026
+Code revision: 5c19efb956064a7f328d1a011f0dc8b7a80cf7d5
+Record: docs/sprint-3/verification.md
+
+Command: npm test
+Log: docs/sprint-3/evidence/frontend-tests.log
+Summary: tests 121; pass 121; fail 0; cancelled 0; skipped 0; todo 0.
+
+Command: npm run backend:test
+Log: docs/sprint-3/evidence/backend-tests.log
+Summary: tests 14; pass 14; fail 0; cancelled 0; skipped 0; todo 0.
+These are local HTTP/PGlite integration groups, not 14 participants.
+
+NOVEMBER 1, 2026
+Reviewed code revision: c08a253b2fab3c771b670fd91018454b07215ef5
+Evidence revision: dfaf1fdffb6a9b14234955741d327290b3c5dac1
+Record: docs/sprint-3/aurora-hosted-beta-review-2026-11-01.md
+
+Source log: docs/sprint-3/evidence/aurora-pr13-review/source-tests.txt
+Summary: tests 148; pass 148; fail 0; cancelled 0; skipped 0; todo 0.
+
+Backend log: docs/sprint-3/evidence/aurora-pr13-review/backend-tests.txt
+Summary: tests 27; pass 27; fail 0; cancelled 0; skipped 0; todo 0.
+The backend run used temporary local databases and test servers.
+
+NOVEMBER 15, 2026 — FINAL BROWSER RELEASE
+Merged develop commit 1edd3c9ab59ba6ff81f8dda0bbe938807340da9b.
+Database schema 9. Node.js 24.22.1 ran the merged source checks.
+TypeScript passed. The source suite passed 158 of 158 checks. The backend
+suite passed 37 of 37 checks. Both suites recorded zero skips and failures.
+
+Hosted two-account run cce05c0c used two isolated Chromium sessions at
+460 × 930 CSS pixels. A shared secondary community tag surfaced the helper.
+Sending a 30-minute skill swap created a Pending request. After the helper
+accepted, both accounts showed Confirmed after a reload. Each sent one
+message. Both messages were visible to both accounts after another reload.
+An independent clean macOS package run (9810aad5) repeated this technical path.
+
+Upgrade rehearsals used disposable data in PostgreSQL 16.16 (schema 7 to 9)
+and PGlite (8 to 9). Both retained existing active and cancelled booking IDs,
+times, durations, prices, session records and a saved conversation and message.
+The clean schema 9 catalog had 27 application tables, 180 columns and 49 foreign keys.
+
+Guest profile, sign-in and create-account views were inspected in Chrome on
+macOS at 320, 390 and 1280 CSS pixels. All nine combinations fit without
+horizontal scrolling. Inspected account controls showed keyboard focus.
+White text against the primary clay button (#AA4C35) measured 5.53:1.
+
+EVIDENCE BOUNDARIES
+The three formative human sessions had different task coverage and degrees
+of assistance. The October 31 six-check walkthrough used prepared records.
+The local MatrAIx/LM Studio pilot yielded connectivity and tool-call results
+and no completed independent persona session. The November 15 two-account
+runs used fictional data and known routes. A new-user retest, physical phones,
+Windows launch, complete assistive-technology coverage and production load
+testing remained open when the release was handed off.
+
+PUBLIC REFERENCES
+Engineering notebook   ../../skillswap-engineering-notes.html
+Plain-text notebook    ../skillswap/engineering-notes.txt
+Final database diagram ../skillswap/schema9-erd.svg
+Browser app             https://skillswap-beta-review.onrender.com/

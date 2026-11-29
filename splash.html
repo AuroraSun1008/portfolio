@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="refresh" content="3; url=./index.html?intro=done" />
+    <title>Aurora Sun - Product Designer &amp; Developer</title>
+    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body class="splash-page">
+    <main class="splash" aria-label="Opening screen">
+      <h1>Aurora Sun</h1>
+      <p>Product Designer &amp; Developer</p>
+    </main>
+    <div class="cursor-hint" aria-hidden="true"></div>
+    <script src="./script.js"></script>
+    <script>
+      const enterHome = () => {
+        window.location.replace("./index.html?intro=done");
+      };
+      const splashTimer = window.setTimeout(enterHome, 3000);
+
+      window.addEventListener("pointerdown", () => {
+        window.clearTimeout(splashTimer);
+        enterHome();
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+SKILLSWAP — ENGINEERING NOTEBOOK
+Aurora Sun | Final browser release | November 15, 2026
+Merged develop commit 1edd3c9ab59ba6ff81f8dda0bbe938807340da9b | Schema 9
+
+DESIGN AND TEAM ROLES
+Judy Gao and Jiumo Li contributed the early hand-drawn web concepts and
+conducted formative usability testing. After the professor suggested a phone
+experience, I redesigned the mobile UI and selected its palette. I worked on
+recommendations, profiles, availability versions, booking rules and the data model.
+In PR #15, I added one to five community tags and an optional photo to questions
+and offers, reduced card size and removed a redundant Communities filter.
+Shared secondary tags can bring a relevant helper into discovery.
+
+Judy implemented PR #16, including contextual conversations, session changes,
+activity filters and private offer drafts. I reviewed and merged that work,
+verified the booking and messaging flow and packaged the local release.
+I wrote the Vision Video script. Jiumo recorded the original Maya/Alex footage
+and prepared the rough cut and sound. Judy recorded additional demos, narrated
+and edited the final film. I made the separate, silent 34-second technical demo
+and six full-viewport screenshots from local schema 9 walkthroughs.
+
+ARCHITECTURE
+Figma and FigJam supported the early web sketches and subsequent mobile designs.
+React Native, Expo Router and TypeScript implement the client. The browser build
+uses React Native for Web. A Node.js HTTP API enforces booking terms, participant
+permissions and state transitions. PostgreSQL serves the hosted Render release.
+The local package uses Node.js 24+ and PGlite and seeds fresh fictional data
+on launch. GitHub Desktop, pull requests and Teamwork tracked ownership and QA.
+Codex assisted implementation and review.
+
+The migrated catalog contains 27 application tables, 180 columns and 49 foreign
+keys. The public diagram is schema9-erd.svg in this folder. The October 18 core
+diagram (historical-core-erd.svg) documents the model through migration 5.
+
+WHAT SURVIVES EACH ACTION
+1. A single account can request and offer help. The booking identifies which
+   person plays each role for that particular session.
+2. Discovery considers shared communities, skills and session terms. A person
+   can inspect a mismatch and explicitly change an adjustable preference.
+3. A request links the published question version and offer and saves the terms
+   the requester saw. Later availability edits preserve that history.
+4. Sending leaves a request Pending. Only its helper may accept. At acceptance
+   the server rechecks both participants’ calendars across both roles. A confirmed
+   overlap blocks the booking. Cancellation releases the time.
+5. Revising a pending request withdraws it and creates a linked replacement.
+   If that operation fails, the original stays pending. Retry keys guard against
+   a repeated submission. The server verifies the reviewed price.
+6. The final contextual thread can start before a booking. Shared events connect
+   a request to its acceptance, cancellation and time-change proposal. A confirmed
+   session keeps its agreed time until the other person accepts the proposed change.
+   Private booking details and conversations are visible to their participants.
+
+RESEARCH THAT CHANGED THE DESIGN
+J01 (October 26) completed A/B with moderator assistance. J02 (October 31)
+attempted A–F and exposed difficulties finding owned activity, reading terms
+and understanding request status. In the later hosted J03 follow-up a participant
+found a skill swap and sent a request, then changed their question preferences
+when asked to change the pending booking. The team made the routes for questions,
+requests and confirmed sessions more distinct and kept historical terms accessible.
+A fresh participant session on the final redesign is outstanding. Differences in
+task coverage and assistance prevent a pooled unaided success figure.
+
+The October 31 F01 deterministic browser walkthrough exercised six scoped
+behaviors including availability, reviewed terms, status, pending replacement,
+acceptance and conflict recovery. It used prepared records. The five class
+personas supplied perspectives for analysis. The separate MatrAIx experiment
+verified Gemma 4 E4B connectivity, tool calls and Docker-to-host access through
+LM Studio. A response-format error blocked the survey adapter. No independently
+completed persona session was documented.
+
+RELEASE QA — NOVEMBER 15
+TypeScript passed, with 158/158 frontend/source checks and 37/37 backend checks.
+In the hosted test cce05c0c, two fictional accounts found an offer through a
+secondary community, agreed to a 30-minute exchange and sent one message each.
+The request remained Pending until acceptance. Both accounts showed Confirmed
+and both messages after reload. The same path passed after a fresh macOS
+extraction of the local package (9810aad5).
+
+Upgrades preserved existing bookings and conversations in disposable PostgreSQL
+16 (schema 7 to 9) and PGlite (8 to 9) rehearsals. All nine combinations of
+guest profile, sign-in and create-account views and 320, 390 and 1280 CSS px
+fit without horizontal scrolling. The inspected account controls showed visible
+keyboard focus. White on the primary clay button measured 5.53:1. Full keyboard
+booking, screen-reader journeys, zoom, physical iOS/Android, Windows launch
+and production-scale load testing remain open. The no-cost hosted service may
+need time to wake. Card payment processing, push notifications and calls are deferred.
+
+EARLIER TECHNICAL RECORDS
+October 18, 5c19efb. 121 source tests and 14 local HTTP/PGlite groups passed.
+Browser checks covered saved availability, consent, replacement rollback,
+acceptance and history. JavaScript exports included iOS and Android targets.
+November 1, c08a253, review dfaf1fd. 148 source tests and 27 HTTP/PGlite groups
+passed. Reviewers observed an indirect path from a confirmed booking to a chat
+and misleading overlap copy. Schema 9 subsequently introduced contextual threads.
+The suite and purpose differ for each dated build.
+
+PUBLIC REVIEW
+Hosted browser app    https://skillswap-beta-review.onrender.com/
+Notebook              ../../skillswap-engineering-notes.html
+Dated QA record       ../evidence/skillswap-checks.txt
+Schema 9 ERD          schema9-erd.svg
