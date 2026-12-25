@@ -8,6 +8,7 @@
     <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./sway-project.css" />
+    <link rel="stylesheet" href="./sway-live.css" />
   <link rel="alternate" hreflang="en" href="./case-sway.html" />
     <link rel="alternate" hreflang="zh-CN" href="./case-sway-zh.html" />
     <link rel="stylesheet" href="./portfolio-language.css" />
@@ -24,7 +25,7 @@
         <a href="./work-zh.html">作品</a>
         <a href="./playground-zh.html" aria-current="page">实验室</a>
         <a href="./about-zh.html">关于</a>
-      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="overview sway-title gestures gestures-title testing testing-title visuals visuals-title library library-title reflection reflection-title">
+      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="overview sway-title gestures gestures-title testing testing-title visuals visuals-title library library-title sway-live reflection reflection-title">
     <a href="./case-sway.html" lang="en" hreflang="en" aria-label="English">EN</a>
     <a href="./case-sway-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
   </span></nav>
@@ -35,6 +36,7 @@
       <a href="#gestures" data-case-link="gestures" data-label="交互" aria-label="交互"><span></span></a>
       <a href="#testing" data-case-link="testing" data-label="测试" aria-label="测试"><span></span></a>
       <a href="#visuals" data-case-link="visuals" data-label="视觉" aria-label="视觉"><span></span></a>
+      <a href="#library" data-case-link="library" data-label="混音台" aria-label="混音台"><span></span></a>
       <a href="#reflection" data-case-link="reflection" data-label="项目反思" aria-label="项目反思"><span></span></a>
     </nav>
 
@@ -45,7 +47,7 @@
           <h1 id="sway-title">SWAY</h1>
           <p>跟着音乐挥手，能不能让歌也跟着你变？我做了一件在浏览器里演奏的乐器，用双手就能控制声音和画面。</p>
           <div class="sw-actions">
-            <a class="sw-action" href="https://aurorasun1008.github.io/SWAY/" target="_blank" rel="noopener noreferrer">体验 SWAY</a>
+            <a class="sw-action" href="#library">体验 SWAY</a>
             <a class="sw-text" href="#gestures">试听手势效果</a>
           </div>
         </div>
@@ -174,15 +176,31 @@
         </figure>
       </section>
 
-      <section class="sw-section sw-library" aria-labelledby="library-title" data-case-section="visuals" id="library">
+      <section class="sw-section sw-library" aria-labelledby="library-title" data-case-section="library" id="library">
         <div class="sw-split">
-          <div><p class="sw-label">曲库设计</p>
-          <h2 id="library-title">想随便翻翻，还是找一首歌？</h2></div>
-          <div class="sw-copy"><p>我给同一套曲库设计了两个入口。拖动唱片，就像在唱片店里一张张翻。如果已经知道想听什么，就切到索引，直接搜歌名或歌手。切换视图时，播放器始终留在原位。</p></div>
+          <div><p class="sw-label">现场体验</p>
+          <h2 id="library-title">试着混一首歌。</h2></div>
+          <div class="sw-copy"><p>翻一翻唱片，或导入自己的歌。剪出喜欢的片段，再用打击垫或手势改变声音。</p></div>
         </div>
-        <div class="sw-pair">
-          <figure><img src="./assets/sway/library.webp" alt="SWAY 唱片浏览视图，Prism Rush 在前景" loading="lazy" width="2160" height="1380"><figcaption>唱片视图 · 看封面选歌</figcaption></figure>
-          <figure><img src="./assets/sway/library-index.webp" alt="SWAY 可搜索的歌曲列表和右侧专辑封面墙" loading="lazy" width="2160" height="1380"><figcaption>索引视图 · 搜歌名或歌手</figcaption></figure>
+        <div class="sw-live-box">
+          <div class="sw-live-tools">
+            <button type="button" data-live="camera" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></svg>
+              <span>开启摄像头</span>
+            </button>
+            <button type="button" data-live="edit" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>
+              <span>编辑音频</span>
+            </button>
+            <button type="button" data-live="expand" aria-label="放大混音台" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></svg>
+            </button>
+          </div>
+          <iframe id="sway-live" src="./assets/sway/live/#library" loading="lazy" title="SWAY 交互混音台" allow="camera 'self'; fullscreen 'self'"></iframe>
+          <div class="sw-live-note">
+            <span role="status">摄像头画面和音频仅在本机处理。</span>
+            <a href="https://aurorasun1008.github.io/SWAY/" target="_blank" rel="noopener noreferrer">打开 SWAY ↗</a>
+          </div>
         </div>
       </section>
 
@@ -204,5 +222,6 @@
 
     <script src="./script.js"></script>
     <script src="./sway-project.js"></script>
+    <script src="./sway-live.js"></script>
   </body>
 </html>

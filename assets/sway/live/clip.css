@@ -1,0 +1,102 @@
+dialog.sw-cut {
+  --lemon:#deff49;
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:clamp(10px,2.5vh,20px);
+  box-sizing:border-box;
+  width:min(610px,calc(100% - 16px));
+  max-width:none;
+  max-height:calc(100dvh - 16px);
+  overflow:auto;
+  overscroll-behavior:contain;
+  margin:auto;
+  padding:clamp(16px,4vw,36px);
+  background:#003bff;
+  border:1px solid #ffffff45;
+  border-radius:22px;
+  color:white;
+  font:500 15px/1.24 'Helvetica Neue',Helvetica,Arial,sans-serif;
+  letter-spacing:-.02em;
+  font-variant-numeric:tabular-nums;
+  box-shadow:0 18px 90px #00165366;
+}
+dialog.sw-cut:not([open]){display:none}
+.sw-cut::backdrop{background:#000927b5;backdrop-filter:blur(12px)}
+.sw-cut :is(.sc-head,.sc-times,.sc-volume,.sc-fades,.sc-actions,.sc-fades label){
+  display:flex;align-items:center;gap:12px
+}
+.sw-cut .sc-head{justify-content:space-between}
+.sw-cut .sc-head>div{min-width:0}
+.sw-cut .sc-head h2{font-size:clamp(24px,4.6vw,36px);letter-spacing:-.05em;line-height:1.08}
+.sw-cut .sc-head p{margin-top:4px;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;opacity:.8}
+.sw-cut button{border:1px solid #fff9;border-radius:100px;min-height:42px;font-size:inherit;letter-spacing:-.02em}
+.sw-cut button:hover{opacity:1;background:#fff2}
+.sw-cut button.sc-close{min-height:38px;width:38px;flex:none}
+.sw-cut .sc-wave {
+  position:relative;
+  margin:0 8px;
+  height:clamp(80px,19vh,145px);
+  cursor:crosshair;
+  touch-action:none;
+  user-select:none;
+  -webkit-user-select:none;
+  background:#00198a55;
+}
+.sw-cut canvas{width:100%;height:100%;pointer-events:none}
+.sw-cut .sc-selection,.sw-cut .sc-edge,.sw-cut .sc-wave i {
+  position:absolute;inset:0 auto 0 var(--cut-left);pointer-events:none
+}
+.sw-cut .sc-selection{width:calc(var(--cut-right) - var(--cut-left));background:#fff1;border-block:1px solid #fff6}
+.sw-cut .sc-edge{width:30px;transform:translateX(-50%);pointer-events:auto;cursor:ew-resize}
+.sw-cut .sc-edge:last-child{left:var(--cut-right)}
+.sw-cut .sc-edge::before,.sw-cut .sc-edge::after {
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
+  width:2px;height:100%;background:var(--lemon)
+}
+.sw-cut .sc-edge::after{
+  width:16px;height:34px;border-radius:6px;
+  background:linear-gradient(#052689,#052689) 40% 50% / 1px 13px no-repeat,
+             linear-gradient(#052689,#052689) 60% 50% / 1px 13px no-repeat,var(--lemon)
+}
+.sw-cut .sc-edge:focus-visible{outline:2px solid white;outline-offset:-3px}
+.sw-cut .sc-wave i{width:2px;background:#ffac41}
+.sw-cut .sc-times{justify-content:space-between}
+.sw-cut .sc-times label{display:flex;align-items:center;gap:10px}
+.sw-cut .sc-times span{background:#0024bc;border-radius:8px;padding:0 10px;display:flex;align-items:center;gap:4px}
+.sw-cut input{accent-color:var(--lemon)}
+.sw-cut input[type=number]{
+  font:inherit;color:white;width:9ch;min-height:36px;padding:0;border:none;background:none;
+  appearance:textfield;-moz-appearance:textfield
+}
+.sw-cut input::-webkit-inner-spin-button,.sw-cut input::-webkit-outer-spin-button{display:none}
+.sw-cut .sc-volume input{flex:1;min-width:0;color:var(--lemon)}
+.sw-cut .sc-volume output{min-width:8ch;text-align:right}
+.sw-cut .sc-fades{gap:22px}
+.sw-cut .sc-fades label{gap:6px;cursor:pointer;min-height:32px}
+.sw-cut .sc-fades input{margin:0;width:17px;height:17px}
+.sw-cut .sc-fades output{margin-left:auto;white-space:nowrap;color:var(--lemon)}
+.sw-cut .sc-status{font-size:.9em;color:var(--lemon)}
+.sw-cut .sc-actions{border-top:1px solid #fff6;padding-top:clamp(12px,2.4vh,20px)}
+.sw-cut .sc-actions button{padding:0 1.2em}
+.sw-cut .sc-actions .sc-download{margin-left:auto}
+.sw-cut .sc-actions .sc-use{background:var(--lemon);color:#041853;border-color:transparent}
+.sw-cut .sc-actions .sc-use:hover{background:#f0ff98}
+.sw-cut .sc-play[aria-pressed=true]{background:white;color:#0024bc}
+@media(max-width:510px){
+  dialog.sw-cut{font-size:14px}
+  .sw-cut .sc-times label{flex:1;flex-direction:column;align-items:start;gap:4px;min-width:0}
+  .sw-cut .sc-times span{width:100%;padding-inline:8px}
+  .sw-cut .sc-times input{min-width:0;flex:1;font-size:16px}
+  .sw-cut .sc-actions{gap:6px}
+  .sw-cut .sc-actions button{flex:1;padding-inline:4px;gap:4px}
+  .sw-cut .sc-fades{gap:12px}
+}
+@media(max-width:335px){
+  dialog.sw-cut{font-size:13px;padding:13px}
+  .sw-cut .sc-fades{gap:8px}
+}
+@media(max-height:480px){
+  dialog.sw-cut{gap:8px;padding-block:12px}
+  .sw-cut .sc-head h2{font-size:24px}
+  .sw-cut .sc-wave{height:68px}
+}

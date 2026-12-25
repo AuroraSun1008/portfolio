@@ -8,6 +8,7 @@
     <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
     <link rel="stylesheet" href="./sway-project.css" />
+    <link rel="stylesheet" href="./sway-live.css" />
   <link rel="alternate" hreflang="en" href="./case-sway.html" />
     <link rel="alternate" hreflang="zh-CN" href="./case-sway-zh.html" />
     <link rel="stylesheet" href="./portfolio-language.css" />
@@ -24,7 +25,7 @@
         <a href="./work.html">work</a>
         <a href="./playground.html" aria-current="page">playground</a>
         <a href="./about.html">about</a>
-      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="overview sway-title gestures gestures-title testing testing-title visuals visuals-title library library-title reflection reflection-title">
+      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="overview sway-title gestures gestures-title testing testing-title visuals visuals-title library library-title sway-live reflection reflection-title">
     <a href="./case-sway.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
     <a href="./case-sway-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
   </span></nav>
@@ -35,6 +36,7 @@
       <a href="#gestures" data-case-link="gestures" data-label="Gestures" aria-label="Gestures"><span></span></a>
       <a href="#testing" data-case-link="testing" data-label="Testing" aria-label="Testing"><span></span></a>
       <a href="#visuals" data-case-link="visuals" data-label="Visuals" aria-label="Visuals"><span></span></a>
+      <a href="#library" data-case-link="library" data-label="Studio" aria-label="Studio"><span></span></a>
       <a href="#reflection" data-case-link="reflection" data-label="Reflection" aria-label="Reflection"><span></span></a>
     </nav>
 
@@ -45,7 +47,7 @@
           <h1 id="sway-title">SWAY</h1>
           <p>What if moving to a song could change how it sounds? I built a browser instrument that lets you shape the sound and the light with your hands.</p>
           <div class="sw-actions">
-            <a class="sw-action" href="https://aurorasun1008.github.io/SWAY/" target="_blank" rel="noopener noreferrer">Try SWAY</a>
+            <a class="sw-action" href="#library">Try SWAY</a>
             <a class="sw-text" href="#gestures">Hear the gestures</a>
           </div>
         </div>
@@ -174,15 +176,31 @@
         </figure>
       </section>
 
-      <section class="sw-section sw-library" aria-labelledby="library-title" data-case-section="visuals" id="library">
+      <section class="sw-section sw-library" aria-labelledby="library-title" data-case-section="library" id="library">
         <div class="sw-split">
-          <div><p class="sw-label">The music library</p>
-          <h2 id="library-title">Flip through records or find a track.</h2></div>
-          <div class="sw-copy"><p>I gave the same collection two ways in. Dragging through the discs feels like browsing a record bin. If you already know the song, the index puts search, titles and artists in reach. The player stays in place as you switch.</p></div>
+          <div><p class="sw-label">Live studio</p>
+          <h2 id="library-title">Mix a track.</h2></div>
+          <div class="sw-copy"><p>Flip through the records or import a song. Trim it in the editor, then try the pads or use your hands to shape the sound.</p></div>
         </div>
-        <div class="sw-pair">
-          <figure><img src="./assets/sway/library.webp" alt="SWAY’s disc view with the Prism Rush record in the foreground" loading="lazy" width="2160" height="1380"><figcaption>Discs · Browse by cover</figcaption></figure>
-          <figure><img src="./assets/sway/library-index.webp" alt="SWAY’s searchable track list beside an album cover gallery" loading="lazy" width="2160" height="1380"><figcaption>Index · Search by title or artist</figcaption></figure>
+        <div class="sw-live-box">
+          <div class="sw-live-tools">
+            <button type="button" data-live="camera" aria-pressed="false" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></svg>
+              <span>Enable camera</span>
+            </button>
+            <button type="button" data-live="edit" disabled>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>
+              <span>Edit audio</span>
+            </button>
+            <button type="button" data-live="expand" aria-label="Expand studio" aria-pressed="false">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></svg>
+            </button>
+          </div>
+          <iframe id="sway-live" src="./assets/sway/live/#library" loading="lazy" title="Interactive SWAY studio" allow="camera 'self'; fullscreen 'self'"></iframe>
+          <div class="sw-live-note">
+            <span role="status">Camera and audio stay on this device.</span>
+            <a href="https://aurorasun1008.github.io/SWAY/" target="_blank" rel="noopener noreferrer">Open SWAY ↗</a>
+          </div>
         </div>
       </section>
 
@@ -204,5 +222,6 @@
 
     <script src="./script.js"></script>
     <script src="./sway-project.js"></script>
+    <script src="./sway-live.js"></script>
   </body>
 </html>
