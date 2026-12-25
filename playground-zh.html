@@ -7,7 +7,7 @@
     <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
     <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./playground.css" />
+    <link rel="stylesheet" href="./playground.css?v=duet" />
   <link rel="alternate" hreflang="en" href="./playground.html" />
     <link rel="alternate" hreflang="zh-CN" href="./playground-zh.html" />
     <link rel="stylesheet" href="./portfolio-language.css" />
@@ -27,7 +27,7 @@
         <a href="./work-zh.html">作品</a>
         <a href="./playground-zh.html" aria-current="page">实验室</a>
         <a href="./about-zh.html">关于</a>
-      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="room-title sway sway-link spin-help">
+      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="room-title sway sway-link spin-help fleura fleura-link bloom-help">
     <a href="./playground.html" lang="en" hreflang="en" aria-label="English">EN</a>
     <a href="./playground-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
   </span></nav>
@@ -36,7 +36,7 @@
     <main class="play-room" aria-labelledby="room-title">
       <h1 id="room-title">实验室</h1>
 
-      <!-- Each project gets its own playable object and detail page. -->
+      <div class="play-duet">
       <section class="play-object" id="sway" aria-labelledby="sway-link">
         <div class="turntable">
           <canvas class="pulse" aria-hidden="true"></canvas>
@@ -68,8 +68,34 @@
         </div>
         <audio src="./assets/sway/prism.m4a" loop preload="none"></audio>
       </section>
+
+      <section class="play-object" id="fleura" aria-labelledby="fleura-link">
+        <div class="flower-stage">
+          <div class="petal-field" aria-hidden="true"></div>
+          <a class="flower-handle" href="./case-fleura-zh.html" draggable="false" aria-label="打开线上插花室 Fleura" aria-describedby="bloom-help">
+            <img src="./assets/fleura/confession.webp" width="1044" height="1552" alt="" draggable="false" fetchpriority="high" />
+          </a>
+        </div>
+        <div class="play-controls">
+          <button class="scatter" type="button">
+            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
+              <circle cx="13" cy="13" r="3.4" />
+              <path d="M10 7C9 -1 17 -1 16 7C23 3 27 10 19 13C27 16 23 23 16 19C17 27 9 27 10 19C3 23 -1 16 7 13C-1 10 3 3 10 7Z" />
+            </svg>
+            <span>洒落花瓣</span>
+          </button>
+          <h2><a href="./case-fleura-zh.html" id="fleura-link">打开 Fleura</a></h2>
+          <p class="spin-help" id="bloom-help">
+            <svg viewBox="0 0 34 30" width="34" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
+              <path d="M3 6q-4 7 1 15M7 8q-2 5 1 10M31 6q4 7-1 15M27 8q2 5-1 10M17 25v-8c-6-1-6-7-6-11l4 2 2-4 2 4 4-2c0 4 0 10-6 11zm0-1q1-4 5-4"/>
+            </svg>
+            <span>拖动花束轻摇</span>
+          </p>
+        </div>
+      </section>
+      </div>
     </main>
     <script src="./script.js"></script>
-    <script src="./playground.js"></script>
+    <script src="./playground.js?v=duet"></script>
   </body>
 </html>

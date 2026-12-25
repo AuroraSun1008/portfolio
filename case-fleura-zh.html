@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fleura · 花间插花室｜Aurora Sun</title>
+    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./sway-project.css" />
+    <link rel="stylesheet" href="./fleura-project.css" />
+    <meta name="description" content="An interactive floral atelier by Aurora Sun. Pick flowers, trace the stems and send a bouquet as a postcard." />
+    <meta property="og:title" content="Fleura · Aurora Sun" />
+    <meta property="og:image" content="https://aurorasunportfolio.com/assets/fleura/cover.webp" />
+  <link rel="alternate" hreflang="en" href="./case-fleura.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./case-fleura-zh.html" />
+    <link rel="stylesheet" href="./portfolio-language.css" />
+    <script src="./portfolio-language.js" defer></script>
+  </head>
+  <body class="content-page case-page sway-case fleura-case">
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="header-back-link" href="./playground-zh.html#fleura">返回</a>
+      <a class="brand" href="./index-zh.html">aurora sun</a>
+      <nav class="page-nav" aria-label="主导航">
+        <a href="./index-zh.html">首页</a>
+        <a href="./work-zh.html">作品</a>
+        <a href="./playground-zh.html" aria-current="page">实验室</a>
+        <a href="./about-zh.html">关于</a>
+      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="overview fleura-title glasshouse glasshouse-title fl-frame stems stems-title print print-title postcard postcard-title">
+    <a href="./case-fleura.html" lang="en" hreflang="en" aria-label="English">EN</a>
+    <a href="./case-fleura-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
+  </span></nav>
+    </header>
+
+    <nav class="case-rail" aria-label="Fleura 章节">
+      <a href="#overview" data-case-link="overview" data-label="项目概览" aria-label="项目概览"><span></span></a>
+      <a href="#glasshouse" data-case-link="glasshouse" data-label="花房" aria-label="花房"><span></span></a>
+      <a href="#stems" data-case-link="stems" data-label="花茎" aria-label="花茎"><span></span></a>
+      <a href="#print" data-case-link="print" data-label="成片" aria-label="成片"><span></span></a>
+      <a href="#postcard" data-case-link="postcard" data-label="明信片" aria-label="明信片"><span></span></a>
+    </nav>
+
+    <main class="sway-story fleura-story">
+      <section class="sw-overview" id="overview" data-case-section="overview" aria-labelledby="fleura-title">
+        <div class="sw-intro">
+          <p class="sw-label">线上插花 / 2026</p>
+          <h1 id="fleura-title">Fleura</h1>
+          <p>走进花房，挑几枝喜欢的花。亲手插好，再写成一张明信片送出去。</p>
+          <div class="sw-actions">
+            <a class="sw-action" href="https://aurorasun1008.github.io/fleura-atelier/" target="_blank" rel="noopener noreferrer">体验 Fleura</a>
+            <a class="sw-text" href="#postcard">看明信片</a>
+          </div>
+        </div>
+        <figure class="sw-film">
+          <video controls muted autoplay loop playsinline preload="metadata" width="1440" height="900" poster="./assets/fleura/cover.webp" src="./assets/fleura/letters.mp4" aria-label="Fleura 首页，花瓣飘落，花束随之切换"></video>
+          <figcaption>滑动花束看花瓣飘落，滑动底栏快速换花。</figcaption>
+        </figure>
+        <dl class="sw-credits">
+          <div><dt>我的角色</dt><dd>交互设计与开发</dd></div>
+          <div><dt>平台</dt><dd>桌面与移动网页</dd></div>
+          <div><dt>技术</dt><dd>Three.js, WebGL, Canvas</dd></div>
+          <div><dt>AI 编程协作</dt><dd>Codex</dd></div>
+        </dl>
+      </section>
+
+      <section class="sw-section" id="glasshouse" data-case-section="glasshouse" aria-labelledby="glasshouse-title">
+        <div class="sw-split">
+          <div>
+            <h2 id="glasshouse-title">穿过拱门</h2>
+          </div>
+          <div class="sw-copy">
+            <p>起初，花店尽头的拱门只是一幅背景。我把两个全景空间接起来，让人能走进去，认出花名，再把选好的花带回插花室。</p>
+          </div>
+        </div>
+        <figure class="fl-walk">
+          <div class="fl-steps" role="group" aria-label="选择花店中的场景">
+            <button type="button" data-stop="passage" aria-pressed="true" aria-controls="fl-frame">拱门</button>
+            <button type="button" data-stop="glasshouse" aria-pressed="false" aria-controls="fl-frame">花房</button>
+            <button type="button" data-stop="tulip" aria-pressed="false" aria-controls="fl-frame">选花</button>
+            <button type="button" data-stop="basket" aria-pressed="false" aria-controls="fl-frame">花篮</button>
+            <button type="button" data-stop="studio3" aria-pressed="false" aria-controls="fl-frame">插花室</button>
+          </div>
+          <div id="fl-frame" aria-live="polite">
+            <img data-view="passage" src="./assets/fleura/passage.jpg" width="1440" height="900" alt="花店拱门后的玻璃花房" loading="lazy" />
+            <img data-view="glasshouse" src="./assets/fleura/glasshouse.jpg" width="1440" height="900" alt="玻璃穹顶下，小路两旁布满花圃" loading="lazy" hidden />
+            <img data-view="tulip" src="./assets/fleura/tulip.jpg" width="1440" height="900" alt="花房中的郁金香及花材介绍" loading="lazy" hidden />
+            <img data-view="basket" src="./assets/fleura/basket.jpg" width="1440" height="900" alt="花篮里有两枝郁金香和一枝雏菊" loading="lazy" hidden />
+            <img data-view="studio3" src="./assets/fleura/studio3.jpg" width="1440" height="900" alt="相同的三枝花进入插花室，插在圆形白瓷瓶中" loading="lazy" hidden />
+          </div>
+          <figcaption>两枝郁金香和一枝雏菊，从花房到花瓶。 <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#glasshouse" target="_blank" rel="noopener noreferrer">进入花房</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="sw-section" id="stems" data-case-section="stems" aria-labelledby="stems-title">
+        <div class="sw-split">
+          <div>
+            <h2 id="stems-title">打开包装，看一看花茎</h2>
+          </div>
+          <div class="sw-copy">
+            <p>转动花束时，花朵和茎之间会露出空隙。我沿着每朵花的背面推算它穿过扎口的路径，再用程序逐枝检查。20 枝花各转 25 个角度，确认切口始终留在原位。</p>
+          </div>
+        </div>
+        <figure class="fl-study">
+          <div class="fl-reveal">
+            <img src="./assets/fleura/stems.jpg" width="1440" height="900" loading="lazy" alt="移开包装纸后露出的花茎与扎口" />
+            <img class="fl-top" src="./assets/fleura/map.jpg" width="1440" height="900" loading="lazy" alt="同一束花系着红色缎带的样子" />
+            <span aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="48" aria-label="拖动以显示或遮住花茎" />
+          </div>
+          <figcaption>拖动分界线，揭开包装。 <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#crimson" target="_blank" rel="noopener noreferrer">查看单枝花</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="sw-section" id="print" data-case-section="print" aria-labelledby="print-title">
+        <div class="sw-split">
+          <div>
+            <h2 id="print-title">花为什么像浮在空中？</h2>
+          </div>
+          <div class="sw-copy">
+            <p>每朵花都有一圈投影，整束就像拼贴画。我保留了同一组花材和花瓶，把花茎收拢到瓶口，只在花瓣交叠处画上阴影。</p>
+          </div>
+        </div>
+        <div class="fl-prints">
+          <figure>
+            <img src="./assets/fleura/early.webp" loading="lazy" width="1000" height="1000" alt="早期成片，每朵粉花都有独立的投影" />
+            <figcaption>初版 · 逐朵投影</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/fleura/revised.webp" loading="lazy" width="1000" height="1000" alt="同一组花材收拢成柔和的植物插画" />
+            <figcaption>修改后 · 花瓣间的阴影和纸纹</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="sw-section" id="postcard" data-case-section="postcard" aria-labelledby="postcard-title">
+        <div class="sw-split">
+          <div>
+            <h2 id="postcard-title">寄一张花笺</h2>
+          </div>
+          <div class="sw-copy">
+            <p>收藏成片，写下想说的话，再把链接发出去。对方无需登录就能打开明信片。</p>
+          </div>
+        </div>
+        <figure class="fl-letter">
+          <a href="https://aurorasun1008.github.io/fleura-atelier/card.html#sample" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/fleura/postcard.jpg" width="1050" height="614" loading="lazy" alt="打开一张带有粉色瓶花和留言的示例明信片" />
+          </a>
+        </figure>
+        <div class="sw-split fl-reflection">
+          <div>
+            <h2>换到收件人这边</h2>
+          </div>
+          <div class="sw-copy">
+            <p>在自己的浏览器里，存过的作品可能掩盖链接的问题。我换到没有本地记录的浏览器，核对花束和留言，再试着把卡片下载下来。</p>
+            <p>下一次我想观察，选花时，人会不会已经想好了第一句留言？</p>
+            <div class="sw-actions">
+              <a class="sw-action" href="https://aurorasun1008.github.io/fleura-atelier/card.html#sample" target="_blank" rel="noopener noreferrer">打开明信片</a>
+              <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#atelier" target="_blank" rel="noopener noreferrer">动手插花</a>
+              <a class="sw-text" href="./playground-zh.html#fleura">回到实验室</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+    <script src="./fleura-project.js"></script>
+  </body>
+</html>

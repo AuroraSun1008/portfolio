@@ -180,3 +180,75 @@
   calm.addEventListener('change', wake);
   resize();
 })();
+
+// Let a quick tug release a handful of petals. A click still opens the case.
+(() => {
+  const flower = document.querySelector('.flower-handle');
+  if (!flower) return;
+  const field = document.querySelector('.petal-field');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const scatter = document.querySelector('#fleura .scatter');
+  const resting = [[19,34,-47,.87],[31,19,62,.55],[71,15,96,.72],[78,34,33,.52],
+    [75,56,118,.96],[23,62,15,.58],[29,78,128,.8],[65,79,206,.48],[84,72,-32,.44]];
+  for (const [left,top,angle,size] of resting) {
+    const petal = document.createElement('i');
+    petal.style.cssText = 'left:'+left+'%;top:'+top+'%;rotate:'+angle+'deg;scale:'+size;
+    field.append(petal);
+  }
+  let drag, moved = false, swing;
+  function releasePetals(direction = 1) {
+    swing?.cancel();
+    const still = calm.matches;
+    swing = flower.animate(still ? [{opacity:.84},{opacity:1}] :
+      [{transform:getComputedStyle(flower).transform},{transform:'rotate('+(-8*direction)+'deg)'},
+       {transform:'rotate('+(4*direction)+'deg)'},{transform:'rotate(0deg)'}],
+       {duration:still?180:660,easing:'ease-out'});
+    for(let i=0; i<16 && field.childElementCount<58; i++){
+      const node = document.createElement('i');
+      const a = Math.random()*2*Math.PI, x = Math.cos(a), y = Math.sin(a);
+      node.style.cssText='left:'+(49+14*x)+'%;top:'+(35+10*y)+'%';
+      field.append(node);
+      const speed = .14+Math.random()*.2;
+      const dx = (x*speed+direction*.04)*field.clientWidth, h = field.clientHeight;
+      const frames = Array.from({length:19}, (_,n)=>{
+        const t=n/18;
+        const tx=dx*(1-Math.exp(-4*t))+13*Math.sin(t*7+a);
+        const ty=h*(.85*t*t+(.36*y-.31)*t);
+        return {transform:'translate('+tx+'px,'+ty+'px) rotate('+ (a+t*6)+'rad) rotateY('+(a+t*10)+'rad)', opacity:Math.min(1,4*(1-t))};
+      });
+      node.animate(still ? [{opacity:.85},{opacity:0}] : frames,
+        {duration:still?250:1100+Math.random()*840}).onfinish=()=>node.remove();
+    }
+    flower.style.transform='';
+  }
+  scatter.addEventListener('click',()=>releasePetals());
+  flower.addEventListener('keydown',event=>{
+    if (event.key===' ') {event.preventDefault();if(!event.repeat)releasePetals()}
+  });
+  flower.addEventListener('pointerdown',event=>{
+    if (!event.isPrimary||event.button!==0)return;
+    moved=false;
+    drag={x:event.clientX, y:event.clientY, id:event.pointerId, direction:1};
+    flower.setPointerCapture(event.pointerId);
+  });
+  flower.addEventListener('pointermove',event=>{
+    if (event.pointerId!==drag?.id)return;
+    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
+    if(!moved && Math.hypot(dx,dy)<7)return;
+    moved=true;
+    swing?.cancel();
+    drag.direction=dx>=0?1:-1;
+    if(!calm.matches)flower.style.transform='rotate('+Math.max(-18,Math.min(18,dx*.22))+'deg)';
+  });
+  function end(event){
+    if(event.pointerId!==drag?.id)return;
+    if(moved && event.type==='pointerup')releasePetals(drag.direction);
+    flower.style.transform='';
+    drag=null;
+  }
+  for(const name of ['pointerup','pointercancel','lostpointercapture'])flower.addEventListener(name,end);
+  flower.addEventListener('click',event=>{
+    if(moved&&event.detail)event.preventDefault();
+    moved=false;
+  });
+})();

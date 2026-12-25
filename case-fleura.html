@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Fleura · Floral Atelier | Aurora Sun</title>
+    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
+    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./sway-project.css" />
+    <link rel="stylesheet" href="./fleura-project.css" />
+    <meta name="description" content="An interactive floral atelier by Aurora Sun. Pick flowers, trace the stems and send a bouquet as a postcard." />
+    <meta property="og:title" content="Fleura · Aurora Sun" />
+    <meta property="og:image" content="https://aurorasunportfolio.com/assets/fleura/cover.webp" />
+  <link rel="alternate" hreflang="en" href="./case-fleura.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./case-fleura-zh.html" />
+    <link rel="stylesheet" href="./portfolio-language.css" />
+    <script src="./portfolio-language.js" defer></script>
+  </head>
+  <body class="content-page case-page sway-case fleura-case">
+    <div class="grain" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="header-back-link" href="./playground.html#fleura">Back</a>
+      <a class="brand" href="./index.html">aurora sun</a>
+      <nav class="page-nav" aria-label="Main navigation">
+        <a href="./index.html">home</a>
+        <a href="./work.html">work</a>
+        <a href="./playground.html" aria-current="page">playground</a>
+        <a href="./about.html">about</a>
+      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="overview fleura-title glasshouse glasshouse-title fl-frame stems stems-title print print-title postcard postcard-title">
+    <a href="./case-fleura.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
+    <a href="./case-fleura-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
+  </span></nav>
+    </header>
+
+    <nav class="case-rail" aria-label="Fleura sections">
+      <a href="#overview" data-case-link="overview" data-label="Overview" aria-label="Overview"><span></span></a>
+      <a href="#glasshouse" data-case-link="glasshouse" data-label="Glasshouse" aria-label="Glasshouse"><span></span></a>
+      <a href="#stems" data-case-link="stems" data-label="Stems" aria-label="Stems"><span></span></a>
+      <a href="#print" data-case-link="print" data-label="Finish" aria-label="Finish"><span></span></a>
+      <a href="#postcard" data-case-link="postcard" data-label="Postcard" aria-label="Postcard"><span></span></a>
+    </nav>
+
+    <main class="sway-story fleura-story">
+      <section class="sw-overview" id="overview" data-case-section="overview" aria-labelledby="fleura-title">
+        <div class="sw-intro">
+          <p class="sw-label">Floral atelier / 2026</p>
+          <h1 id="fleura-title">Fleura</h1>
+          <p>Pick flowers in a glasshouse, arrange them stem by stem, then send a postcard.</p>
+          <div class="sw-actions">
+            <a class="sw-action" href="https://aurorasun1008.github.io/fleura-atelier/" target="_blank" rel="noopener noreferrer">Try Fleura</a>
+            <a class="sw-text" href="#postcard">See the postcard</a>
+          </div>
+        </div>
+        <figure class="sw-film">
+          <video controls muted autoplay loop playsinline preload="metadata" width="1440" height="900" poster="./assets/fleura/cover.webp" src="./assets/fleura/letters.mp4" aria-label="Petals drift between bouquets on the Fleura homepage"></video>
+          <figcaption>Swipe a bouquet for petals. Scrub the bar to browse quickly.</figcaption>
+        </figure>
+        <dl class="sw-credits">
+          <div><dt>My role</dt><dd>Interaction design &amp; development</dd></div>
+          <div><dt>Platform</dt><dd>Desktop &amp; mobile web</dd></div>
+          <div><dt>Built with</dt><dd>Three.js, WebGL, Canvas</dd></div>
+          <div><dt>AI coding partner</dt><dd>Codex</dd></div>
+        </dl>
+      </section>
+
+      <section class="sw-section" id="glasshouse" data-case-section="glasshouse" aria-labelledby="glasshouse-title">
+        <div class="sw-split">
+          <div>
+            <h2 id="glasshouse-title">Through the arch</h2>
+          </div>
+          <div class="sw-copy">
+            <p>The sunlit doorway used to lead nowhere. I joined two panoramic rooms so you can walk in, pick a flower and bring it back to the atelier.</p>
+          </div>
+        </div>
+        <figure class="fl-walk">
+          <div class="fl-steps" role="group" aria-label="Visit each stop">
+            <button type="button" data-stop="passage" aria-pressed="true" aria-controls="fl-frame">The arch</button>
+            <button type="button" data-stop="glasshouse" aria-pressed="false" aria-controls="fl-frame">Glasshouse</button>
+            <button type="button" data-stop="tulip" aria-pressed="false" aria-controls="fl-frame">Pick</button>
+            <button type="button" data-stop="basket" aria-pressed="false" aria-controls="fl-frame">Basket</button>
+            <button type="button" data-stop="studio3" aria-pressed="false" aria-controls="fl-frame">Atelier</button>
+          </div>
+          <div id="fl-frame" aria-live="polite">
+            <img data-view="passage" src="./assets/fleura/passage.jpg" width="1440" height="900" alt="A glasshouse beyond an arch in the flower shop" loading="lazy" />
+            <img data-view="glasshouse" src="./assets/fleura/glasshouse.jpg" width="1440" height="900" alt="A glass ceiling above beds of flowers on both sides of a path" loading="lazy" hidden />
+            <img data-view="tulip" src="./assets/fleura/tulip.jpg" width="1440" height="900" alt="A tulip and its flower note in the glasshouse" loading="lazy" hidden />
+            <img data-view="basket" src="./assets/fleura/basket.jpg" width="1440" height="900" alt="Two tulips and one daisy saved in the basket" loading="lazy" hidden />
+            <img data-view="studio3" src="./assets/fleura/studio3.jpg" width="1440" height="900" alt="The same three stems in a round white vase in the atelier" loading="lazy" hidden />
+          </div>
+          <figcaption>Two tulips and a daisy, from picking to arranging. <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#glasshouse" target="_blank" rel="noopener noreferrer">Enter the glasshouse</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="sw-section" id="stems" data-case-section="stems" aria-labelledby="stems-title">
+        <div class="sw-split">
+          <div>
+            <h2 id="stems-title">Inside the wrapping</h2>
+          </div>
+          <div class="sw-copy">
+            <p>Turning the bouquet exposed gaps under the blooms. I traced each stem through the tie, then tested all 20 stems at 25 angles each to check that the cut ends stayed put.</p>
+          </div>
+        </div>
+        <figure class="fl-study">
+          <div class="fl-reveal">
+            <img src="./assets/fleura/stems.jpg" width="1440" height="900" loading="lazy" alt="The stem paths and tie with the paper removed" />
+            <img class="fl-top" src="./assets/fleura/map.jpg" width="1440" height="900" loading="lazy" alt="The same bouquet wrapped with a red ribbon" />
+            <span aria-hidden="true"></span>
+            <input type="range" min="0" max="100" value="48" aria-label="Reveal or cover the stems" />
+          </div>
+          <figcaption>Drag to unwrap. <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#crimson" target="_blank" rel="noopener noreferrer">Inspect a stem</a></figcaption>
+        </figure>
+      </section>
+
+      <section class="sw-section" id="print" data-case-section="print" aria-labelledby="print-title">
+        <div class="sw-split">
+          <div>
+            <h2 id="print-title">Why did the flowers float?</h2>
+          </div>
+          <div class="sw-copy">
+            <p>A separate shadow under every flower made the bouquet look pasted together. I kept the same flowers and vase, gathered the stems at the neck and shaded just the overlapping petals.</p>
+          </div>
+        </div>
+        <div class="fl-prints">
+          <figure>
+            <img src="./assets/fleura/early.webp" loading="lazy" width="1000" height="1000" alt="Pink flowers with individual shadows in the early render" />
+            <figcaption>Before · Individual shadows</figcaption>
+          </figure>
+          <figure>
+            <img src="./assets/fleura/revised.webp" loading="lazy" width="1000" height="1000" alt="The same flowers gathered into a softer botanical print" />
+            <figcaption>After · Shared shadows and paper grain</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="sw-section" id="postcard" data-case-section="postcard" aria-labelledby="postcard-title">
+        <div class="sw-split">
+          <div>
+            <h2 id="postcard-title">A postcard for someone</h2>
+          </div>
+          <div class="sw-copy">
+            <p>Save your arrangement, add a note and share the link. The recipient can open the card without a Fleura account.</p>
+          </div>
+        </div>
+        <figure class="fl-letter">
+          <a href="https://aurorasun1008.github.io/fleura-atelier/card.html#sample" target="_blank" rel="noopener noreferrer">
+            <img src="./assets/fleura/postcard.jpg" width="1050" height="614" loading="lazy" alt="Open the sample postcard with the pink bouquet and a handwritten note" />
+          </a>
+        </figure>
+        <div class="sw-split fl-reflection">
+          <div>
+            <h2>On the receiving end</h2>
+          </div>
+          <div class="sw-copy">
+            <p>My saved copy could hide a broken link. I opened the card in a fresh browser, checked the bouquet and message, and downloaded the image.</p>
+            <p>Next I’d like to see when people think of a message. Would they start writing while they pick the flowers?</p>
+            <div class="sw-actions">
+              <a class="sw-action" href="https://aurorasun1008.github.io/fleura-atelier/card.html#sample" target="_blank" rel="noopener noreferrer">Open a postcard</a>
+              <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#atelier" target="_blank" rel="noopener noreferrer">Arrange flowers</a>
+              <a class="sw-text" href="./playground.html#fleura">Back to Playground</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+    <script src="./script.js"></script>
+    <script src="./fleura-project.js"></script>
+  </body>
+</html>
