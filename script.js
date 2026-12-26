@@ -132,23 +132,35 @@ if (heroWords.length) {
   );
 }
 
-const bloomHoverTarget = homeHero || homeBlooms;
+if (homeHero && homeBlooms) {
+  let pointer = null;
 
-if (homeBlooms && bloomHoverTarget) {
-  bloomHoverTarget.addEventListener(
-    "pointermove",
-    (event) => {
-      const bounds = homeBlooms.getBoundingClientRect();
-      homeBlooms.style.setProperty("--flower-x", `${event.clientX - bounds.left}px`);
-      homeBlooms.style.setProperty("--flower-y", `${event.clientY - bounds.top}px`);
-      homeBlooms.classList.add("flower-hover");
-    },
-    { passive: true },
-  );
+  const positionFlowerMask = () => {
+    if (!pointer) return;
+    const bounds = homeBlooms.getBoundingClientRect();
+    homeBlooms.style.setProperty("--flower-x", `${pointer.x - bounds.left}px`);
+    homeBlooms.style.setProperty("--flower-y", `${pointer.y - bounds.top}px`);
+  };
 
-  bloomHoverTarget.addEventListener("pointerleave", () => {
+  const hideFlowers = () => {
+    pointer = null;
     homeBlooms.classList.remove("flower-hover");
-  });
+  };
+
+  const revealFlowers = (event) => {
+    if (event.pointerType === "touch") return hideFlowers();
+    pointer = { x: event.clientX, y: event.clientY };
+    positionFlowerMask();
+    homeBlooms.classList.add("flower-hover");
+  };
+
+  homeHero.addEventListener("pointerenter", revealFlowers);
+  homeHero.addEventListener("pointermove", revealFlowers, { passive: true });
+  homeHero.addEventListener("pointerleave", hideFlowers);
+  homeHero.addEventListener("pointercancel", hideFlowers);
+  window.addEventListener("blur", hideFlowers);
+  window.addEventListener("scroll", positionFlowerMask, { passive: true });
+  window.addEventListener("resize", positionFlowerMask);
 }
 
 if (canUseCustomCursor) {

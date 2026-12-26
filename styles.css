@@ -6608,6 +6608,29 @@ body.case-rail-hover .cursor-hint {
     opacity 0.32s ease !important;
 }
 
+@media (hover: hover) and (pointer: fine) {
+  /* Keep the drawing above the menu's blur, but below its links. */
+  .home-hero > .home-blooms,
+  .home-page.home-word-hover .home-blooms,
+  .home-page:has(.hero-menu a:hover) .home-blooms {
+    --flower-mask: radial-gradient(
+      circle clamp(140px, 14vw, 220px) at var(--flower-x) var(--flower-y),
+      #000 30%, rgb(0 0 0 / 55%) 62%, transparent 100%
+    );
+    -webkit-mask-image: var(--flower-mask);
+    mask-image: var(--flower-mask);
+    z-index: 5;
+    transform: none;
+    filter: none !important;
+    opacity: var(--flower-opacity, 0) !important;
+    transition: opacity 180ms ease !important;
+  }
+
+  .home-blooms.flower-hover {
+    --flower-opacity: 0.32;
+  }
+}
+
 .home-page.home-word-hover .hero-menu a,
 .home-page:has(.hero-menu a:hover) .hero-menu a {
   transition:
