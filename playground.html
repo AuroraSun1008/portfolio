@@ -7,15 +7,13 @@
     <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
     <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
     <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./playground.css?v=duet" />
+    <link rel="stylesheet" href="./playground.css?v=desk-2" />
   <link rel="alternate" hreflang="en" href="./playground.html" />
     <link rel="alternate" hreflang="zh-CN" href="./playground-zh.html" />
     <link rel="stylesheet" href="./portfolio-language.css" />
     <script src="./portfolio-language.js" defer></script>
   </head>
   <body class="content-page play-space">
-    <div class="grain" aria-hidden="true"></div>
-
     <header class="site-header">
       <nav class="socials" aria-label="Contact links">
         <a href="https://www.linkedin.com/in/qiuqisun1008" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
@@ -27,75 +25,83 @@
         <a href="./work.html">work</a>
         <a href="./playground.html" aria-current="page">playground</a>
         <a href="./about.html">about</a>
-      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="room-title sway sway-link spin-help fleura fleura-link bloom-help">
+      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="desk-title desk-hint lines sway fleura">
     <a href="./playground.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
     <a href="./playground-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
   </span></nav>
     </header>
 
-    <main class="play-room" aria-labelledby="room-title">
-      <h1 id="room-title">playground</h1>
-
-      <div class="play-duet">
-      <section class="play-object" id="sway" aria-labelledby="sway-link">
-        <div class="turntable">
-          <canvas class="pulse" aria-hidden="true"></canvas>
-          <a class="record" href="./case-sway.html" draggable="false" aria-label="Open SWAY, a gesture DJ experiment" aria-describedby="spin-help">
-            <span class="platter" aria-hidden="true">
-              <span class="vinyl">
-                <span class="print"><img src="./assets/sway/label.svg" width="500" height="500" alt="" draggable="false" /></span>
-                <span class="spindle"></span>
-              </span>
-              <img class="metal" src="./assets/sway/chrome.webp" width="1920" height="1800" alt="" draggable="false" fetchpriority="high" />
-            </span>
-          </a>
+    <main class="studio" aria-labelledby="desk-title">
+      <div class="shade" aria-hidden="true"></div>
+      <div class="table">
+        <div class="lettering">
+          <h1 id="desk-title">playground</h1>
+          <p id="desk-hint" aria-live="polite">Drag things around. Click to explore.</p>
         </div>
-        <div class="play-controls">
-          <button class="sound" type="button" aria-pressed="false">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true">
-              <path d="M2 10v6M7.5 6v14M13 2v22M18.5 8v10M24 10v6"/>
-            </svg>
-            <span>Sound off</span>
-          </button>
-          <h2><a href="./case-sway.html" id="sway-link">Open SWAY</a></h2>
-          <p class="spin-help" id="spin-help">
-            <svg viewBox="0 0 34 30" width="34" height="30" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M25 8C16 5 2 10 2 15s11 8 22 5c9-2 10-9 5-12M22 4l4 4-5 3"/>
-              <path d="M17 1v3m0 20v5"/>
-            </svg>
-            <span>Drag to spin</span>
-          </p>
-        </div>
-        <audio src="./assets/sway/prism.m4a" loop preload="none"></audio>
-      </section>
-
-      <section class="play-object" id="fleura" aria-labelledby="fleura-link">
-        <div class="flower-stage">
-          <div class="petal-field" aria-hidden="true"></div>
-          <a class="flower-handle" href="./case-fleura.html" draggable="false" aria-label="Open Fleura, a floral atelier" aria-describedby="bloom-help">
-            <img src="./assets/fleura/confession.webp" width="1044" height="1552" alt="" draggable="false" fetchpriority="high" />
-          </a>
-        </div>
-        <div class="play-controls">
-          <button class="scatter" type="button">
-            <svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.55" aria-hidden="true">
-              <circle cx="13" cy="13" r="3.4" />
-              <path d="M10 7C9 -1 17 -1 16 7C23 3 27 10 19 13C27 16 23 23 16 19C17 27 9 27 10 19C3 23 -1 16 7 13C-1 10 3 3 10 7Z" />
-            </svg>
-            <span>Scatter petals</span>
-          </button>
-          <h2><a href="./case-fleura.html" id="fleura-link">Open Fleura</a></h2>
-          <p class="spin-help" id="bloom-help">
-            <svg viewBox="0 0 34 30" width="34" height="30" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" aria-hidden="true">
-              <path d="M3 6q-4 7 1 15M7 8q-2 5 1 10M31 6q4 7-1 15M27 8q2 5-1 10M17 25v-8c-6-1-6-7-6-11l4 2 2-4 2 4 4-2c0 4 0 10-6 11zm0-1q1-4 5-4"/>
-            </svg>
-            <span>Drag to shake</span>
-          </p>
-        </div>
-      </section>
+        <!-- Each loose piece is also a real link. Poses are x%, y%, rotation in degrees. -->
+        <a class="piece sleeve" href="./case-sway.html#library" aria-label="Mix a track in SWAY" data-pose="14 25 -14" data-small="23 15.2 -13">
+          <svg viewBox="0 0 300 300" aria-hidden="true">
+            <defs>
+              <pattern id="lines" width="4" height="4" patternUnits="userSpaceOnUse">
+                <path d="M0 0H4" stroke="white" stroke-width="1.6"/>
+              </pattern>
+            </defs>
+            <path fill="url(#lines)" d="M-5 90Q20 0 63 110T150 62T243 130T305 68V249Q270 123 236 242T145 189T41 205T-5 218Z"/>
+            <g fill="none" stroke="#fff" stroke-width="2.6" transform="translate(27 28) skewX(-18)">
+              <ellipse rx="7" ry="12"/><ellipse cx="9" rx="7" ry="12"/><ellipse cx="18" rx="7" ry="12"/><ellipse cx="27" rx="7" ry="12"/>
+            </g>
+            <g fill="white" transform="translate(243 16)">
+              <rect width="40" height="20"/><path stroke="#072df1" stroke-dasharray="1 1 2 1 3 2 1 2 1 1" stroke-width="16" d="M3 10h34"/>
+            </g>
+          </svg>
+          <span aria-hidden="true">SWAY</span>
+        </a>
+        <a class="piece photo" href="./case-fleura.html#glasshouse" aria-label="Visit the glasshouse" data-pose="73 75 11" data-small="81.5 73 12">
+          <img src="./assets/fleura/glasshouse.jpg" alt="" width="1440" height="900" draggable="false" />
+          <span>Fleura</span>
+        </a>
+        <a class="piece record" id="sway" href="./case-sway.html" aria-label="Open SWAY, a gesture DJ experiment" data-pose="16.6 44 -9" data-small="25 23.9 -10">
+          <span class="disc"><img src="./assets/sway/label.svg" width="500" height="500" alt="" draggable="false" /></span>
+        </a>
+        <a class="piece postcard" href="./case-fleura.html#postcard" aria-label="Read the Fleura postcard" data-pose="54 81 -8" data-small="50.5 83 -9">
+          <img src="./assets/fleura/postcard.jpg" width="1050" height="614" alt="" draggable="false"/>
+        </a>
+        <a class="piece flower" id="fleura" href="./case-fleura.html" aria-label="Open Fleura, a floral atelier" data-pose="84 35 17" data-small="77 22 17">
+          <img src="./assets/fleura/confession.webp" width="1044" height="1552" alt="" draggable="false" />
+        </a>
+        <a class="piece hand" href="./case-sway.html#gestures" aria-label="Try SWAY gestures" data-pose="28 78 -25" data-small="16 72 -26">
+          <img src="./assets/sway/hand.webp" width="432" height="432" alt="" draggable="false"/>
+        </a>
+        <button type="button" class="piece sun" aria-label="Shuffle the desk" data-pose="56 16 11" data-small="48 8 14">
+          <img src="./assets/sun-icon.svg" width="66" height="66" alt="" draggable="false" />
+        </button>
+        <div class="petals" aria-hidden="true"></div>
       </div>
+      <div class="desk-tools">
+        <button class="sound" aria-pressed="false" type="button">
+          <svg viewBox="0 0 28 26" width="26" height="24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2" aria-hidden="true">
+            <path d="M3 10v6"/><path d="M8.5 6v14"/><path d="M14 2v22"/><path d="M19.5 8v10"/><path d="M25 10v6"/>
+          </svg>
+          <span>Sound off</span>
+        </button>
+        <button type="button" class="tidy">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.65" aria-hidden="true">
+            <path d="M4 5v6h6M4.5 10A8 8 0 1 1 7 18"/>
+          </svg>
+          <span>Reset desk</span>
+        </button>
+      </div>
+      <audio src="./assets/sway/prism.m4a" loop preload="none"></audio>
     </main>
-    <script src="./script.js"></script>
-    <script src="./playground.js?v=duet"></script>
+    <noscript>
+      <style>
+        .table {display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:4vw}
+        .lettering,.piece {position:static;transform:none}
+        .lettering {width:100%}
+        .piece {width:min(27vw,22vh);align-self:center}
+        #desk-hint,.sun,.desk-tools {display:none}
+      </style>
+    </noscript>
+    <script src="./playground.js?v=desk-2"></script>
   </body>
 </html>

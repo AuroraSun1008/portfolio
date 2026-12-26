@@ -1,254 +1,283 @@
 (() => {
-  const project = document.querySelector('#sway');
-  if (!project) return;
-  const disc = project.querySelector('.record');
-  const platter = disc.querySelector('.platter');
-  const print = disc.querySelector('.print');
-  const audio = project.querySelector('audio');
-  const sound = project.querySelector('.sound');
-  const canvas = project.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const desk = document.querySelector('.table');
+  const hint = document.querySelector('#desk-hint');
+  const reset = document.querySelector('.tidy');
+  const sound = document.querySelector('.sound');
+  const audio = document.querySelector('audio');
+  const petals = document.querySelector('.petals');
+  const small = matchMedia('(max-width:760px) and (min-height:551px), (orientation:portrait)');
+  const quiet = matchMedia('(prefers-reduced-motion:reduce)');
   const zh = document.documentElement.lang.startsWith('zh');
-  const turn = Math.PI * 2;
-  const clamp = (x, min, max) => Math.max(min, Math.min(max, x));
-  let w, h, diameter, spin = 0, velocity = 0, phase = 1.7, tiltX = 0, tiltY = 0;
-  let aimX = 0, aimY = 0, drag, dragged = false, playing = false;
-  let previous = 0, request = 0, visible = true;
-  const motes = Array.from({length: 235}, (_, i) => ({
-    x: (i * .61803399) % 1, drift: Math.sin(i * 97) * Math.cos(i * 3.4),
-    size: .6 + (i % 7) * .224
-  }));
-  function wake() {
-    if (!request && visible && !document.hidden) request = requestAnimationFrame(frame);
+  const copy = (en, cn) => zh ? cn : en;
+  const instruction = hint.textContent;
+  const pieces = [...desk.querySelectorAll('.piece')].map((el,i) => {
+    el.draggable = false;
+    const piece = {el, index:i, x:0, y:0, angle:0, vx:0, vy:0, lift:1, tilt:0, z:i+1};
+    el.style.zIndex = piece.z;
+    return piece;
+  });
+  const album = desk.querySelector('.disc');
+  const flower = pieces.find(p => p.el.id === 'fleura');
+  const record = pieces.find(p => p.el.id === 'sway');
+  const hand = pieces.find(p => p.el.classList.contains('hand'));
+  const card = pieces.find(p => p.el.classList.contains('postcard'));
+  const clamp = (x, low, high) => Math.max(low,Math.min(x,high));
+  let width, height, drag, depth = pieces.length;
+  let frame = 0, previous = 0, angle = 0, spin = 0, playing = false;
+  let highlighted, first = true, mutedClick, party = 0;
+  function wake() { if (!frame && !document.hidden) frame = requestAnimationFrame(update) }
+  function point(p, x, y) {
+    return [clamp(x,p.padX,width-p.padX),clamp(y,p.padY,height-p.padY)];
+  }
+  function draw(p) {
+    const style = p.el.style;
+    style.setProperty('--x',p.x.toFixed(2)+'px');
+    style.setProperty('--y',p.y.toFixed(2)+'px');
+    style.setProperty('--angle',(p.angle+p.tilt).toFixed(2)+'deg');
+    style.setProperty('--zoom',p.lift.toFixed(4));
+  }
+  function lift(p) {
+    if (depth>400) {
+      [...pieces].sort((a,b)=>a.z-b.z).forEach((item,i)=>item.el.style.zIndex=item.z=i+1);
+      depth=pieces.length;
+    }
+    p.el.style.zIndex=p.z=++depth;
+  }
+  // Positions are relative to the desk. Extra links without authored poses
+  // get a spot on the perimeter without requiring a new row or a new layout.
+  function pose(p) {
+    const slot = small.matches ? p.el.dataset.small : p.el.dataset.pose;
+    if (slot) return slot.split(' ').map(Number);
+    const t = p.index * 2.39996;
+    return [50+36*Math.sin(t),50+33*Math.cos(t),Math.sin(t)*15];
+  }
+  function restore(animate,shuffle=false) {
+    const slots = pieces.map(pose);
+    if (shuffle) {
+      for (let i=slots.length-1;i>0;i--) {
+        const j=Math.floor(Math.random()*i);
+        [slots[i],slots[j]]=[slots[j],slots[i]];
+      }
+    }
+    highlighted=undefined;hint.textContent=instruction;
+    depth=pieces.length;
+    pieces.forEach((p,i)=>{
+      const [x,y,a]=slots[i];
+      const [tx,ty]=point(p,width*x/100,height*y/100);
+      const endAngle=shuffle?Math.random()*54-27:a;
+      p.el.style.zIndex=p.z=i+1;
+      p.vx=p.vy=0;
+      if (animate && !quiet.matches) {
+        p.travel={fromX:p.x,fromY:p.y,fromA:p.angle,tx,ty,endAngle,start:performance.now()+25*i};
+      } else {
+        Object.assign(p,{x:tx,y:ty,angle:endAngle,tilt:0,lift:1,travel:null});
+        draw(p);
+      }
+    });
+    if (shuffle && !quiet.matches) spin = 315;
+    else if (!playing) {angle=0;spin=0}
+    wake();
   }
   function resize() {
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    w = canvas.clientWidth;
-    h = canvas.clientHeight;
-    diameter = platter.clientWidth;
-    canvas.width = Math.round(w * dpr);
-    canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    wake();
-  }
-  // A ribbon of ink off each edge of the record. Its folds travel with the spin.
-  function wave(energy, beat) {
-    ctx.clearRect(0, 0, w, h);
-    const small = w < 670;
-    const amp = Math.min(h * .25, diameter * .39) * (1 + .42 * energy + .12 * beat);
-    const travel = .18 * Math.sin(phase * .9) + tiltX * .16;
-    const folds = small ? 24 : 38;
-    const k = small ? 5.7 : 9.6;
-    function y(u, v) {
-      const d = (u-.5) * 2;
-      const roll = Math.sin(k * u + v * 1.62 + phase * .62 + travel);
-      const sway = Math.sin(k * 1.57 * u - v * 1.21 - phase * .49);
-      const slant = small ? -d * Math.min(h * .24,diameter * .54) : 0;
-      return h/2 + slant + amp * (small ? .71 : 1) * (.54 * roll + .5 * sway + v * (.24 + .26 * Math.sin(k*u*1.6 + phase)) + d * tiltY * .47);
+    const w=desk.clientWidth,h=desk.clientHeight;
+    if (w===width && h===height) return;
+    width=w;height=h;
+    pieces.forEach(p=>{
+      p.padX=Math.min(width*.43,p.el.offsetWidth*.49);
+      p.padY=Math.min(height*.43,p.el.offsetHeight*.49);
+    });
+    restore(false);
+    if(first) {
+      first=false;
+      if (!quiet.matches) pieces.forEach((p,i)=>{
+        p.travel={fromX:p.x+(p.x-width/2)*.16,fromY:p.y-36,fromA:p.angle+(i%2 ? -14 : 16),tx:p.x,ty:p.y,endAngle:p.angle,start:performance.now()+i*33};
+      });
     }
-    ctx.strokeStyle = '#1443ff';
-    const steps = Math.min(300, Math.ceil(w / 5));
-    for (let j = 0; j <= folds; j++) {
-      const v = (j / folds - .5) * 2;
-      ctx.globalAlpha = (.32 + .48 * Math.cos(v * 1.42)) * (.9 + energy * .1);
-      ctx.beginPath();
-      ctx.lineWidth = (small ? .78 : .92) + energy * .43;
-      for (let i = 0; i <= steps; i++) {
-        const u = i / steps;
-        ctx.lineTo(u * w, y(u, v));
+  }
+  function update(t) {
+    frame=0;
+    const dt=Math.min(1/24,(t-previous)/1000||1/60);
+    previous=t;
+    const smooth=quiet.matches?1:1-Math.exp(-dt*15);
+    let moving=false;
+    for (const p of pieces) {
+      const held=drag?.p===p && drag.moved;
+      const near=highlighted===p && !drag && !p.travel;
+      const goal=quiet.matches?1:held?1.095:near?1.043:1;
+      const tip=quiet.matches?0:held?clamp(drag.vx*.009,-11,11):near?(p.angle<0?3:-3):0;
+      if (p.travel) {
+        const f=p.travel;
+        const u=quiet.matches?1:clamp((t-f.start)/590,0,1);
+        const mix=1-Math.pow(1-u,3);
+        p.x=f.fromX+(f.tx-f.fromX)*mix;
+        p.y=f.fromY+(f.ty-f.fromY)*mix-28*Math.sin(u*Math.PI);
+        p.angle=f.fromA+(f.endAngle-f.fromA)*mix;
+        if (u===1) p.travel=null;
+        moving=true;
+      } else if (!held && Math.hypot(p.vx,p.vy)>3 && !quiet.matches) {
+        const x=p.x+p.vx*dt,y=p.y+p.vy*dt;
+        [p.x,p.y]=point(p,x,y);
+        const friction=Math.exp(-dt*6.8);
+        p.vx*=friction*(p.x===x ? 1 : -.32);
+        p.vy*=friction*(p.y===y ? 1 : -.32);
+        p.angle+=p.vx*.033*dt;
+        moving=true;
       }
-      ctx.stroke();
+      p.lift+=(goal-p.lift)*smooth;
+      p.tilt+=(tip-p.tilt)*smooth;
+      if (Math.abs(p.lift-goal)>.001 || Math.abs(p.tilt-tip)>.08) moving=true;
+      draw(p);
     }
-    for (let i = 0; i < motes.length; i++) {
-      const dot = motes[i], u = ((dot.x + phase * .023) % 1 + 1) % 1;
-      const spread = .54 + energy * .56 + beat * .1;
-      const v = Math.sin(i * 1.3 + phase * .43);
-      const py = y(u, v) + amp * dot.drift * spread;
-      ctx.globalAlpha = .5 + .45 * Math.sin(i * 27 + phase);
-      ctx.fillStyle = i % 7 === 0 ? '#ff4e00' : '#1443ff';
-      ctx.beginPath();
-      ctx.arc(u * w, py, dot.size * (small ? .66 : 1) * (1 + energy), 0, turn);
-      ctx.fill();
+    if (!quiet.matches) {
+      const rate=playing ? 99 : highlighted?.el.id==='sway'?24:0;
+      spin+=(rate-spin)*(1-Math.exp(-dt*3.8));
+      angle+=spin*dt;
+      if (!rate && Math.abs(spin)<18) angle-=Math.atan2(Math.sin(angle*Math.PI/180),Math.cos(angle*Math.PI/180))*180/Math.PI*smooth*.35;
+      if (Math.abs(spin)>.3 || Math.abs(Math.sin(angle*Math.PI/360))>.001) moving=true;
     }
-    ctx.globalAlpha = 1;
+    album.style.transform='rotate('+angle+'deg)';
+    if(moving) wake();
   }
-  function frame(t) {
-    request = 0;
-    const dt = Math.min(.05,(t - previous) * .001);
-    previous = t;
-    const speed = playing ? 1.65 : 0;
-    if (!drag) {
-      if (calm.matches) velocity = 0;
-      else {
-        velocity += (speed - velocity) * (1 - Math.exp(-dt * 2.8));
-        spin += dt * velocity;
-        // The wordmark comes back to level once the record stops.
-        if (!playing && Math.abs(velocity) < 1.05) spin -= Math.atan2(Math.sin(spin),Math.cos(spin)) * (1 - Math.exp(-dt * 4));
+  function show(p) {
+    if (drag) return;
+    highlighted=p;
+    hint.textContent=p?.el.getAttribute('aria-label') || instruction;
+    wake();
+  }
+  function cue(p) {
+    if (p===hand && Math.hypot(hand.x-record.x,hand.y-record.y)<record.padX) return record;
+    if ((p===flower||p===card) && Math.hypot(flower.x-card.x,flower.y-card.y)<card.padX) return card;
+    return null;
+  }
+  function celebrate(p) {
+    if (quiet.matches) return;
+    const target=cue(p);
+    if (target===record) {
+      spin=1080;
+      ripple(record);
+      wake();
+    }
+    if (target===card) scatter(card.x,card.y,24);
+  }
+  function tossHint(p) {
+    const next=p===hand ? copy('Drag the hand over the record.','把手拖到唱片上。')
+      : p===flower ? copy('Drop the bouquet on the postcard.','把花束放在明信片上。')
+      : copy('Let go to toss.','松手抛出。');
+    if (hint.textContent!==next) hint.textContent=next;
+  }
+  function ripple(p) {
+    if (quiet.matches) return;
+    for (const delay of [0,140,280]) {
+      const wave = document.createElement('i');
+      wave.style.cssText='position:absolute;inset:0;border-radius:50%;border:2px solid #f36d21;pointer-events:none';
+      p.el.append(wave);
+      wave.animate([{transform:'scale(.98)',opacity:.9},{transform:'scale(1.42)',opacity:0}],
+        {delay,duration:760,easing:'ease-out',fill:'backwards'}).onfinish=()=>wave.remove();
+    }
+  }
+  function scatter(x,y,n) {
+    if (quiet.matches) return;
+    for (let i=0; i<n && petals.childElementCount<45;i++) {
+      const el=document.createElement('i');
+      el.style.cssText='left:'+x+'px;top:'+y+'px;z-index:'+(depth+1);
+      petals.append(el);
+      const a=i*2.4+Math.random();
+      const dx=(.14+Math.random()*.19)*Math.min(width,height)*Math.cos(a);
+      const dy=height*.19*Math.sin(a);
+      const frames=Array.from({length:18},(_,j)=>{
+        const s=j/17;
+        return {transform:'translate('+(dx*(1-(1-s)**3))+'px,'+(s*dy+height*(s*s*.4-.22*s))+'px) rotate('+(a+s*5)+'rad) rotateX('+(s*8+a)+'rad)',opacity:Math.min(1,(1-s)*4)};
+      });
+      el.animate(frames,{duration:1100+Math.random()*800}).onfinish=()=>el.remove();
+    }
+  }
+  for (const p of pieces) {
+    const el=p.el;
+    el.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')show(p)});
+    el.addEventListener('pointerleave',()=>{if(highlighted===p)show()});
+    el.addEventListener('focus',()=>{ if (el.matches(':focus-visible')) { lift(p);show(p) } });
+    el.addEventListener('blur',()=>{if(highlighted===p)show()});
+    el.addEventListener('pointerdown',e=>{
+      if(!e.isPrimary||e.button!==0||drag)return;
+      mutedClick=null;
+      p.travel=null;p.vx=p.vy=0;
+      drag={p,id:e.pointerId,startX:e.clientX,startY:e.clientY,dx:p.x-e.clientX,dy:p.y-e.clientY,t:performance.now(),vx:0,vy:0,moved:false};
+      el.setPointerCapture(e.pointerId);
+    });
+    el.addEventListener('pointermove',e=>{
+      if(drag?.id!==e.pointerId || drag.p!==p)return;
+      const d=drag;
+      if(!d.moved) {
+        if(Math.hypot(e.clientX-d.startX,e.clientY-d.startY)<(e.pointerType==='touch'?9:5))return;
+        d.moved=true;lift(p);el.classList.add('held');
+        tossHint(p);
       }
-    } else if (t - drag.t > 85) velocity *= Math.exp(-dt * 11);
-    const energy = calm.matches && !drag ? 0 : Math.min(1, Math.abs(velocity - speed) / 10);
-    if (playing) {
-      const targetRate = calm.matches && !drag ? 1 : clamp(1 + (velocity-speed) * .072, .52, 1.75);
-      if (Math.abs(audio.playbackRate - targetRate) > .01) audio.playbackRate = targetRate;
+      const now=performance.now(),dt=Math.max(8,now-d.t);
+      const [x,y]=point(p,e.clientX+d.dx,e.clientY+d.dy);
+      d.vx=.4*d.vx+.6*(x-p.x)*1000/dt;
+      d.vy=.4*d.vy+.6*(y-p.y)*1000/dt;
+      if (p===record && !quiet.matches) {angle+=(x-p.x)*.95;spin=clamp(d.vx*.45,-480,480)}
+      if (p===flower && now-party>95 && Math.hypot(d.vx,d.vy)>280) {
+        scatter(x,y-p.padY*.38,3);party=now;
+      }
+      p.x=x;p.y=y;d.t=now;
+      if (cue(p)===record && !quiet.matches) {
+        spin=clamp(d.vx*.5,-620,620);
+        angle+=spin*dt/1000;
+      }
+      draw(p);wake();
+    });
+    function release(e) {
+      if(drag?.p!==p||drag.id!==e.pointerId)return;
+      const d=drag;drag=null;
+      if(d.moved) {
+        mutedClick=el;
+        if(e.type==='pointerup'){
+          const gain=quiet.matches ? 0 : Math.max(0,1-(performance.now()-d.t)/115);
+          p.vx=clamp(d.vx*gain,-1550,1550);
+          p.vy=clamp(d.vy*gain,-1450,1450);
+          if (p===flower) scatter(p.x,p.y-p.padY*.35,12);
+          celebrate(p);
+        }
+        el.classList.remove('held');
+        show();
+      }
     }
-    const beat = playing && !calm.matches ? Math.pow(1-((audio.currentTime * 128/60) % 1),3) : 0;
-    if (!calm.matches || drag) phase += dt * (.56 + velocity * .68);
-    tiltX += (aimX - tiltX) * Math.min(1, dt * 7.5);
-    tiltY += (aimY - tiltY) * Math.min(1, dt * 7.5);
-    const float = calm.matches ? 0 : Math.sin(phase * .94) * 3;
-    print.style.transform = 'rotate(' + spin + 'rad)';
-    platter.style.transform = 'translateY(' + float + 'px) rotateX(' + (-tiltY*7) + 'deg) rotateY(' + tiltX*8 + 'deg) scale(' + (1 + .028 * energy + beat * .02) + ')';
-    wave(energy, beat);
-    if (!calm.matches || drag) wake();
+    for(const type of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(type,release);
+    el.addEventListener('click',e=>{
+      if (mutedClick===el && e.detail) {e.preventDefault(); mutedClick=null;return}
+      if (el.classList.contains('sun')) restore(true,true);
+    });
+    el.addEventListener('keydown',e=>{
+      const step=e.shiftKey?54:16;
+      const keys={ArrowUp:[0,-step],ArrowDown:[0,step],ArrowLeft:[-step,0],ArrowRight:[step,0]};
+      if (!Object.hasOwn(keys,e.key)) return;
+      e.preventDefault();p.vx=p.vy=0;p.travel=null;
+      const [dx,dy]=keys[e.key];
+      const wasOverTarget=cue(p);
+      [p.x,p.y]=point(p,p.x+dx,p.y+dy);
+      if (!wasOverTarget) celebrate(p);
+      draw(p);
+    });
   }
-
-  project.addEventListener('pointermove', e => {
-    if (calm.matches || (e.pointerType !== 'mouse' && !drag)) return;
-    const r = disc.getBoundingClientRect();
-    aimX = clamp((e.clientX-r.left)/r.width-.5, -1, 1);
-    aimY = clamp((e.clientY-r.top)/r.height-.5, -1, 1);
-  });
-  project.addEventListener('pointerleave', () => { aimX = aimY = 0; });
-  disc.addEventListener('pointerdown', e => {
-    if (!e.isPrimary || e.button !== 0) return;
-    const r = disc.getBoundingClientRect();
-    dragged = false;
-    drag = {id:e.pointerId, x:e.clientX, y:e.clientY, cx:r.left+r.width/2, cy:r.top+r.height/2, t:performance.now()};
-    disc.setPointerCapture(e.pointerId);
-    wake();
-  });
-  disc.addEventListener('pointermove', e => {
-    if (drag?.id !== e.pointerId) return;
-    const dx = e.clientX-drag.x, dy = e.clientY-drag.y;
-    if (!dragged && Math.hypot(dx,dy) < (e.pointerType === 'touch' ? 9 : 5)) return;
-    dragged = true;
-    const x = drag.x-drag.cx, y = drag.y-drag.cy;
-    const t = performance.now();
-    // A swipe through the spindle has no meaningful angle. Use horizontal travel there.
-    const angle = Math.hypot(x,y) < diameter*.19 ? (dx-dy)*5/diameter :
-      Math.atan2(x*dy-y*dx, x*(x+dx)+y*(y+dy));
-    spin += angle;
-    velocity = clamp(.55*velocity + .45*angle*1000/Math.max(8,t-drag.t), -19, 19);
-    Object.assign(drag,{x:e.clientX,y:e.clientY,t});
-  });
-  function release(e) {
-    if (drag?.id !== e.pointerId) return;
-    if (e.type === 'pointercancel') dragged = true;
-    drag = null;
-    aimX = aimY = 0;
+  reset.addEventListener('click',()=>restore(true));
+  function sync(error=false) {
+    playing=!audio.paused&&!error;
+    sound.setAttribute('aria-pressed',String(playing));
+    sound.querySelector('span').textContent=error ? copy('Retry sound','重试播放'):playing ? copy('Sound on','声音已开'):copy('Sound off','声音已关');
     wake();
   }
-  for (const type of ['pointerup','pointercancel','lostpointercapture']) disc.addEventListener(type,release);
-  disc.addEventListener('click', e => {
-    if (dragged && e.detail !== 0) e.preventDefault();
-    dragged = false;
-  });
-  disc.addEventListener('keydown', e => {
-    if (!['ArrowLeft','ArrowRight',' '].includes(e.key)) return;
-    e.preventDefault();
-    const direction = e.key === 'ArrowLeft' ? -1 : 1;
-    if (calm.matches) spin += direction * turn / 12;
-    else velocity = direction * 14;
-    wake();
-  });
-
-  audio.preservesPitch = false;
-  audio.webkitPreservesPitch = false;
-  function syncSound(error = false) {
-    playing = !audio.paused && !error;
-    sound.setAttribute('aria-pressed', String(playing));
-    sound.querySelector('span').textContent = error ? (zh ? '重试播放' : 'Retry sound') :
-      playing ? (zh ? '声音已开' : 'Sound on') : (zh ? '声音已关' : 'Sound off');
-    wake();
-  }
-  sound.addEventListener('click', () => {
-    if (audio.paused) audio.play().catch(err => { if (err.name !== 'AbortError') syncSound(true); });
+  sound.addEventListener('click',()=>{
+    if(audio.paused)audio.play().catch(e=>{if(e.name!=='AbortError')sync(true)});
     else audio.pause();
   });
-  audio.addEventListener('play', () => syncSound());
-  audio.addEventListener('pause', () => syncSound());
-  window.addEventListener('pagehide', () => audio.pause());
-  window.addEventListener('pageshow', wake);
-  document.addEventListener('visibilitychange', () => document.hidden ? audio.pause() : wake());
-  new ResizeObserver(resize).observe(canvas);
-  new IntersectionObserver(entries => {
-    visible = entries[0].isIntersecting;
-    if (!visible) audio.pause();
-    else wake();
-  }).observe(project);
-  calm.addEventListener('change', wake);
+  audio.addEventListener('play',()=>sync());
+  audio.addEventListener('pause',()=>sync());
+  window.addEventListener('pagehide',()=>audio.pause());
+  window.addEventListener('pageshow',wake);
+  document.addEventListener('visibilitychange',()=>document.hidden?audio.pause():wake());
+  quiet.addEventListener('change',wake);
+  new ResizeObserver(resize).observe(desk);
+  small.addEventListener('change',()=>{width=0;resize()});
   resize();
-})();
-
-// Let a quick tug release a handful of petals. A click still opens the case.
-(() => {
-  const flower = document.querySelector('.flower-handle');
-  if (!flower) return;
-  const field = document.querySelector('.petal-field');
-  const calm = matchMedia('(prefers-reduced-motion: reduce)');
-  const scatter = document.querySelector('#fleura .scatter');
-  const resting = [[19,34,-47,.87],[31,19,62,.55],[71,15,96,.72],[78,34,33,.52],
-    [75,56,118,.96],[23,62,15,.58],[29,78,128,.8],[65,79,206,.48],[84,72,-32,.44]];
-  for (const [left,top,angle,size] of resting) {
-    const petal = document.createElement('i');
-    petal.style.cssText = 'left:'+left+'%;top:'+top+'%;rotate:'+angle+'deg;scale:'+size;
-    field.append(petal);
-  }
-  let drag, moved = false, swing;
-  function releasePetals(direction = 1) {
-    swing?.cancel();
-    const still = calm.matches;
-    swing = flower.animate(still ? [{opacity:.84},{opacity:1}] :
-      [{transform:getComputedStyle(flower).transform},{transform:'rotate('+(-8*direction)+'deg)'},
-       {transform:'rotate('+(4*direction)+'deg)'},{transform:'rotate(0deg)'}],
-       {duration:still?180:660,easing:'ease-out'});
-    for(let i=0; i<16 && field.childElementCount<58; i++){
-      const node = document.createElement('i');
-      const a = Math.random()*2*Math.PI, x = Math.cos(a), y = Math.sin(a);
-      node.style.cssText='left:'+(49+14*x)+'%;top:'+(35+10*y)+'%';
-      field.append(node);
-      const speed = .14+Math.random()*.2;
-      const dx = (x*speed+direction*.04)*field.clientWidth, h = field.clientHeight;
-      const frames = Array.from({length:19}, (_,n)=>{
-        const t=n/18;
-        const tx=dx*(1-Math.exp(-4*t))+13*Math.sin(t*7+a);
-        const ty=h*(.85*t*t+(.36*y-.31)*t);
-        return {transform:'translate('+tx+'px,'+ty+'px) rotate('+ (a+t*6)+'rad) rotateY('+(a+t*10)+'rad)', opacity:Math.min(1,4*(1-t))};
-      });
-      node.animate(still ? [{opacity:.85},{opacity:0}] : frames,
-        {duration:still?250:1100+Math.random()*840}).onfinish=()=>node.remove();
-    }
-    flower.style.transform='';
-  }
-  scatter.addEventListener('click',()=>releasePetals());
-  flower.addEventListener('keydown',event=>{
-    if (event.key===' ') {event.preventDefault();if(!event.repeat)releasePetals()}
-  });
-  flower.addEventListener('pointerdown',event=>{
-    if (!event.isPrimary||event.button!==0)return;
-    moved=false;
-    drag={x:event.clientX, y:event.clientY, id:event.pointerId, direction:1};
-    flower.setPointerCapture(event.pointerId);
-  });
-  flower.addEventListener('pointermove',event=>{
-    if (event.pointerId!==drag?.id)return;
-    const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
-    if(!moved && Math.hypot(dx,dy)<7)return;
-    moved=true;
-    swing?.cancel();
-    drag.direction=dx>=0?1:-1;
-    if(!calm.matches)flower.style.transform='rotate('+Math.max(-18,Math.min(18,dx*.22))+'deg)';
-  });
-  function end(event){
-    if(event.pointerId!==drag?.id)return;
-    if(moved && event.type==='pointerup')releasePetals(drag.direction);
-    flower.style.transform='';
-    drag=null;
-  }
-  for(const name of ['pointerup','pointercancel','lostpointercapture'])flower.addEventListener(name,end);
-  flower.addEventListener('click',event=>{
-    if(moved&&event.detail)event.preventDefault();
-    moved=false;
-  });
 })();
