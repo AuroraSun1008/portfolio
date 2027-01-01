@@ -222,3 +222,47 @@ main .chapter .lead>p{margin:14px auto 0;max-width:42em;text-wrap:balance}
  #visual .study{gap:14px}
  #visual .layer-plate{width:min(100%,74svh)}
 }
+
+/* A quiet rose masthead and one chapter list, docked or folded. */
+body>header{color:#ad3466}
+body>header #logo{font:600 clamp(21px,2.3vw,38px)/1 Arial,sans-serif;letter-spacing:-.045em}
+body>header nav{font-size:clamp(12px,1vw,14px)}
+body>header nav>*{opacity:1;padding-block:4px}
+body>header nav a,body>header #home-sound{color:inherit}
+body>header :is(a,#home-sound):is(:hover,:focus-visible){color:#851141}
+body>header nav .mv-contact{display:flex;align-items:center;margin-right:-5px;padding:0}
+.mv-contact a{display:grid;place-items:center;width:28px;height:30px}
+#mv-drawer{position:fixed;inset:0 auto 0 0;margin:0;padding:16px 22px;width:min(220px,82vw);height:100dvh;max-height:100dvh;overscroll-behavior:contain;color:var(--ink);background:var(--paper);border:none}
+#mv-drawer::backdrop{background:#10201e58}
+#mv-drawer form{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+#mv-drawer button{font-size:22px;width:40px;height:40px}
+body:has(#mv-drawer[open]){overflow:hidden}
+.mv-edge{position:fixed;left:0;top:50%;z-index:5;display:grid;place-items:center;width:23px;height:42px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:var(--paper);color:#ad3466}
+.mv-rail{font:400 14px/1.28 var(--text);color:var(--muted)}
+.mv-rail a{display:flex;align-items:center;gap:9px;min-height:42px}
+.mv-rail b{font-weight:500;font-variant-numeric:tabular-nums}
+.mv-rail a:is([aria-current],:hover,:focus-visible){color:#aa315e;font-weight:650}
+.arriving .mv-rail,.arriving .mv-edge{visibility:hidden}
+@media(min-width:1060px) and (min-height:560px){
+ :root[data-theme=museo]{
+  --rail-w:72px;--rail-end:calc(20px + var(--rail-w));
+  --edge:calc((100% - var(--rail-end) - var(--sheet))/2)
+ }
+ :root[data-theme=museo]:lang(en){--rail-w:84px}
+ main>:is(#cover,.chapter),.contents,.chapter-links{padding-left:calc(var(--edge) + var(--rail-end))}
+ /* These bands are nested inside a chapter. Their percentages would
+    otherwise resolve against the sheet instead of the page. */
+ #leaf-5,#final-show{
+  --edge:calc((100vw - var(--rail-end) - var(--sheet))/2);
+  margin-left:calc(-1 * (var(--edge) + var(--rail-end)));
+  padding-left:calc(var(--edge) + var(--rail-end))
+ }
+ body>.mv-rail{position:fixed;left:20px;top:calc(50% + 15px);transform:translateY(-50%);width:var(--rail-w);font-size:11.5px;z-index:5}
+ body>.mv-rail a{justify-content:space-between;gap:3px;min-height:0;height:clamp(25px,3svh,29px);white-space:nowrap}
+ body>.mv-rail b{display:none}
+ body>.mv-rail a:after{content:"";flex:none;box-sizing:border-box;width:5px;height:5px;border:1px solid;border-radius:50%}
+ body>.mv-rail a.on-dark{color:#e7e1d5}
+ body>.mv-rail a.on-dark:is([aria-current],:hover,:focus-visible){color:#ffcb95}
+ body>.mv-rail a:is([aria-current],:hover,:focus-visible):after{background:currentColor;box-shadow:0 0 0 2px var(--paper);transform:scale(1.2)}
+ body>.mv-rail a.on-dark:after{box-shadow:none}
+}

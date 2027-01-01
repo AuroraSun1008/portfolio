@@ -240,7 +240,7 @@
   if(motion.matches){pearl.hidden=true;return}
   const H=innerHeight,W=document.documentElement.clientWidth
   const rects=anchors.map(el=>el.getBoundingClientRect())
-  const gap=Math.min(34,W*.025)
+  const gap=W>=1060&&H>=560?W-28:Math.min(34,W*.025)
   let x=gap,y=H*.52,opacity=0,scale=.7
   const reach=rects.map(r=>r.top+r.height/2)
   const blend=smooth((H*.52-reach[0])/(reach[3]-reach[0]))

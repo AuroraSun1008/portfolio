@@ -103,6 +103,54 @@
  const prev = nav.querySelector('.step-back')
  const next = nav.querySelector('.step-next')
  let current = -1, pending
+ // Use the same anchors and current chapter in the desktop margin and drawer.
+ const rail=document.createElement('nav')
+ const drawer=document.querySelector('#mv-drawer')
+ const edge=document.querySelector('.mv-edge')
+ const roomy=matchMedia('(min-width:1060px) and (min-height:560px)')
+ const shortNames=['Overview','Challenge','Research','Strategy','Structure','Art direction','System','Experience','Interaction','AI dialogue','Iterations','Validation']
+ rail.className='mv-rail'
+ rail.setAttribute('aria-label',drawer.getAttribute('aria-label'))
+ const stops=links.map((link,i)=>{
+  const item=link.cloneNode(true)
+  const label=link.querySelector('span').textContent
+  item.setAttribute('aria-label',label)
+  item.title=label
+  item.querySelector('span').textContent=root.lang==='en'?shortNames[i]:label
+  rail.append(item)
+  return item
+ })
+ const dark=[document.getElementById('visual'),document.getElementById('final-show')]
+ const shelf=document.getElementById('shelf')
+ function dockRail(){
+  if(drawer.open)drawer.close()
+  if(roomy.matches)edge.before(rail)
+  else drawer.append(rail)
+  edge.hidden=roomy.matches
+  update()
+ }
+ function shadeRail(){
+  const atFooter=shelf.getBoundingClientRect().top<innerHeight*.73
+  edge.hidden=roomy.matches||atFooter
+  rail.hidden=atFooter&&!drawer.open
+  if(!roomy.matches||rail.hidden)return
+  const regions=dark.map(el=>el.getBoundingClientRect())
+  const box=rail.getBoundingClientRect()
+  for(let i=0;i<stops.length;i++){
+   const y=box.top+box.height*(i+.5)/stops.length
+   stops[i].classList.toggle('on-dark',regions.some(r=>r.top<=y&&r.bottom>=y))
+  }
+ }
+ edge.addEventListener('click',()=>{
+  drawer.showModal()
+  edge.setAttribute('aria-expanded','true')
+  stops[current]?.focus()
+ })
+ drawer.addEventListener('close',()=>edge.setAttribute('aria-expanded','false'))
+ drawer.addEventListener('click',event=>{
+  if(event.target.closest('a')||event.clientX>drawer.getBoundingClientRect().right)drawer.close()
+ })
+ roomy.addEventListener('change',dockRail)
  function step(link, index) {
   const dest=links[index]
   if(dest) {
@@ -121,7 +169,10 @@
   // descendant into view. Its slot always reserves the same height in the text.
   nav.classList.toggle('pinned',nav.parentElement.getBoundingClientRect().top<=0)
   const active = chapters.reduce((last,el,i)=>el.getBoundingClientRect().top < innerHeight*.33 ? i : last,0)
+  shadeRail()
   if (current===active) return
+  stops[current]?.removeAttribute('aria-current')
+  stops[active].setAttribute('aria-current','location')
   current=active
   links.forEach(el=>el.removeAttribute('aria-current'))
   const selected=links[current]
@@ -172,5 +223,6 @@
   history.replaceState(history.state,'',anchor)
   document.querySelector(anchor).scrollIntoView()
  }
+ dockRail()
  sync()
 })()
