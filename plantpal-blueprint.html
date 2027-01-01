@@ -1,0 +1,97 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="assets/sun-icon.svg"><title>PlantPal · 公寓图纸研究稿</title>
+<link rel="stylesheet" href="assets/fonts/figtree/font.css">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7f8ff;background:#090d13;font:500 16px Figtree,"PingFang SC",sans-serif}button,a{cursor:pointer;font:inherit;color:inherit;text-decoration:none;background:none;border:0;padding:0}button:focus-visible,a:focus-visible{outline:2px solid #ffc68c}header,footer{position:fixed;inset:0 0 auto;display:flex;align-items:center;gap:28px;padding:20px 3vw;background:linear-gradient(#070b11e6,transparent);z-index:6}header b{font-size:19px;font-weight:850;letter-spacing:-1px}header b:before{content:'✳';color:#ff7337;margin-right:9px}header span{margin-right:auto}header a:last-child,dialog button{background:white;border-radius:50px;color:#10141b;padding:10px 18px;font-size:14px}
+footer{inset:auto 0 0;background:linear-gradient(transparent,#070b11cc);justify-content:space-between;font-size:14px}small,nav,header span,footer span,.tag{font:12px/1.5 ui-monospace,Menlo,monospace;letter-spacing:.03em}
+main{height:425svh}#scene{position:sticky;top:0;height:100svh;overflow:hidden;perspective:1150px;background:radial-gradient(ellipse at center,#192335,transparent 75%),linear-gradient(#98b3db0c 1px,transparent 1px),linear-gradient(90deg,#98b3db0c 1px,transparent 1px);background-size:auto,24px 24px,24px 24px}
+canvas{position:absolute;inset:0;pointer-events:none}
+#paper{position:absolute;top:50%;left:50%;width:clamp(580px,51vw,940px);transform-origin:50% 0;transform:translateX(-50%) rotateX(48deg);transform-style:preserve-3d}
+#track{display:grid;gap:28px;padding:0 6%;transform-style:preserve-3d}
+#track:before{content:'';position:absolute;inset:-1800px 0;background:linear-gradient(#c3daff10 1px,transparent 1px),linear-gradient(90deg,#c3daff10 1px,transparent 1px),linear-gradient(90deg,#102799,#1538ba 50%,#102999);background-size:32px 32px,32px 32px,auto;border-inline:1px solid #6581ff;transform:translateZ(-26px)}
+#track:after{content:'';position:absolute;inset:-1400px 3%;border-inline:1px dashed #b8daff70;pointer-events:none}
+article{position:relative;display:grid;grid-template-columns:39% 61%;align-items:center;min-height:clamp(325px,28vw,510px);padding:4%;background:#233db0;border:1px solid #a1c4ff88;box-shadow:0 2px #587cff,0 13px #122fa0,0 14px #6085fd,0 22px 22px #05135488;transition:background .4s;cursor:zoom-in}
+article.on{background:#2849c5;transform:translateZ(12px)}
+h1,h2,p{margin:0}h1{font-size:clamp(66px,7.6vw,120px);letter-spacing:-.07em;line-height:1;margin:10px 0 22px}h2{font-size:24px;font-weight:600;letter-spacing:-.02em}p{color:#ffffffc4;line-height:1.65;margin:12px 0 22px;max-width:21em}
+article button{background:#081843;border-radius:40px;font-size:13px;padding:9px 16px}
+.pair{display:flex;justify-content:flex-end;align-items:center;gap:5%;pointer-events:none}
+.pair img{width:43%;border-radius:12% / 5.5%;box-shadow:0 1px 0 2px #101723,0 5px 0 2px #02091a,0 16px 22px #06103277}
+article.on img+img{animation:lift .8s .3s both}
+@keyframes lift{from{transform:translateY(14px);opacity:.6}}
+#name{padding:0 0 8px}#name small{display:flex;justify-content:space-between}
+nav{position:absolute;left:3vw;bottom:14%;display:grid;gap:12px;width:12vw;z-index:3}
+nav button{text-align:left;color:#a3acb7;display:flex;justify-content:space-between;align-items:center}
+nav button:after{content:'';width:5px;height:5px;border-radius:50%;background:currentColor}
+nav .on{color:#fff}nav .on:after{background:#ff7735;box-shadow:0 0 0 4px #ff773530}
+.tag{position:absolute;left:3vw;top:15%;color:#b2bdd2}
+#label{position:absolute;right:3vw;top:70%;font-size:18px;border-bottom:1px solid #a9b6d5;padding-bottom:7px;z-index:3}
+svg{position:absolute;inset:0;pointer-events:none;width:100%;height:100%}
+dialog{width:min(1052px,94vw);max-height:92svh;background:#112da8;border:1px solid #799bfa;color:white;padding:clamp(22px,4vw,68px)}
+dialog::backdrop{background:#060913df}
+dialog>div{display:grid;grid-template-columns:38% 56%;gap:6%;align-items:center}
+dialog .pair img{width:min(45%,31svh)}dialog h2{font-size:36px}dialog p{font-size:18px}dialog a{border-bottom:1px solid}dialog button{position:absolute;right:14px;top:14px;z-index:2}
+body:has(dialog[open]){overflow:hidden}
+@media(max-width:850px){
+#paper{width:94vw;transform:translateX(-50%) rotateX(25deg)}nav,.tag,#label,svg,header span{display:none}header{background:#090d13ee;justify-content:space-between;gap:6px}header,footer{font-size:13px;padding:15px}header b{font-size:15px}header a:last-child{font-size:12px;padding:8px 10px}
+article{grid-template-columns:1fr;gap:18px;padding:6%}article p{margin:6px 0 10px;font-size:14px}article button{position:absolute;right:5%;top:5%;padding:6px 10px;font-size:12px}
+.pair{justify-content:center}.pair img{width:min(44%,17svh)}h2{font-size:20px}h1{font-size:16vw}#name small{font-size:10px}dialog>div{grid-template-columns:1fr;gap:24px}dialog h2{font-size:26px}dialog p{font-size:16px}dialog .pair img{width:min(45%,23svh)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#paper{transform:translateX(-50%)}}
+</style>
+<header><b>AURORA SUN</b><span>APT. SUN　 /　 PLANTPAL</span><a href="case-plantpal-zh.html">完整案例 ↗</a><a href="https://grounded-stack-321448.framer.app/" target="_blank" rel="noopener">体验产品 ↗</a></header>
+<main><div id="scene"><canvas></canvas><div id="paper"><div id="track"><div id="name"><small>APT. SUN　 /　 LIVING ROOM <span>01 — 04</span></small><h1>PlantPal</h1></div></div></div>
+<div class="tag">A — 01　 /　 客厅 · 窗边<br>PLANT DETAIL</div><nav></nav><button id="label"></button>
+<svg><g stroke="#c7daff55" fill="none"></g><path fill="none" stroke="#d8e6ff99" stroke-width="1"/><circle r="3" fill="#ff7842"/></svg></div></main>
+<footer><a href="index-zh.html?intro=0&room=plantpal">↖ 返回公寓</a><span id="num"></span><button id="next">下一组 ↓</button></footer>
+<dialog><button aria-label="关闭">×</button><div></div></dialog>
+<script>
+const $=s=>document.querySelector(s), data=[
+['今日浇水','哪一盆该浇水？','把照片、植物名和浇水时间放在一起。找到那一盆，点水滴就能记录。','home','watering'],
+['拍照识别','确认品种再保存','先核对叶片和养护建议。识别结果不对，可以换个角度重拍。','identify','identify-result'],
+['我的花园','按照片找回植物','从花园里选中熟悉的那一盆，查看浇水周期、光照和温度。','garden','../plantpal-live/spider-detail'],
+['照片日记','新叶是哪天长的？','同一天的照片和笔记放在一起。打开照片，在整株和叶片特写之间切换。','journal','journal-gallery']]
+let active=-1
+const cards=data.map(([name,title,p,a,b],i)=>{
+ const c=document.createElement('article'),btn=document.createElement('button')
+ btn.textContent='0'+(i+1)+'　'+name;btn.onclick=()=>go(i);$('nav').append(btn)
+ c.innerHTML='<div><small>0'+(i+1)+'　/　'+name+'</small><h2>'+title+'</h2><p>'+p+'</p><button>放大查看 ↗</button></div><div class="pair">'+[a,b].map((f,n)=>'<img src="assets/plantpal-current/'+f+'.png" alt="'+name+(n?'结果':'入口')+'">').join('')+'</div>'
+ c.onclick=()=>openCard(i);$('#track').append(c);return c
+})
+function openCard(i){
+ const d=$('dialog');$('dialog>div').innerHTML=cards[i].innerHTML
+ $('dialog div button').outerHTML='<a href="case-plantpal-zh.html#demo">查看完整演示 ↗</a>'
+ const origin=cards[i].getBoundingClientRect()
+ d.showModal()
+ if(!reduced.matches){
+  const r=d.getBoundingClientRect()
+  d.animate([{transform:'translate('+(origin.left+origin.width/2-innerWidth/2)+'px,'+(origin.top+origin.height/2-innerHeight/2)+'px) perspective(1150px) rotateX(40deg) scale('+origin.width/r.width+')',opacity:.6},{transform:'none',opacity:1}],{duration:480,easing:'cubic-bezier(.18,.7,.22,1)'})
+ }
+}
+$('dialog>button').onclick=()=>$('dialog').close()
+$('dialog').onclick=e=>{if(e.target===$('dialog'))e.target.close()}
+$('#label').onclick=()=>openCard(active)
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const range=()=>$('main').offsetHeight-innerHeight
+function go(i){window.scrollTo({top:i*range()/3,behavior:reduced.matches?'instant':'smooth'})}
+$('#next').onclick=()=>go((active+1)%4)
+function draw(){
+ const t=Math.min(3,Math.max(0,scrollY/range()*3)),i=Math.round(t)
+ const mid=j=>cards[j].offsetTop+cards[j].offsetHeight/2
+ const offset=mid(0)+(mid(3)-mid(0))*t/3
+ $('#track').style.transform='translateY('+(-offset)+'px)'
+ if(i!==active){active=i;cards.forEach((c,j)=>{c.classList.toggle('on',i===j);$('nav').children[j].classList.toggle('on',i===j)})
+ $('#label').textContent=data[i][0]+' ↗';$('#next').textContent=i===3?'回到顶部 ↑':'下一组 ↓';$('#num').textContent='0'+(i+1)+' / 04'}
+ const r=cards[i].getBoundingClientRect(),l=$('#label').getBoundingClientRect(),x=r.right-15,y=(r.top+r.bottom)/2
+ $('svg>path').setAttribute('d','M'+x+' '+y+' L'+(l.left-18)+' '+(l.bottom-1)+' H'+l.left)
+ $('circle').setAttribute('cx',x);$('circle').setAttribute('cy',y)
+ if(innerWidth>850){
+  const dot=$('nav .on').getBoundingClientRect(),a=dot.right,b=dot.top+dot.height/2
+  $('svg g').innerHTML=cards.map((card,j)=>{
+    const k=card.getBoundingClientRect(),end=k.left+16,ey=k.top+k.height*.5
+    return '<path opacity="'+(j===i?1:.46)+'" d="M'+a+' '+b+' C'+(a+72)+' '+b+' '+(end-66)+' '+ey+' '+end+' '+ey+'"/>'
+  }).join('')
+ }
+ window.renderRoom?.(t)
+}
+onscroll=onresize=draw;draw();document.fonts.ready.then(draw);window.onload=draw
+</script>
+<script type="module" src="plantpal-blueprint.js"></script></html>

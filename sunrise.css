@@ -1,0 +1,82 @@
+/* The occulting disc tracks the live sun, including at narrow aspect ratios. */
+.sunrise {display:none}
+html[data-sunrise] .sunrise {
+  display:block;position:fixed;inset:0;z-index:40;isolation:isolate;
+  color:#fff9e5;cursor:pointer;touch-action:pan-y;
+  --diameter:min(9.8vw,13.18svh);--sun-x:50%;--sun-y:50%;
+  --mask:1;--reveal:0;--word:0;--rush:0;
+}
+html[data-sunrise=opening] .home-page :is(.site-header,.directory,.map-toolbar,.satellites,.local-time,.role,#byline){
+  opacity:0;pointer-events:none
+}
+.sunrise::before {
+  content:"";position:absolute;inset:0;background:#03050c;opacity:var(--mask)
+}
+.sunrise canvas{position:absolute;inset:0;width:100%;height:100%}
+.eclipse {
+  position:absolute;left:var(--sun-x);top:var(--sun-y);
+  width:var(--diameter);aspect-ratio:1;translate:-50% -50%;border-radius:50%;
+  background:radial-gradient(circle at 65% 35%,#fffbd6,#ffcb4a 60%,#ff751b);
+  box-shadow:0 0 2px #fff,0 0 12px #ffb334,0 0 38px #fd7909b0,0 0 105px #ff8c133b;
+  opacity:calc(1 - var(--reveal));
+}
+.eclipse::before {
+  content:"";position:absolute;inset:-100%;border-radius:50%;
+  background:repeating-conic-gradient(from 15deg,#ffcf6644 0deg,transparent 3deg,transparent 7deg,#ff962844 8deg,transparent 11deg);
+  mask-image:radial-gradient(closest-side,transparent 30%,black 33%,transparent 63%);
+  filter:blur(3px);transform:rotate(calc(var(--rush) * 52deg))
+}
+.eclipse::after {
+  content:"";position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 88% 28%,#231509,#07070a 30%,#03040a 68%);
+  box-shadow:inset -1px 0 2px #ffdc7d;
+  transform:translate(calc(-.9% - 111% * var(--rush)),calc(.6% + 24% * var(--rush)))
+}
+.eclipse i {
+  position:absolute;z-index:1;top:25%;left:93%;width:8%;aspect-ratio:1;
+  translate:-50% -50%;border-radius:50%;background:white;
+  box-shadow:0 0 8px 4px #fff5b6,0 0 24px 9px #ff9c2b,0 0 58px 22px #ff701a66;
+  opacity:calc(1 - var(--rush))
+}
+.eclipse i:before,.eclipse i:after {
+  content:"";position:absolute;top:50%;left:50%;height:1px;width:clamp(90px,14vw,300px);
+  transform:translate(-50%,-50%) rotate(-12deg);
+  background:linear-gradient(90deg,transparent,#fff8d9,transparent)
+}
+.eclipse i:after{width:600%;transform:translate(-50%,-50%) rotate(78deg)}
+.sunrise-name {
+  position:absolute;left:50%;top:calc(50% + min(13vw,12vh) + 3vh);
+  font:420 clamp(32px,min(5.8vw,8vh),116px)/1 var(--sans);letter-spacing:-.045em;
+  white-space:nowrap;opacity:var(--word);translate:-50% 0;
+  transform:translateY(calc((1 - var(--word)) * 10px)) scale(calc(1 + .16 * var(--rush)));
+}
+.sunrise button {
+  position:absolute;bottom:max(24px,env(safe-area-inset-bottom));right:var(--gutter);
+  border:0;padding:12px;background:none;color:#fffdf7bd;font-size:14px;letter-spacing:.03em;
+}
+.sunrise button:hover{color:white}
+html[data-sunrise=landing] .sunrise{pointer-events:none;visibility:hidden}
+html[data-sunrise=landing] .sunrise button{visibility:hidden}
+html[data-sunrise=landing] .home-page :is(.site-header,.directory,.map-toolbar,.satellites,.local-time,.role,#byline){
+  animation:solar-arrive .5s ease-out backwards;
+}
+@keyframes solar-arrive {from{opacity:0;filter:blur(3px)}}
+@media(prefers-reduced-motion:reduce){html[data-sunrise] .sunrise{display:none}}
+
+.sunrise .eclipse {
+  transform:scale(var(--scale,10.26));
+  rotate:var(--glint,-105deg);
+}
+.sunrise .eclipse i {opacity:calc(1 - var(--rush) + var(--flare,0))}
+.sunrise .eclipse i::before {width:clamp(95px,19vw,400px)}
+.sunrise::after {
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 50% 50%,#fffecc 0%,#ffba4b66 16%,transparent 58%),
+    linear-gradient(transparent 48%,#ffa33818 49.8%,#ffeec477 50%,#ffa33818 50.2%,transparent 52%);
+  opacity:var(--flare,0);mix-blend-mode:screen
+}
+.sunrise-name {
+  top:calc(50% + min(20vw,16svh) + 2svh);
+  font-weight:450;letter-spacing:calc(-.045em + .12em * (1 - var(--word)));
+  filter:blur(calc(7px * (1 - var(--word))));
+}

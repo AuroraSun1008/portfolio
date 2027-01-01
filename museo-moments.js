@@ -57,6 +57,59 @@
  })
  study.dispatchEvent(new CustomEvent('mvchange',{detail:0}))
 
+ // The page owns scrolling. Hold the exhibit under the chapter menu for
+ // four equal stretches of the document, with the same path in reverse.
+ const track=study.closest('.study-track')
+ const stops=all('.studio [data-index]',study)
+ let pinned=false,top=0,changeFrame=0,following=false
+ const scrollStep=()=>{
+  changeFrame=0
+  if(!pinned)return
+  const r=track.getBoundingClientRect()
+  const length=r.height-study.offsetHeight
+  if(length<=0)return
+  const progress=(top-r.top)/length
+  const index=Math.max(0,Math.min(stops.length-1,Math.floor(progress*stops.length)))
+  if(index===Number(study.dataset.active))return
+  following=true
+  stops[index].click()
+  following=false
+ }
+ const scheduleStep=()=>{
+  if(pinned&&!changeFrame)changeFrame=requestAnimationFrame(scrollStep)
+ }
+ function fitStudy(){
+  const h=study.offsetHeight
+  const bar=one('.contents').offsetHeight
+  const viewport=document.documentElement.clientHeight
+  pinned=!reduced.matches&&h+bar+20<=viewport
+  top=Math.round((viewport+bar-h)/2)
+  track.style.setProperty('--study-top',top+'px')
+  track.toggleAttribute('data-pinned',pinned)
+  scheduleStep()
+ }
+ // Keep the scroll position in sync after picking a tab, including via
+ // keyboard. Never move the range control under a dragging pointer.
+ function alignStudy(){
+  if(!pinned||following)return
+  const r=track.getBoundingClientRect()
+  const distance=r.height-study.offsetHeight
+  const index=Number(study.dataset.active)
+  const pos=top-r.top
+  if(pos>=distance*index/stops.length&&pos<distance*(index+1)/stops.length)return
+  window.scrollTo({top:scrollY-pos+distance*(index+.5)/stops.length,behavior:'instant'})
+ }
+ study.addEventListener('mvchange',()=>{
+  if(!board.classList.contains('sliding'))alignStudy()
+ })
+ range.addEventListener('change',alignStudy)
+ addEventListener('scroll',scheduleStep,{passive:true})
+ addEventListener('resize',fitStudy)
+ addEventListener('pageshow',fitStudy)
+ reduced.addEventListener('change',fitStudy)
+ new ResizeObserver(fitStudy).observe(study)
+ fitStudy()
+
  const walk=one('.walk'),scene=one('.scene-box'),meeting=one('.meet-pair'),reading=one('.reading-pair')
  const receivers=all('[data-receiver]'),clue=one('.pearl-clue'),piece=one('.keepsake')
  const first=all('[data-first]'),carry=one('.carry'),arrows=all('[data-move]')

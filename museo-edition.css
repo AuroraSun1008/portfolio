@@ -1,0 +1,224 @@
+/* The apartment masthead and PlantPal's reading scale. The product artwork
+   inside a demo retains its own container-relative type and controls. */
+:root[data-theme=museo]{
+ --paper:#faf9f5;--ink:#181714;--muted:#5e5d59;--line:#29231928;
+ --display:Georgia,"Songti SC","STSong","Noto Serif CJK SC",serif;
+ --text:Figtree,"PingFang SC","Microsoft YaHei",sans-serif;
+ --mast-end:calc(var(--mast-y) + var(--signature-size) + 1.85 * var(--role-size) + 18px);
+ --room:calc(100svh - var(--mast-end));
+ --sheet:min(980px,100vw - 312px);--edge:calc((100vw - var(--sheet)) / 2);
+ --heading:clamp(27px,min(2.7vw,3.85svh),34px);
+ --body:clamp(14px,calc(9.2px + .0075 * var(--room)),15.5px);
+ --prose:1.6;--intro:clamp(15px,1.78svh,16px);
+ --bar:54px;
+ font:400 var(--body)/var(--prose) var(--text)
+}
+:root[data-theme=museo]:lang(zh){--prose:1.72}
+body>header{position:absolute;z-index:3;color:#151413}
+@media(max-width:1059px){
+ :root[data-theme=museo]{--sheet:calc(100vw - 96px)}
+}
+@media(max-width:990px){
+ :root[data-theme=museo]{--mast-end:calc(var(--mast-y) + 168px);--heading:26px;--body:14px}
+}
+@media(max-width:760px){
+ :root[data-theme=museo]{--sheet:calc(100vw - 48px);--body:15px}
+}
+@media(max-height:530px){
+ :root[data-theme=museo]{--mast-end:94px}
+}
+
+/* Opening. The larger, incoming title still belongs to the apartment. */
+#cover{color:var(--ink);text-align:center}
+.brief{
+ min-height:100svh;display:flex;flex-direction:column;justify-content:center;
+ padding:calc(var(--mast-end) + 22px) 0 22px;gap:clamp(28px,5svh,58px)
+}
+#cover .folio,.sr-artist{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+:root:not(.arriving) #title,:root:not(.arriving) #title i{
+ margin:0 auto;color:var(--muted);font:400 15px/1.4 var(--text);letter-spacing:0
+}
+.opening h2{margin:6px auto 0;text-wrap:balance;font:400 clamp(36px,5svh,44px)/1.16 var(--display);letter-spacing:-.043em}
+.opening h2:lang(zh){font-weight:500;letter-spacing:-.025em}
+.pitch{margin:clamp(12px,1.8svh,18px) auto 0;max-width:38em;font:400 var(--intro)/1.55 var(--text);color:var(--muted);text-wrap:balance}
+@media(min-width:680px){.pitch span{display:block}}
+.opening .actions{justify-content:center;gap:12px;margin:clamp(14px,2.2svh,20px) auto 0}
+.opening .actions a{
+ display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ background:#e8e6dc;color:#393835;border:1px solid #d2d0c7;padding:8px 18px;min-height:36px;
+ font:500 14px/1 var(--text);border-radius:8px
+}
+.opening .actions a:first-child{background:var(--ink);color:white;border-color:var(--ink)}
+.opening .actions a:hover{background:#dad8ce}
+.opening .actions a:first-child:hover{background:#363532}
+.credits{margin:12px auto 0;font:400 12px/1.6 var(--text);letter-spacing:.01em;color:var(--muted);text-wrap:balance}
+.companions{
+ align-self:center;width:min(100%,720px);
+ --actors:min(100%,60svh,520px);--step:min(calc(var(--sheet)/4),15svh,130px);--guide-index:0
+}
+#choose-guide,.try-pearl{font:400 13px/1.55 var(--text);color:var(--muted)}
+.guides{display:grid;grid-template-columns:repeat(4,1fr);margin:22px auto 12px;width:var(--actors)}
+.guides button{position:relative;display:grid;justify-items:center;gap:4px;min-width:0;color:var(--muted);font:500 14px/1.5 var(--text)}
+.guides img{height:clamp(110px,18svh,190px);width:100%;object-fit:contain;object-position:center bottom}
+.guides button span{border-bottom:2px solid transparent}
+.guides button[aria-pressed=true] span{border-color:currentColor}
+.guides button:is(:focus-visible,:hover,[aria-pressed=true]){color:var(--copper)}
+.guides button:is(:focus-visible,:hover,[aria-pressed=true]) img{transform:translateY(-7px)}
+#guide-sample{
+ width:min(100%,560px);margin:17px auto 0;position:relative;padding:14px clamp(12px,2vw,28px);
+ display:grid;place-items:center;background:#e9ecdf;border-radius:12px;
+ font:400 clamp(16px,2svh,19px)/1.52 var(--display);text-wrap:balance
+}
+#guide-sample:lang(zh){font-weight:500}
+#guide-sample:before{
+ content:"";position:absolute;top:-6px;left:50%;margin-left:-6px;
+ width:12px;height:12px;background:inherit;transform:translateX(calc((var(--guide-index) - 1.5)*var(--step))) rotate(45deg)
+}
+.companions[data-active="1"]{--guide-index:1}
+.companions[data-active="2"]{--guide-index:2}
+.companions[data-active="3"]{--guide-index:3}
+#guide-sample p{grid-area:1/1}
+#guide-sample p[hidden]{display:block!important;visibility:hidden}
+.try-pearl{display:inline-block;color:var(--copper);padding:10px 4px;text-underline-offset:4px}
+.try-pearl:hover{text-decoration:underline}
+@media(prefers-reduced-motion:no-preference){
+ .opening .actions a{transition:background .18s}
+ .guides img{transition:transform .32s cubic-bezier(.2,.75,.2,1)}
+ #guide-sample:before{transition:transform .32s cubic-bezier(.2,.75,.2,1)}
+}
+#cover>.fields{display:grid;grid-template-columns:1fr 1.36fr 1fr;gap:4%;text-align:left;padding:36px 0;border-top:1px solid var(--line)}
+#cover>.fields>div{display:block;border:0;padding:0;font:400 var(--body)/var(--prose) var(--text)}
+#cover dt{font-size:13px;margin-bottom:6px;color:var(--copper)}
+.figures strong{font-size:clamp(32px,4svh,45px);letter-spacing:-.03em}
+.figures span{font:400 14px/1.4 var(--text);color:var(--muted)}
+@media(min-width:991px) and (max-height:650px),(min-width:761px) and (max-width:990px) and (max-height:710px){
+ .opening h2{font-size:clamp(30px,3.2vw,36px)}
+}
+@media(max-width:760px){
+ .brief{padding-top:calc(var(--mast-y) + 142px);gap:clamp(22px,3.4svh,30px)}
+ .opening h2{font-size:clamp(28px,7.7vw,36px)}
+ .pitch:lang(zh){max-width:23em}
+ #cover>.fields{grid-template-columns:1fr;gap:18px;padding:26px 0}
+ #cover>.fields>div{display:grid;grid-template-columns:5.2em 1fr}
+ .guides img{height:min(26vw,16svh)}
+}
+@media(max-width:560px){
+ .opening h2{max-width:9em}
+ .opening .actions{gap:8px}
+ .opening .actions a{padding-inline:13px}
+ .credits{font-size:11.5px}
+ .guides button{font-size:clamp(12px,3.55vw,14px)}
+ #guide-sample{padding-block:12px}
+}
+
+/* Chapter narrative, distinct from the labels drawn inside each exhibit. */
+.contents,.chapter-links{background:var(--paper)}
+.contents{font:500 14px/1.35 var(--text)}
+.chapter{padding-block:clamp(54px,8svh,96px)}
+main .chapter .lead{display:block;text-align:center;margin:0 auto clamp(24px,4svh,44px)}
+main .chapter .lead>p{margin:14px auto 0;max-width:42em;text-wrap:balance}
+.chapter h2{font:500 var(--heading)/1.22 var(--display);letter-spacing:-.035em}
+.chapter h2:lang(zh){font-weight:600;letter-spacing:-.025em}
+.chapter :is(h3,.copy h3,.tradeoff h3,.ai-intro h3,.archive h3,.audit h3){
+ font:500 clamp(21px,2vw,26px)/1.26 var(--display);letter-spacing:-.022em
+}
+.chapter h3:lang(zh){font-weight:600}
+.chapter :is(h4,.ledger h4,.record h4,.bench tbody th,.release-notes dt){
+ font:500 clamp(17px,1.45vw,20px)/1.38 var(--display);letter-spacing:-.015em
+}
+.chapter p,.chapter .bench,.chapter .release-notes dd,.chapter .fields,.chapter .audit table,.chapter .ledger .measure{
+ font:400 var(--body)/var(--prose) var(--text);letter-spacing:0
+}
+@media(min-width:761px) and (max-height:780px),(min-width:761px) and (max-width:1160px) and (max-height:835px),(min-width:761px) and (max-width:990px) and (max-height:930px){
+ #sources:lang(en){--prose:1.52}
+}
+.chapter :is(p:not(.folio),.bench td,.release-notes dd){color:var(--muted)}
+.chapter.art p:not(.folio),.chapter :is(.final-show,.object) p:not(.folio){color:inherit}
+.chapter .lead .folio{justify-content:center}
+.chapter .lead p.folio{color:var(--copper)}
+.chapter p.folio{font:500 13px/1.5 var(--text);letter-spacing:0;margin-bottom:12px;gap:9px}
+.folio:before{display:none}
+.folio small{font-size:12px}
+.chapter :is(figcaption,p.caption,p.legend,.ledger .measure,.ledger-note,.citation,.audit summary,.studio-sources summary){font:400 14px/1.55 var(--text)}
+.chapter .ledger .measure{color:var(--copper)}
+.chapter p.takeaway{padding-left:0;text-align:center;max-width:42em;margin:34px auto 0}
+.chapter .tabs,.study .studio [role=group]{
+ display:flex;align-items:center;flex-flow:row wrap;justify-content:center;gap:4px;border:0
+}
+.chapter .tabs button,.study .studio button,.path button{
+ font:400 13px/20px var(--text);min-height:38px;border:0;border-radius:8px;padding:8px 14px;
+ box-shadow:none;width:auto;text-align:center
+}
+.chapter .tabs button:is([aria-pressed=true],:hover),.study .studio button:is([aria-pressed=true],:hover),.path button:is([aria-pressed=true],:hover){
+ background:#fff;color:var(--copper);box-shadow:0 1px 4px #17161314
+}
+.study .studio button:is([aria-pressed=true],:hover){color:#30231e;background:#fbf5e7}
+.study .studio button[aria-pressed]:after,.path button[aria-pressed]:after{content:none}
+.path{display:flex;flex-wrap:wrap;gap:4px}
+.path button{padding-inline:9px}
+.path button:first-child{border:0}
+.chapter .route-map li{font-size:clamp(17px,1.55vw,21px)}
+.chapter .route-map [data-panel]>p{margin-inline:auto;text-align:center;max-width:42em}
+.chapter .release-notes{column-gap:4%}
+.chapter.start .decision{color:var(--ink)}
+
+/* Center the running demos. Controls precede their changing media,
+   and descriptions sit below so different text lengths don't move the target. */
+#visual .study,.walk .passage,.mv-hands article.spread,.chapter .duet{
+ display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:clamp(18px,2.6svh,32px)
+}
+.study .studio,.duet .study-log{display:contents}
+.study .studio [role=group],.duet .study-log .tabs{grid-row:1}
+.study .layer-plate,.passage .encounter,.mv-hands .mh-demo{width:min(100%,max(490px,77svh),830px)}
+.passage .encounter,.mv-hands .mh-demo{grid-row:1}
+.study .studio p,.passage .copy,.mv-hands .copy{margin:0 auto;max-width:42em;text-align:center;text-wrap:balance}
+.chapter .walk .passage,.chapter .mv-hands article{margin:clamp(18px,3.4svh,38px) auto clamp(42px,6svh,68px)}
+.chapter :is(.walk,.mv-hands,.study) :is(.copy p,.studio p){font:400 14px/1.6 var(--text);text-wrap:balance}
+.chapter :is(.walk,.mv-hands) h3{font:400 clamp(20px,2.5svh,24px)/1.25 var(--display);letter-spacing:-.02em}
+.chapter :is(.walk,.mv-hands) h3:lang(zh){font-weight:600}
+.chapter .mv-hands .copy p,.chapter .walk .copy p{margin-top:10px}
+#interaction h2 br{display:none}
+#interaction h2:lang(en) br{display:initial}
+.chapter :is(.art-board,.scene-box,.mh-stage,.crop){border-radius:12px}
+#pearl-study{scroll-margin-top:22px}
+.duet>div:first-child{width:min(100%,max(450px,61svh),680px);text-align:center}
+.duet .study-log>div[data-panel]{text-align:center;max-width:42em}
+.duet .study-log h3{margin:0 0 16px}
+.duet .speaker{text-align:left;align-items:center;gap:12px}
+.duet .speaker img{width:44px}
+.duet .speaker+.speaker{margin-top:12px}
+.duet .study-log p.legend{margin:0;order:2}
+@media(max-width:760px){
+ .chapter{padding-block:48px}
+ .chapter .tabs,.study .studio [role=group]{gap:6px 2px}
+ .chapter .tabs button,.study .studio button,.path button{font-size:13px;padding:8px 9px;min-height:44px}
+ .chapter :is(.walk,.mv-hands,.study) :is(.copy p,.studio p){font-size:15px}
+ .contents{font-size:13px}
+}
+@media(max-width:620px){
+ .chapter :is(.revisions,.walk,.route-map,.mv-hands) .tabs,.study .studio [role=group]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ .study .studio button,.chapter .tabs button{justify-content:center;width:100%;text-align:center}
+ .chapter .study-log .tabs button{width:auto}
+ .revisions .tabs button:last-child{grid-column:1/-1;justify-self:center;width:auto}
+ .chapter .duet .tabs{gap:0;justify-content:center}
+}
+
+/* Keep all four captions in the same grid cell so that wrapping text never
+   shifts the picture or the controls as the reader scrolls. */
+#visual .studio p[data-panel]{grid-area:3/1;align-self:start}
+#visual .studio p[data-panel][hidden]{display:block!important;visibility:hidden}
+#visual .layer-plate{grid-area:2/1}
+#visual .layer-tools{height:48px}
+#visual .study-track[data-pinned]::after{content:"";display:block;height:clamp(920px,168svh,1920px)}
+#visual .study-track[data-pinned] .study{position:sticky;top:var(--study-top)}
+@media(prefers-reduced-motion:no-preference){
+ #visual .studio p:not([hidden]){animation:study-caption .35s ease-out}
+ #visual .studio button{transition:color .24s,background-color .24s}
+ @keyframes study-caption{from{opacity:0}}
+}
+@media(max-height:720px) and (min-width:621px){
+ #visual .study{gap:14px}
+ #visual .layer-plate{width:min(100%,74svh)}
+}

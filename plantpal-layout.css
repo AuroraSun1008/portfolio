@@ -1,0 +1,85 @@
+:root[data-theme="plantpal"]{--page:calc(100svh - var(--bar))}
+.reading .paper-source{padding-bottom:0}
+#paper-content,#paper-content #product-story{--gap:0px;gap:0}
+@media(min-width:1060px){
+ .reading .paper-source{--sheet-width:min(980px,100vw - 312px)}
+}
+@media(max-height:530px){html.reading body>header{position:absolute}}
+
+/* The chapter list lives in the outer margin, independently of the masthead. */
+#section-rail{
+ color:#626560;font:400 clamp(12px,.89vw,14px)/1.3 var(--text);
+ --step:clamp(27px,3.65svh,36px);
+}
+body>#section-rail{
+ position:fixed;top:calc(50% + var(--bar)*.25);transform:translateY(-50%);z-index:12;
+ left:clamp(20px,3vw,calc((100vw - 980px)/2 - 140px));width:84px
+}
+body>#section-rail:lang(en){width:96px;left:clamp(16px,2vw,calc((100vw - 980px)/2 - 146px))}
+#section-rail a{display:flex;align-items:center;justify-content:space-between;height:var(--step);gap:8px}
+#section-rail a:after{content:"";width:5px;height:5px;box-sizing:border-box;border:1px solid;border-radius:50%;flex-shrink:0}
+#section-rail a:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:4px;color:var(--pine)}
+#section-rail a:is([aria-current],:hover,:focus-visible):after{background:currentColor;transform:scale(1.35)}
+#section-rail a[aria-current]{color:#235a41;font-weight:650}
+#section-toggle{
+ position:fixed;left:0;top:55%;z-index:12;display:grid;place-items:center;
+ width:37px;height:44px;border:1px solid #273c302a;border-left:none;border-radius:0 10px 10px 0;
+ background:var(--paper);color:var(--pine)
+}
+#section-menu{position:fixed;inset:0 auto 0 0;margin:0;background:var(--paper);border:0;width:min(242px,84vw);max-height:100svh;padding:16px 26px 26px}
+#section-menu>button{display:block;margin-left:auto;font:400 24px/40px var(--text);width:40px}
+body:has(#section-menu[open]){overflow:hidden}
+#section-menu::backdrop{background:#19291f55}
+#section-menu #section-rail{font-size:15px;--step:clamp(40px,7svh,52px)}
+#section-menu .rail-drawing{display:none}
+@media(max-width:760px){
+ #section-toggle{width:23px}
+ #section-toggle svg{width:15px}
+}
+.rail-drawing{
+ position:absolute;top:0;left:calc(100% - 6.5px);width:1px;height:100%;
+ overflow:visible;pointer-events:none;fill:none;stroke:currentColor;stroke-width:.7;
+}
+
+.rail-arc path{stroke-opacity:.45}
+.rail-arc .chord{stroke-opacity:.22;stroke-width:.6}
+.rail-arc .glint{stroke-opacity:1;stroke-linecap:round;stroke-width:1.15;stroke-dasharray:16 108}
+.rail-arc.retiring{opacity:0;transition:opacity 360ms ease-out}
+@media(prefers-reduced-motion:no-preference){
+ .rail-arc path:not(.glint){animation:rail-in .18s ease-out}
+ .rail-arc .glint{animation:arc-pulse 1.14s cubic-bezier(.38,.1,.53,.93) infinite}
+
+ @keyframes rail-in{from{opacity:0}}
+ @keyframes arc-pulse{from{stroke-dashoffset:16}to{stroke-dashoffset:-108}}
+
+}
+
+#paper-content :is(#details,#connections){
+ display:flex;flex-direction:column;justify-content:center;
+ min-height:var(--page);padding-block:32px
+}
+#paper-content #details .lab-grid{margin:0;width:100%;align-items:center}
+#paper-content #details .lab-copy h3{font-size:clamp(22px,2.12vw,29px);line-height:1.3}
+#paper-content #details .choices{gap:16px;margin:0}
+#paper-content #details .choices button{font-size:14px}
+#paper-content #details .lab-copy p{font-size:clamp(14px,1.16vw,15.5px);line-height:1.7}
+#paper-content #details :is(.lab-caption,.lab-strip figcaption,.lab-status){font-size:13px}
+#paper-content #details .lab-board{width:min(100%,(var(--page) - 168px)*1.4);justify-self:center}
+.reading #paper-content #connections{width:100%;align-items:center}
+#paper-content #connections #map-title{font-size:clamp(25px,2.55vw,34px)}
+#connections .map-action{margin-top:20px;height:34px;font-size:14px}
+.reading #connections .map-field{margin-top:clamp(26px,5svh,64px)}
+@media(min-width:841px){
+ .reading #connections .map-field{
+  min-height:min(390px,var(--page) - 208px);
+  height:min(590px,var(--page) - 215px);aspect-ratio:auto
+ }
+ #paper-content #details .lab-grid{display:grid;grid-template-columns:37% 56%;gap:7%}
+}
+@media(max-width:840px){
+ #paper-content #details .lab-grid{grid-template-columns:1fr}
+ #paper-content #details .lab-board{width:min(100%,480px)}
+ #paper-content #details .lab-copy{width:min(100%,480px);margin:auto}
+ #paper-content #details .choices{gap:10px}
+ #paper-content #details .lab-strip figcaption{font-size:11px}
+}

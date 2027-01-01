@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 725 206" color="#f7faff">
+  <g fill="currentColor" transform="translate(87 3) skewX(-20)">
+            <path
+              d="M148 65H91L95 44Q97 33 87 33Q76 33 74 45Q71 59 94 74L112 87Q141 109 133 147Q125 201 59 201Q-12 201 -2 147L1 132H59L55 153Q53 168 65 168Q75 168 77 153Q80 139 60 126L38 109Q10 88 16 53Q24 0 92 0Q159 0 150 51Z"
+            />
+            <path
+              transform="translate(13 0)"
+              d="M154 3H211L188 127H190L236 3H291L267 127H269L314 3H366L274 198H213L231 97L193 198H129Z"
+            />
+            <path
+              fill-rule="evenodd"
+              transform="translate(23 0)"
+              d="M369 3H448L429 198H371L376 166H342L330 198H276ZM355 130H382L395 45Z"
+            />
+            <path transform="translate(34 0)" d="M450 3H513L505 78L542 3H604L516 128L499 198H440L459 124Z" />
+          </g>
+</svg>

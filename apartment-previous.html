@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      const visit = performance.getEntriesByType("navigation")[0]?.type;
+      const introMode = new URLSearchParams(location.search).get("intro");
+      const internalVisit = document.referrer && new URL(document.referrer).origin === location.origin;
+      const firstVisit = visit !== "back_forward" && !location.hash && introMode !== "done" &&
+        (!internalVisit || introMode === "play");
+      if ((visit === "reload" || firstVisit) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (visit === "reload") {
+          // A refresh starts at the sun even after visiting the footer or a project.
+          history.scrollRestoration = "manual";
+          if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        }
+        document.documentElement.dataset.sunrise = "opening";
+        setTimeout(() => { delete document.documentElement.dataset.sunrise; }, 6500);
+      }
+    </script>
+    <link rel="preload" href="./assets/voyage/sky.webp" as="image"><title>Aurora Sun Portfolio</title>
+    <link rel="icon" href="./assets/voyage/home.webp" type="image/webp" />
+    <link rel="shortcut icon" href="./assets/voyage/home.webp" type="image/webp" />
+    <link rel="alternate" hreflang="en" href="./index.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./index-zh.html" />
+    <link rel="stylesheet" href="./portfolio-language.css" />
+    <link rel="stylesheet" href="./assets/fonts/figtree/font.css" />
+    <link rel="stylesheet" href="./project-colors.css?v=574d2d878f" />
+    <link rel="stylesheet" href="./home.css?v=orbit9" />
+    <link rel="stylesheet" href="./site-header.css?v=08d00badf6" />
+    <script src="./portfolio-language.js?v=7a37cb5bfd" defer></script>
+    <link rel="stylesheet" href="./case-transition.css?v=74c016d299" />
+    <link rel="stylesheet" href="./passage.css?v=1" />
+    <script src="./case-transition.js?v=orbit9"></script>
+    <link rel="stylesheet" href="./sway-cover.css?v=7dc10d87b4" />
+  <link rel="stylesheet" href="./voyage.css">
+    <link rel="stylesheet" href="./storybook.css?v=2" />
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <nav class="home-links" aria-label="Main navigation">
+        <a class="sun-mark" href="#home-title" aria-label="Aurora Sun · Home"><img src="./assets/voyage/home.webp" width="34" height="34" alt="" /></a>
+        <a href="#projects">Work</a>
+        <a href="./about.html">About</a>
+      </nav>
+      <nav class="page-nav" aria-label="Contact and language">
+        <a href="https://www.linkedin.com/in/qiuqisun1008" target="_blank" rel="noreferrer">LinkedIn <svg class="north-east" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a href="mailto:qiuqisun@gmail.com">Email <svg class="north-east" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="home-title projects connect connect-title">
+          <a href="./index.html?intro=done" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
+          <a href="./index-zh.html?intro=done" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
+        </span>
+      </nav>
+    </header>
+
+    <main id="projects">
+  <section id="home-title" class="cosmos" aria-label="Interactive project map">
+    <canvas id="space" aria-hidden="true"></canvas>
+    <div id="scene">
+      <div class="identity">
+        <h1>Aurora Sun</h1>
+        <p>Product Designer &amp; Developer</p>
+      </div>
+      <img id="hill" src="./assets/voyage/hill.webp" alt="">
+      <button id="cottage" aria-label="Light up the cottage"></button>
+      <nav class="worlds" aria-label="Projects"><a class="world" data-theme="plantpal" data-field="Plant care with AI" data-pitch="Identify a new plant, set a watering reminder and watch it grow in a private photo journal." href="./case-plantpal.html?pal=1" data-route="plantpal" aria-label="PlantPal"><img draggable="false" src="./assets/voyage/plantpal.webp" alt=""><span>PlantPal</span></a>
+<a class="world" data-theme="skillswap" data-field="Peer learning" data-pitch="Find a classmate who knows what you want to learn and book time to practice together." href="./case-skillswap.html" data-route="skillswap" aria-label="SkillSwap"><img draggable="false" src="./assets/voyage/skillswap.webp" alt=""><span>SkillSwap</span></a>
+<a class="world" data-theme="kohler" data-field="SCADpro · User research" data-pitch="On the SCADpro research team, I studied how families share a smart bathroom." href="./case-kohler.html" data-route="kohler" aria-label="Kohler"><img draggable="false" src="./assets/voyage/kohler.webp" alt=""><span>Kohler</span></a>
+<a class="world" data-theme="nightshift" data-field="Sleep planning" data-pitch="Put tomorrow’s tasks on paper and mix a soundscape to fall asleep to." href="./case-nightshift.html" data-route="nightshift" aria-label="NightShift"><img draggable="false" src="./assets/voyage/nightshift.webp" alt=""><span>NightShift</span></a>
+<a class="world" data-theme="peloton" data-field="Fitness · Student concept" data-pitch="Our team imagined a fitness league where weekly workouts count toward a city championship." href="./case-peloton.html" data-route="peloton" aria-label="Peloton Reimagined"><img draggable="false" src="./assets/voyage/peloton.webp" alt=""><span>Peloton</span></a>
+<a class="world" data-theme="deafconnect" data-field="Accessible healthcare" data-pitch="A mobile concept for Deaf patients to book visits and share a screen with clinicians." href="./case-deafconnect.html" data-route="deafconnect" aria-label="Deaf Connect"><img draggable="false" src="./assets/voyage/deafconnect.webp" alt=""><span>Deaf Connect</span></a>
+<a class="world" data-theme="sway" data-field="Gesture DJ" data-pitch="Move your hands to bend pitch, trigger drums and shape visuals in your browser." href="./case-sway.html" data-route="sway" aria-label="SWAY"><img draggable="false" src="./assets/voyage/sway.webp" alt=""><span>SWAY</span></a>
+<a class="world" data-theme="fleura" data-field="Floral atelier" data-pitch="Pick flowers in a virtual glasshouse, arrange a bouquet and send it as a postcard." href="./case-fleura.html" data-route="fleura" aria-label="Fleura"><img draggable="false" src="./assets/voyage/fleura.webp" alt=""><span>Fleura</span></a>
+</nav>
+
+    </div>
+    <canvas id="story" aria-hidden="true"></canvas>
+    <div class="dock">
+      <button id="index" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 5H21M3 12H21M3 19H21"/></svg>Project index</button>
+      <div id="guide">
+        <div class="rail"></div>
+        <div id="hint">Drag to look around · 360°</div>
+      </div>
+      <div class="tools">
+        <button id="home" title="Return home"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 7l-2 7-7 3 3-7Z"/></svg></button>
+        <button id="pause"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg></button>
+      </div>
+    </div>
+    <button id="skip">Skip intro ↗</button>
+  </section>
+  <dialog id="book"><button autofocus aria-label="Close">×</button><h2>Project index</h2></dialog>
+  <section id="connect" class="home-connect" aria-labelledby="connect-title">
+        <div class="connect-copy">
+          <h2 id="connect-title" class="scramble-phrase">
+            <span>Let's</span>
+            <span>make</span>
+            <span>complex</span>
+            <span>ideas</span>
+            <span>feel</span>
+            <span>effortless.</span>
+          </h2>
+          <p>UX Designer focused on AI-native, accessible, and interactive product experiences.</p>
+        </div>
+        <div class="connect-links" aria-label="Contact and page links">
+          <div>
+            <h3>say hi</h3>
+            <a href="mailto:qiuqisun@gmail.com">email</a>
+            <a href="https://www.linkedin.com/in/qiuqisun1008" target="_blank" rel="noreferrer">linkedin</a>
+          </div>
+          <div>
+            <h3>explore</h3>
+            <a href="#projects">work</a>
+            <a href="./about.html">about</a>
+          </div>
+        </div>
+        <footer class="connect-footer">
+          <div class="footer-info" aria-label="Aurora location and phone">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" />
+                <circle cx="12" cy="9" r="2.6" />
+              </svg>
+              Savannah, GA
+            </span>
+            <a href="tel:+1912308972">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="2.8" width="10" height="18.4" rx="2.2" />
+                <path d="M10 5.4h4" />
+                <circle cx="12" cy="18.2" r=".7" />
+              </svg>
+              +1 912308972
+            </a>
+          </div>
+          <a href="#home-title" class="return-sun">Back to the sun <span aria-hidden="true">↑</span></a>
+          <div class="footer-pattern" aria-hidden="true"><span></span></div>
+        </footer>
+      </section>
+    </main>
+
+
+  <script type="module" src="./voyage.js"></script>
+  </body>
+</html>

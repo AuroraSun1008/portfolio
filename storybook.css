@@ -1,0 +1,129 @@
+/* Shared sky, paper and ink for the portfolio shell. Product mockups keep their own themes. */
+@font-face{font-family:Voyage;src:url(assets/voyage/script.ttf);font-display:swap}
+:root{
+ --midnight:#081732;--ink-blue:#142d47;--parchment:#fbf8ee;--starlight:#fff6db;--honey:#ffda88;
+ --starfield:url(assets/voyage/sky.webp);
+ --book-sans:Figtree,"975 Yuan SC","PingFang SC",system-ui,sans-serif;
+ --book-hand:Voyage,"975 Yuan SC","PingFang SC",cursive;
+}
+body.content-page>header.site-header.site-header,body.ss-notebook .note-site-header{
+ --paint:var(--midnight);--type:var(--starlight);
+ background:var(--midnight)!important;color:var(--starlight)!important;
+ border-bottom:1px solid #fff4d521!important;font-family:var(--book-sans)!important
+}
+body.content-page .site-header .sun-mark img{filter:none!important;object-fit:contain}
+body.content-page .site-header .sun-mark:hover img{transform:rotate(-12deg) scale(1.15)}
+body :is(.home-links,.page-nav)>a:hover{color:var(--honey)!important}
+body .site-header .portfolio-language a[aria-current]{color:var(--midnight)!important;background:var(--starlight)!important}
+body.content-page .site-header .portfolio-language a:not([aria-current]){color:var(--starlight)!important}
+html body.home-page .home-connect{
+ background:linear-gradient(#081732bb,#051328ed),var(--starfield) center/cover;color:var(--starlight);
+ --muted:#eee4cd
+}
+.home-connect .connect-copy h2:lang(en){font:500 clamp(46px,5.8vw,100px)/.99 var(--book-hand);letter-spacing:-.03em}
+.home-connect .connect-copy h2:lang(zh-CN){font-family:var(--book-sans)}
+.home-connect .footer-pattern{opacity:.25}
+.home-connect .return-sun,.home-connect .connect-links h3{color:var(--honey)}
+.about-orbit .aurora-sky{background:linear-gradient(#06122f42,#06152d59),var(--starfield) center/cover}
+.about-orbit .aurora-sky::before,.about-orbit .aurora-sky::after{display:none}
+body.about-orbit{--signal:var(--honey);--type:var(--starlight)}
+.about-orbit .mission .open-note{font-family:var(--book-hand);color:var(--honey)}
+body.ss-notebook{--note-ink:var(--ink-blue);--note-plum:#304c70;--note-paper:#fffdf5;--note-sans:var(--book-sans);background:#efeade}
+.ss-notebook .note-site-header a{color:var(--starlight)}
+.ss-notebook .note-site-header .note-brand{font:500 29px/1 var(--book-hand);text-transform:capitalize;letter-spacing:0}
+html[data-theme] body.case-page:not(.sway-case),html[data-theme] body.case-page.fleura-case{
+ background-color:var(--parchment)!important;--paper:var(--parchment);--ink:var(--ink-blue);--display:var(--book-sans)
+}
+html body.case-page main #overview{
+ --paint:var(--midnight);--type:var(--starlight);--rule:#ffefc832;--signal:var(--honey);--sprout:var(--honey);
+ color:var(--starlight)!important
+}
+html body.case-page main #overview>.vista{
+ background:linear-gradient(0deg,var(--midnight),transparent 35%),linear-gradient(100deg,#03132cd4,#0a1c4080),var(--starfield) center/cover!important
+}
+html body.case-page main #overview::before{background:var(--midnight)!important}
+html body.case-page main #overview .chapter-copy{color:var(--starlight)!important}
+html body.case-page main #overview .chapter-copy .paper-tag{
+ display:flex!important;align-items:center;gap:12px;max-width:100%;width:fit-content;
+ color:var(--honey)!important;letter-spacing:.015em!important;
+ font:590 clamp(13px,1.04vw,18px)/1.35 var(--book-sans)!important;text-transform:none!important;
+ margin:0 0 clamp(12px,1.25vw,24px)!important
+}
+.paper-tag img{width:clamp(48px,4.75vw,90px)!important;height:clamp(48px,4.75vw,90px)!important;object-fit:contain;flex:none;filter:drop-shadow(0 0 12px #fff1a62e)}
+html body.case-page main #overview .chapter-copy h1 :is(span,em):not(.sw-name),
+html body.case-page.fleura-case main #overview .chapter-copy h1#fleura-title{
+ font:500 var(--name-size,clamp(70px,6.7vw,106px))/.98 var(--book-hand)!important;letter-spacing:-.04em!important;
+ color:var(--starlight)!important;margin:0 0 .2em!important;text-shadow:0 2px 16px #07163180
+}
+html body.case-page main #overview .chapter-copy h1{font-family:var(--book-sans)!important}
+html body.case-page main #overview .chapter-copy :is(.sw-action,.pp-links>a:first-child){
+ background:var(--honey)!important;color:var(--midnight)!important;border-radius:40px!important;border:0!important
+}
+html body.case-page main #overview .chapter-copy :is(.sw-text,.pp-links>a:last-child){color:var(--starlight)!important}
+html body.case-page main #overview dl dt{color:var(--honey)!important}
+html body.case-page main #overview .case-deck button{color:var(--starlight);border-color:#fff5d888}
+html body.case-page main #overview figcaption{color:var(--starlight)!important}
+html body.case-page .case-rail a[data-case-link]:is(.active,:hover,:focus-visible) span{
+ background:var(--world-icon) center/contain no-repeat!important;
+ filter:drop-shadow(0 1px 3px #08173255)
+}
+html body.case-page .case-rail a[data-case-link]::after{background:var(--midnight)!important;color:var(--honey)!important}
+html body.case-page .case-rail a[data-case-link]:hover span{transform:rotate(12deg)}
+html body.case-page .project-related .project-related-media{
+ background:linear-gradient(#0b16395c,#04132ebd),var(--starfield) center/cover!important
+}
+html body.case-page .project-related .project-related-card{color:var(--ink-blue)}
+
+.project-related-category img{width:30px;height:30px;object-fit:contain;margin-right:9px;vertical-align:middle}
+.paper-portal{position:fixed;inset:0;background:linear-gradient(#07163277,#081732aa),var(--starfield) center/cover;z-index:2147483646;pointer-events:none;display:grid;place-items:center}
+.paper-portal img{width:52vmin;transform:rotate(9deg)}
+body.case-page .paper-progress{position:absolute;bottom:-1px;left:0;height:2px;background:var(--honey);pointer-events:none;transform-origin:left;width:100%;scale:0 1}
+.paper-progress:after{content:'✦';position:absolute;right:-5px;top:-9px;color:var(--honey);font:18px/1 Georgia}
+@media(max-width:700px){
+ html body.case-page main #overview .chapter-copy .paper-tag{font-size:12px!important;gap:8px}
+ .paper-tag img{width:42px!important;height:42px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ .paper-tag img{animation:book-orbit 5s infinite ease-in-out alternate}
+ @keyframes book-orbit{from{transform:translateY(-3px) rotate(-5deg)}to{transform:translateY(2px) rotate(4deg)}}
+}
+/* Contact follows the same horizon as the landing scene. */
+.home-connect :is(.connect-copy p,.connect-links a,.footer-info){color:#f1e9d6}
+.home-connect .footer-pattern{
+ height:clamp(144px,24vw,490px);opacity:1;
+ background:url(assets/voyage/hill.webp) center 51%/max(100%,630px) auto no-repeat
+}
+.home-connect .footer-pattern::before,.home-connect .footer-pattern::after{content:none}
+.home-connect .footer-pattern span{
+ right:21%;top:8%;width:clamp(78px,12vw,200px);aspect-ratio:1.55;height:auto;
+ background:url(assets/voyage/whale.webp) center/contain no-repeat;border-radius:0;transform:rotate(-10deg)
+}
+@media(max-width:620px){
+ .home-connect .footer-pattern{background-position:25% 51%}
+ .home-connect .footer-pattern span{right:9%}
+ .skillswap-case .ss-evolution-stage .ss-stage-orbit{transform:none;left:0;width:100%}
+}
+html body.case-page .sun-cursor::before{background:var(--world-icon) center/contain no-repeat}
+body.case-page .project-related #related-projects-title:lang(en){font:500 clamp(40px,4.7vw,80px)/1 var(--book-hand)!important}
+body.case-page .project-related .project-related-card{background:#fffdf6;border-color:#d8d1ba}
+body.case-page .project-related .project-related-card:hover{border-color:#816638}
+body.case-page .project-related .project-related-label{color:#465774}
+html body.case-page .case-rail a[data-case-link]:not(.active):not(:hover) span{background:#d7b56b!important;box-shadow:0 0 0 1px #172b48a1!important}
+html body.day-trail .pp-orbit,html body.day-trail .trail-guide{background:var(--midnight);color:var(--starlight)}
+html body.day-trail .trail-guide a{color:var(--starlight);font-family:var(--book-sans)}
+html body.day-trail .trail-guide a:is(:hover,[aria-current]){color:var(--honey)}
+body.day-trail .trail-progress{background:var(--honey)}
+.reading-case .paper-progress{display:none}
+html[data-theme=sway] body.sway-case{--sw-acid:var(--honey)}
+html body.case-page main #overview .chapter-copy h1 .sw-name{
+ font:500 clamp(76px,9vw,150px)/1 var(--book-hand)!important;letter-spacing:-.03em!important;
+ aspect-ratio:auto;background:none;text-indent:0;overflow:visible;color:var(--starlight)!important
+}
+html body.case-page main #overview .chapter-copy h1#sway-title{margin:0!important}
+html body.case-page main #overview .chapter-copy :is(.pp-links a:first-child,.sw-action):hover{background:#fff1c7!important}
+body.case-page main>section:not(#overview) :is(.case-section-title,.ss-section-title,.plantpal-overview-copy,.ss-overview-copy,.kk-heading,.sw-copy)>.kicker,
+body.case-page main>section:not(#overview) .sw-copy>.sw-label{
+ font:650 14px/1.45 var(--book-sans)!important;letter-spacing:.012em!important;text-transform:none!important
+}
+body.case-page main>section:not(#overview) :is(.case-section-title,.ss-section-title,.plantpal-overview-copy,.ss-overview-copy,.kk-heading,.sw-copy)>.kicker::before,
+body.case-page main>section:not(#overview) .sw-copy>.sw-label::before{content:"✦";margin-right:.6em;color:#bf8120}

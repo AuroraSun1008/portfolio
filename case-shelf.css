@@ -1,0 +1,21 @@
+@import url("case-rooms.css?v=18");
+#shelf{--ink:#201f1d;--rust:#a43a10;--line:#d8d6cf;--muted:#5c5954;background:#fbfaf7;color:var(--ink);display:block;margin:0;padding:0 max(clamp(24px,5.6vw,115px),50% - 720px);font:500 16px/1.25 Figtree,'PingFang SC',sans-serif;letter-spacing:0}
+#shelf a{color:inherit;font:inherit;letter-spacing:normal;text-decoration:none}
+#shelf a:hover,#shelf .shelves .live,#shelf .shelves [aria-current]{color:var(--rust)}
+#shelf .next{padding:58px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;border-block:1px solid var(--line);margin-bottom:60px}
+#shelf .next span,#shelf .shelves h3{color:var(--muted)}
+#shelf .next strong,#shelf h2{font:760 clamp(2rem,4vw,4rem)/1.2 Figtree,sans-serif;letter-spacing:-.04em;margin:0}
+#shelf h2{font-size:clamp(2rem,3vw,3rem)}
+#shelf .shelves{display:grid}
+#shelf .shelves h3{font:600 1rem/1.25 Figtree,sans-serif;margin:0;padding-bottom:16px;letter-spacing:0}
+#shelf .shelves a{display:flex;justify-content:space-between;align-items:center;font-size:1.06rem;font-weight:600;padding-block:14px;border-top:1px solid var(--line)}
+#shelf .apt-map i{margin:0;transform:none}
+#shelf .apt-map .live i{transform:scale(1.45)}
+#shelf .end{display:flex;align-items:center;gap:clamp(20px,2.4vw,48px);font-weight:620;border-top:1px solid var(--line);padding:24px 0;flex-wrap:wrap}
+#shelf .end a{padding:12px 0}
+#shelf .end a:last-child{margin-left:auto}
+@media(max-width:600px){
+#shelf .next{display:grid;gap:8px;padding:36px 0;margin-bottom:42px}
+#shelf .end{gap:8px 14px;font-size:.94rem}
+#shelf .end a:last-child{margin-left:0}
+}

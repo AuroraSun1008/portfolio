@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta http-equiv="refresh" content="3; url=./index-zh.html?intro=done" />
+    <meta http-equiv="refresh" content="0; url=./index-zh.html?intro=play" />
+    <script>location.replace("./index-zh.html?intro=play")</script>
     <title>Aurora Sun｜产品设计师与开发者</title>
     <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
     <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
@@ -18,7 +19,7 @@
     <script src="./script.js"></script>
     <script>
       const enterHome = () => {
-        window.location.replace("./index-zh.html?intro=done");
+        window.location.replace("./index-zh.html?intro=play");
       };
       const splashTimer = window.setTimeout(enterHome, 3000);
 

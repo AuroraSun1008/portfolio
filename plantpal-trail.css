@@ -1,0 +1,130 @@
+.day-trail {--day:url(assets/plantpal-current/day.webp);--paper:#fafbf5;overflow-x:clip;background:var(--paper)}
+body.day-trail .case-rail {display:none!important}
+body.day-trail main.plantpal-shell {overflow:visible!important;padding-top:0!important}
+body.day-trail main.plantpal-shell #overview {
+  position:fixed;z-index:3;top:var(--bar);inset-inline:0;width:min(79vw,1360px)!important;margin:auto!important;
+  height:calc(100svh - var(--bar));grid-template-rows:100%;--scene-height:100%;
+}
+.day-trail #overview .vista {height:100%}
+body.day-trail main #overview::before {content:none!important}
+.follow-vein {position:absolute;bottom:28px;left:50%;transform:translateX(-50%);color:#acfbea;text-decoration:none;font:530 14px var(--display)}
+.arrival {margin-inline:calc(50% - 50vw);background:#04111c}
+.dew-window {height:142svh;position:relative;overflow:clip}
+.dew-window div {position:sticky;top:0;height:100svh;background:url(assets/plantpal-current/dew.webp) center/cover;transform-origin:20% 50%}
+.clearing {position:relative;display:flex;flex-direction:column;justify-content:center;min-height:80svh;padding:7vw 10vw;background:linear-gradient(90deg,#faf9eeae,transparent 65%),var(--day) center/cover;color:#143c2d}
+.clearing>p {font:600 clamp(24px,3.2vw,58px)/1.1 var(--display);letter-spacing:-.04em;margin:0 0 3vw;max-width:12ch}
+.day-trail .clearing dl.case-meta-grid {display:grid!important;grid-template-columns:1fr 1fr;width:min(44vw,680px);margin:0;border:0;background:none}
+.day-trail .clearing dl.case-meta-grid div {padding:15px 12px 15px 0!important;border:0;border-top:1px solid #193c2c52;background:none}
+.day-trail .clearing dl.case-meta-grid :is(dt,dd){font:580 clamp(15px,1.28vw,22px)/1.35 var(--display)!important;color:#123727!important;letter-spacing:0;margin:0}
+.day-trail .clearing dl.case-meta-grid dt {font-size:12px!important;margin-bottom:6px}
+.trail-guide {position:sticky;top:var(--bar);z-index:14;display:flex;justify-content:space-between;gap:24px;margin-inline:calc(50% - 50vw);padding-inline:max(6vw,calc(50vw - 660px));overflow:auto;scrollbar-width:none;background:#fafbf5fa;border-bottom:1px solid #153c2424}
+.trail-guide a {font:550 15px/46px var(--display);white-space:nowrap;text-decoration:none;color:#506355}
+.trail-guide a:is(:hover,[aria-current=location]) {color:#02663e;box-shadow:inset 0 -3px #148858}
+body.day-trail main>section[id]{scroll-margin-top:calc(var(--bar) + 63px)}
+body.day-trail main #story {background:var(--paper);box-shadow:0 0 0 100vmax var(--paper);padding:4vw 0!important}
+body.day-trail main #story .project-phone-demo {background:radial-gradient(ellipse,#c9df9c,transparent 69%);top:calc(var(--bar) + 46px)!important;height:calc(100svh - var(--bar) - 46px)!important}
+body.day-trail main #story .overview-text-grid :is(h2,strong),body.day-trail main #story .kicker {color:#103e2a!important}
+body.day-trail main #story .overview-text-grid p {color:#34473d!important}
+body.day-trail main #story .overview-text-grid article {border-color:#295b3533!important}
+body.day-trail #problem::before {background:linear-gradient(90deg,#f9f8edeb 10%,#f8f6e3ad 45%,transparent 75%),var(--day) center 60%/cover}
+body.day-trail main #problem .case-section-title :is(h2,.kicker){color:#133729!important}
+.day-trail .fragment-node {cursor:pointer;pointer-events:auto}
+.day-trail .fragment-node:is(:focus-visible,:hover,[aria-pressed=true]) {outline:2px solid #288953;outline-offset:3px}
+.day-trail main .map-reading,.day-trail main .flow-hint {font:550 15px/1.5 var(--display)!important;color:#076142!important;margin:16px 0}
+.day-trail .pp-choices small {display:block}
+.day-trail .pp-views {background:var(--day) right center/cover}
+.day-trail .pp-views::before {content:none}
+.day-trail .pp-orbit {background:#0b352ded}
+@media(max-width:760px){
+  body.day-trail main.plantpal-shell #overview {width:90vw!important;grid-template-rows:auto 1fr;align-content:start;overflow:visible}
+  body.day-trail main.plantpal-shell #overview .chapter-copy {min-height:0;padding:2vh 0 0}
+  body.day-trail main #overview .pp-stage {height:clamp(230px,47svh,520px);margin:5px 0 55px}
+  .follow-vein {left:0;transform:none;bottom:19px;font-size:12px}
+  .dew-window div {background-position:11% 50%}
+  .clearing {padding:45vw 6vw 8vw;background:linear-gradient(transparent,#faf9eff5 54%),var(--day) 68% center/cover}
+  .day-trail .clearing dl.case-meta-grid {width:100%;gap:0 10px}
+  .trail-guide {gap:20px}
+  .trail-guide a {font-size:13px}
+  body.day-trail main #story .project-phone-demo {height:auto!important;top:auto!important}
+  body.day-trail #problem::before {background:linear-gradient(90deg,#fffef1ed,#fffef1a8),var(--day) center/cover}
+}
+body.day-trail main #brief {scroll-margin-top:var(--bar)}
+body.day-trail main #brief>p {font:620 clamp(28px,3.2vw,58px)/1.1 var(--display)!important;color:#123727!important;max-width:19ch;text-wrap:balance}
+body.day-trail main #brief dl.case-meta-grid {grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:0 14px!important}
+.day-trail #brief dl.case-meta-grid div:last-child {grid-column:auto!important}
+.day-trail .trail-guide {margin-right:calc(50% - 50vw);padding-right:max(190px,13vw)}
+.reading-case .pp-orbit {top:var(--bar);bottom:auto;right:0;height:46px;justify-content:center;width:170px;border:0}
+.trail-progress {display:none;position:fixed;top:calc(var(--bar) + 46px);height:2px;background:#369565;left:0;width:100%;transform-origin:left;z-index:16}
+.reading-case .trail-progress {display:block}
+@media(max-width:760px){
+  .day-trail .trail-guide {margin-right:calc(50% - 50vw + 106px);padding-inline:16px;gap:16px}
+  .reading-case .pp-orbit {width:106px}
+  body.day-trail main #brief>p {font-size:26px!important}
+  .day-trail .clearing {background:linear-gradient(transparent,#faf9eff7 43%),var(--day) 68% center/cover}
+}
+.day-trail .trail-guide {padding-right:max(16vw,205px)}
+@media(max-width:980px){
+  .day-trail .trail-guide {margin-right:calc(50% - 50vw + 106px);padding-inline:16px;gap:16px}
+  .day-trail .pp-orbit {font-size:12px;padding-inline:5px}
+  .reading-case .pp-orbit {width:106px}
+}
+.day-trail main>section:is(#iteration,#build,#impact) {position:relative;isolation:isolate;padding-top:clamp(46px,6vw,90px)!important}
+.day-trail main>section:is(#iteration,#build,#impact)::before {
+  content:'';position:absolute;top:0;inset-inline:calc(50% - 50vw);height:clamp(300px,46vw,630px);z-index:-1;pointer-events:none;
+  background:linear-gradient(0deg,var(--paper),transparent 84%),linear-gradient(90deg,#fafbf5 12%,#fafbf5ed 50%,#fafbf535),var(--day) right 44%/cover;
+}
+.day-trail main>section#build::before {background-position:center,center,right 75%}
+.day-trail main>section#impact::before {background-position:center,center,right top}
+.day-trail .clearing {isolation:isolate}
+.day-trail .clearing::before {content:'';position:absolute;inset:-24svh 0 0;background:inherit;z-index:-1;mask-image:linear-gradient(transparent,#000 24svh)}
+@media(max-width:760px){
+  .day-trail main>section:is(#iteration,#build,#impact)::before {opacity:.4}
+  .day-trail .clearing::before {inset:-14svh 0 100%;background:linear-gradient(transparent,#faf9ee7d);mask-image:none}
+}
+.day-trail #interviews {scroll-margin-top:calc(var(--bar) + 88px)}
+
+/* The same ink, field marks and section numbers as the PlantPal strip. */
+:root[data-theme=plantpal] {--paint:#006248;--sprout:#daffbb}
+body.day-trail {--field:#006248;--paper:#f4f8ef;--plot:radial-gradient(circle,#daffcc45 .7px,transparent 1px) center/36px 36px}
+body.plantpal-case.day-trail>header.site-header {background:var(--field);border-bottom:1px solid #ffffff3d}
+body.plantpal-case.day-trail main #overview .vista {background:var(--plot),var(--field)}
+body.plantpal-case.day-trail main #overview .vista:before{display:none}
+.day-trail .pp-light {mix-blend-mode:screen;filter:hue-rotate(-42deg)}
+.day-trail .pp-links a:first-child,.day-trail .pp-orbit {background:#00362b;border-radius:28px;color:#fff;outline:none}
+.day-trail .pp-links a:first-child:hover {background:#d5ffbd;color:#00362b}
+.day-trail .pp-stage {border:1px solid #fff5;background:#ffffff08}
+.day-trail .pp-stage:before,.day-trail .pp-stage:after {content:'';position:absolute;width:5px;height:5px;background:white;top:-3px;left:-3px}
+.day-trail .pp-stage:after {inset:auto -3px -3px auto}
+.day-trail .pp-specimen {color:#fff}
+.day-trail .follow-vein {color:white}
+.day-trail .arrival {background:var(--field)}
+.day-trail .dew-window div{background-color:var(--field);background-blend-mode:luminosity;opacity:.55}
+body.day-trail main #brief.clearing {background:var(--plot),var(--field);padding:6vw 12vw;min-height:0}
+body.day-trail main #brief.clearing:before {display:none}
+body.day-trail main #brief.clearing>p,body.day-trail main #brief.clearing dl.case-meta-grid :is(dt,dd){color:#fff!important}
+body.day-trail main #brief.clearing dl.case-meta-grid dt{font-family:ui-monospace,monospace!important;color:#cbfac8!important}
+body.day-trail main #brief.clearing dl.case-meta-grid {width:100%;grid-template-columns:repeat(5,1fr)!important;gap:2vw!important}
+body.day-trail main #brief.clearing dl.case-meta-grid div {border-color:#fff6}
+body.day-trail .trail-guide {background:var(--field);border-top:1px solid #fff4;counter-reset:step}
+.day-trail .trail-guide a {font:500 clamp(12px,1vw,17px)/46px ui-monospace,monospace;color:#e4fff1;counter-increment:step}
+.day-trail .trail-guide a:before{content:counter(step,decimal-leading-zero);font-size:.73em;margin-right:.55em;color:#bdedcf}
+.day-trail .trail-guide a:is(:hover,[aria-current=location]){color:white;box-shadow:inset 0 -3px #baff99}
+.day-trail.reading-case .pp-orbit {border-radius:0}
+.day-trail .trail-progress {background:#90e6a9}
+body.day-trail main>section:is(#iteration,#build,#impact)::before {display:none}
+body.day-trail main>section:is(#iteration,#build,#impact,#demo,#design,#research,#system){border-top:1px solid #00624855;position:relative}
+body.day-trail main>section:is(#iteration,#build,#impact,#demo,#design,#research,#system)>.case-section-title:first-child{
+  padding:clamp(26px,4vw,70px);background:var(--plot),var(--field);margin-bottom:3vw;max-width:none;width:100%;border-radius:0;
+}
+body.day-trail main.plantpal-shell>section[id]>.case-section-title:first-child :is(h2,p,strong,a){color:white!important}
+body.day-trail main.plantpal-shell #problem .case-section-title:first-child :is(h2,p,strong,a){color:#133729!important}
+body.day-trail main.plantpal-shell>section[id]>.case-section-title:first-child .kicker{font-family:ui-monospace,monospace!important;letter-spacing:.04em}
+body.day-trail main.plantpal-shell>section[id]>.case-section-title:first-child .kicker:before {content:"";border:1px solid;display:inline-block;width:6px;height:6px;margin:0 10px 2px 0}
+@media(max-width:760px){
+ body.day-trail main #brief.clearing {padding:45px 6vw}
+ body.day-trail main #brief.clearing dl.case-meta-grid {grid-template-columns:1fr 1fr!important}
+}
+/* Continue the chapter colour to both edges of the viewport. */
+body.day-trail main>section:is(#iteration,#build,#impact,#demo,#design,#system)>.case-section-title:first-child {
+  padding-inline:0; box-shadow:0 0 0 100vmax var(--field);clip-path:inset(0 -100vmax);
+}

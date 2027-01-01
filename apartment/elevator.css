@@ -1,0 +1,38 @@
+html[data-elevator] body:after{content:'';position:fixed;inset:0;background:#6b6256;z-index:2147483645}
+.apt-lift{--easing:cubic-bezier(.56,.01,.18,1);position:fixed;inset:0;z-index:2147483646;overflow:hidden;cursor:progress;touch-action:none;isolation:isolate;color:#faab63}
+.apt-lift .car{position:absolute;inset:0;perspective:1200px}
+.apt-lift .doors{display:flex;position:absolute;inset:0;filter:drop-shadow(0 0 22px #140e0acf)}
+.apt-lift .doors>div{width:50%;position:relative;background:
+ repeating-linear-gradient(90deg,#fff1 0px,transparent 1px,#1a11090a 2px,transparent 3px),
+ radial-gradient(ellipse at 70% 0%,#ffeed08c,transparent 46%),
+ linear-gradient(170deg,#130e0a38,transparent 34%,#24160647 86%,#160b0373),
+ linear-gradient(90deg,#554d42,#928675 4%,#b3a796 21%,#857b6e 60%,#918779 88%,#b1aa9a 100%);
+ box-shadow:inset 0 0 0 1px #3b3428,inset -4px 0 0 #bab09d,inset -6px 0 0 #504435,inset 0 -36px 75px #0d070557;border-right:2px solid #0d0906}
+.apt-lift .doors>div+div{transform:scaleX(-1)}
+.apt-lift .doors>div:before{content:'';position:absolute;inset:0 94% 0 0;background:linear-gradient(90deg,#1c1511,#736351 45%,#dfc7a6 54%,#463829 60%,#140e09);box-shadow:8px 0 12px #25191361}
+.apt-lift .doors>div:after{content:'';position:absolute;inset:0 0 0 0;background:linear-gradient(165deg,transparent 40%,#fff4dd44 50%,transparent 60%);opacity:0}
+.apt-lift .indicator,.apt-lift .sill{position:absolute;left:0;right:0;background:linear-gradient(#504838,#a99b85 8%,#6c6255 75%,#8f816b 91%,#302820 93%,#15100a 99%);box-shadow:0 7px 26px #170d0580}
+.apt-lift .indicator{top:0;height:clamp(80px,13vh,155px);display:flex;align-items:center;justify-content:center;gap:.36em;font:500 clamp(23px,3.9vh,48px)/1 ui-monospace,monospace;text-shadow:0 0 11px #ff792b}
+.apt-lift .indicator:before{content:'';position:absolute;width:3.35em;height:1.75em;border-radius:5px;background:linear-gradient(165deg,#382f27,#130f0d 60%);box-shadow:0 2px 2px #e0caaa,0 -2px 2px #302111,inset 0 2px 3px #0d0a07}
+.apt-lift .indicator .landing{z-index:1;font:inherit;letter-spacing:.025em}
+.apt-lift .indicator i{z-index:1;background:none;border-radius:0;margin:0;box-sizing:border-box;width:.5em;height:.5em;border:solid currentColor;border-width:.105em .105em 0 0;transform:rotate(-45deg);margin-top:.21em;filter:drop-shadow(0 0 5px #fd7724);--jump:-.26em}
+.apt-lift .indicator .down{transform:rotate(135deg);margin-top:-.21em;--jump:.26em}
+html[data-elevator] .apt-lift .indicator i{animation:lift-hop .26s ease-in-out 2}
+@keyframes lift-hop{50%{translate:0 var(--jump);color:#ffe6bc}}
+.apt-lift .sill{bottom:0;height:3vh;background:repeating-linear-gradient(#2b241c,#b7ab9b 3px,#534b41 5px,#302720 7px)}
+.apt-lift.closing .doors>div{animation:door-close .59s var(--easing) both}
+.apt-lift.closing .doors>div+div{animation-name:door-right}
+.apt-lift.closing .indicator{animation:lift-top .44s var(--easing) both}
+.apt-lift.closing .sill{animation:lift-base .4s var(--easing) both}
+html[data-elevator] .apt-lift .doors>div:after{animation:lift-light .58s ease}
+html[data-elevator] .apt-lift[data-direction=down] .doors>div:after{animation-direction:reverse}
+.apt-lift.opening .doors>div{animation:door-close .71s var(--easing) reverse both}
+.apt-lift.opening .doors>div+div{animation-name:door-right}
+.apt-lift.opening .indicator{animation:lift-top .42s .16s var(--easing) reverse both}
+.apt-lift.opening .sill{animation:lift-base .42s .15s var(--easing) reverse both}
+html[data-elevator]:has(.apt-lift) body:after{display:none}
+@keyframes door-close{from{transform:translateX(-102%)}to{transform:translateX(0)}}
+@keyframes door-right{from{transform:translateX(102%) scaleX(-1)}to{transform:translateX(0) scaleX(-1)}}
+@keyframes lift-top{from{transform:translateY(-120%)}}
+@keyframes lift-base{from{transform:translateY(120%)}}
+@keyframes lift-light{0%{translate:0 -45%;opacity:0}50%{opacity:1}100%{translate:0 50%;opacity:0}}

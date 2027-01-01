@@ -1,227 +1,86 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SWAY · Gesture DJ | Aurora Sun</title>
-    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./sway-project.css" />
-    <link rel="stylesheet" href="./sway-live.css" />
-  <link rel="alternate" hreflang="en" href="./case-sway.html" />
-    <link rel="alternate" hreflang="zh-CN" href="./case-sway-zh.html" />
-    <link rel="stylesheet" href="./portfolio-language.css" />
-    <script src="./portfolio-language.js" defer></script>
-  </head>
-  <body class="content-page case-page sway-case">
-    <div class="grain" aria-hidden="true"></div>
+<html lang="en" data-theme="sway" style="--tint:#e2e1ea" data-study="study-sway.html">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>SWAY | Aurora Sun</title><meta name="description" content="Your palm takes the place of a dial. Sweep to filter, lift to bend the pitch and push forward for a drum hit.">
+ <link rel="icon" href="assets/voyage/home.webp"><link rel="alternate" hreflang="en" href="case-sway.html"><link rel="alternate" hreflang="zh-CN" href="case-sway-zh.html">
+ <link rel="stylesheet" href="assets/fonts/figtree/font.css"><link rel="stylesheet" href="case-book.css?v=17">
+ <script src="case-book.js?v=19" defer></script>
+ <link rel="stylesheet" href="case-evidence.css?v=19"><script src="case-evidence.js?v=19" defer></script>
+ <link rel="stylesheet" href="case-rooms.css?v=18"><script src="case-rooms.js?v=18" defer></script>
+ <link rel="stylesheet" href="./apartment/elevator.css?v=75"><script src="./apartment/elevator.js?v=75"></script></head><body>
+ <header><div class="bar"><a class="brand" href="index.html?intro=0" aria-label="Back to apartment"><svg class="apt-sun" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32"><g stroke="#ed671f" stroke-width="2.2" stroke-linecap="round"><path transform="rotate(0 20 20)" d="M20 2v4"/><path transform="rotate(36 20 20)" d="M20 2v4"/><path transform="rotate(72 20 20)" d="M20 2v4"/><path transform="rotate(108 20 20)" d="M20 2v4"/><path transform="rotate(144 20 20)" d="M20 2v4"/><path transform="rotate(180 20 20)" d="M20 2v4"/><path transform="rotate(216 20 20)" d="M20 2v4"/><path transform="rotate(252 20 20)" d="M20 2v4"/><path transform="rotate(288 20 20)" d="M20 2v4"/><path transform="rotate(324 20 20)" d="M20 2v4"/></g><circle cx="20" cy="20" r="11.5" fill="#ff9138"/><g fill="#492313"><circle cx="16.5" cy="18" r="1.4"/><circle cx="23.5" cy="18" r="1.4"/></g><path d="M16.8 22q3.2 4 6.4 0" fill="none" stroke="#492313" stroke-linecap="round" stroke-width="1.6"/></svg> AURORA SUN</a>
+ <details><summary>Chapters</summary><nav><a href="#cover">SWAY</a><a href="#contribution">My contribution & business rationale</a><a href="#leaf-2"><span>01</span>Context</a><a href="#leaf-3"><span>02</span>Observations</a><a href="#leaf-4"><span>03</span>Design choices</a><a href="#leaf-5"><span>04</span>Experience</a><a href="#leaf-6"><span>05</span>Reflection</a><a href="#shelf">All projects</a></nav></details>
+ <a href="#shelf" class="catalog">All work</a><a href="about.html" class="about">About</a>
+ <a id="lang" href="case-sway-zh.html">中文</a></div><div class="progress"></div></header>
+ <main><section id="cover">
+ <div class="intro"><a class="location" href="index.html?intro=0&amp;room=sway">APT. SUN <span> / </span> Living room · Turntable ↗</a>
+ <h1>SWAY</h1><p>Your palm takes the place of a dial. Sweep to filter, lift to bend the pitch and push forward for a drum hit.</p><dl><div><dt>Platform</dt><dd>Browser instrument · Camera gestures</dd></div><div><dt>My role</dt><dd>Gesture mapping, visual feedback and code</dd></div><div><dt>Scope</dt><dd>Solo project · Playable web instrument</dd></div></dl>
+ <div class="actions"><a class="primary" href="#leaf-2">Read case study ↓</a><a class="out" href="https://aurorasun1008.github.io/SWAY/">Try it live <span aria-hidden="true">↗</span></a></div></div>
+ <div id="case-stage" class="stage "><div class="apt-view"><img src="assets/apartment-rooms/sway.jpg" alt="" fetchpriority="high"></div><div class="apt-work"><video style="aspect-ratio:auto 960 / 540" controls playsinline muted preload="none" poster="./assets/sway/ribbon.jpg" src="./assets/sway/prism.mp4" aria-label="Prism Rush, a 30-second preview of the SWAY visualizer with instrumental music"></video></div><div class="apt-tools"><button id="room-toggle" aria-controls="case-stage" aria-pressed="false" data-alt="Show room">View screens</button><a class="visit" href="index.html?intro=0&amp;room=sway">Enter room ↗</a></div></div></section>
+ <div class="route"><a href="#leaf-2"><span>01</span>Context</a><a href="#leaf-3"><span>02</span>Observations</a><a href="#leaf-4"><span>03</span>Design choices</a><a href="#leaf-5"><span>04</span>Experience</a><a href="#leaf-6"><span>05</span>Reflection</a></div>
+ <section class="spread" id="leaf-2" data-part="0">
+   <div class="words">
+    <div class="kicker"><span>01</span>Context</div>
+    <h2>A finger moves the whole hand</h2>
+    <p>My first 14 controls missed small movements or fired by accident on phones. I grouped them into four gestures. Sweep filters, height bends pitch, a push hits a drum and two hands control echo or reverb.</p>
 
-    <header class="site-header">
-      <a class="header-back-link" href="./playground.html#sway">Back</a>
-      <a class="brand" href="./index.html">aurora sun</a>
-      <nav class="page-nav" aria-label="Main navigation">
-        <a href="./index.html">home</a>
-        <a href="./work.html">work</a>
-        <a href="./playground.html" aria-current="page">my desk</a>
-        <a href="./about.html">about</a>
-      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="overview sway-title gestures gestures-title testing testing-title visuals visuals-title library library-title sway-live reflection reflection-title">
-    <a href="./case-sway.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
-    <a href="./case-sway-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
-  </span></nav>
-    </header>
+    <div class="links"><a class="out" href="study-sway.html?leaf=2#gestures">Hear all four gestures <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
 
-    <nav class="case-rail" aria-label="SWAY sections">
-      <a href="#overview" data-case-link="overview" data-label="Overview" aria-label="Overview"><span></span></a>
-      <a href="#gestures" data-case-link="gestures" data-label="Gestures" aria-label="Gestures"><span></span></a>
-      <a href="#testing" data-case-link="testing" data-label="Testing" aria-label="Testing"><span></span></a>
-      <a href="#visuals" data-case-link="visuals" data-label="Visuals" aria-label="Visuals"><span></span></a>
-      <a href="#library" data-case-link="library" data-label="Studio" aria-label="Studio"><span></span></a>
-      <a href="#reflection" data-case-link="reflection" data-label="Reflection" aria-label="Reflection"><span></span></a>
-    </nav>
+   <figure id="item-0-0" ><div class="plate"><a class="enlarge" href="./assets/sway/hand.webp" aria-label="Enlarge · Hand study"><img style="aspect-ratio:auto 432 / 432" loading="lazy" src="./assets/sway/hand.webp" alt="Hand study"></a></div><figcaption><b>FIG. 01</b> Hand study</figcaption></figure>
+   </div><div class="case-value" id="contribution"><div><h3>Making a first session playable</h3><p>I designed the gesture mapping and visuals, built the browser prototype and isolated missed and repeated hits with repeatable simulations.</p></div><div><h3>Business rationale</h3><p>Camera permission can interrupt a first session. Playable pads let visitors hear the instrument before deciding whether to enable gestures.</p></div><div><h3>How I’d measure value</h3><p>I’d compare time to a first beat by device and input method, then measure missed gestures on real phones separately.</p></div></div></section>
+<section class="spread" id="leaf-3" data-part="1">
+   <div class="words">
+    <div class="kicker"><span>02</span>Observations</div>
+    <h2>One push, one hit</h2>
+    <p>I tracked palm width and length, allowed brief gaps and waited for the hand to pull back. Replaying 400 simulated pushes raised single hits on the intended side from 371 to 395. All five remaining misses involved dropped frames.</p>
 
-    <main class="sway-story">
-      <section class="sw-overview" id="overview" data-case-section="overview" aria-labelledby="sway-title">
-        <div class="sw-intro">
-          <p class="sw-label">My Desk / Gesture DJ / 2026</p>
-          <h1 id="sway-title">SWAY</h1>
-          <p>What if moving to a song could change how it sounds? I built a browser instrument that lets you shape the sound and the light with your hands.</p>
-          <div class="sw-actions">
-            <a class="sw-action" href="#library">Try SWAY</a>
-            <a class="sw-text" href="#gestures">Hear the gestures</a>
-          </div>
-        </div>
-        <figure class="sw-film">
-          <video controls loop playsinline muted preload="metadata" width="960" height="540" poster="./assets/sway/ribbon.jpg" src="./assets/sway/prism.mp4" aria-label="Prism Rush, a 30-second preview of the SWAY visualizer with instrumental music"></video>
-          <figcaption>Prism Rush · The music drives the first 23 seconds. A pinch closes the scene into a field of color, then lets it expand again.</figcaption>
-        </figure>
-        <dl class="sw-credits">
-          <div><dt>My role</dt><dd>Solo designer &amp; developer</dd></div>
-          <div><dt>Platform</dt><dd>Desktop &amp; mobile web</dd></div>
-          <div><dt>Built with</dt><dd>MediaPipe, Web Audio, Three.js</dd></div>
-          <div><dt>AI coding partner</dt><dd>Codex</dd></div>
-        </dl>
-      </section>
+    <div class="links"><a class="out" href="study-sway.html?leaf=3#testing">View project notes <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
 
-      <section class="sw-section" id="gestures" data-case-section="gestures" aria-labelledby="gestures-title">
-        <div class="sw-split">
-          <div><p class="sw-label">Interaction design</p>
-          <h2 id="gestures-title">I stopped asking people to hold still.</h2></div>
-          <div class="sw-copy">
-            <p>My first version had 14 controls. People trying it on their phones told me their gestures often went unnoticed. I noticed that lifting a finger also moved the palm. SWAY could miss that gesture or fire an effect while the hand was still on its way.</p>
-            <p>I rebuilt Flow around four movements with two outcomes each. A small lift bends the pitch a little. A bigger lift takes it up to four semitones. When the hand rests, the song settles back.</p>
-          </div>
-        </div>
-        <div class="sw-sampler" role="group" aria-label="Gesture audio examples">
-          <p>Tap a hand to listen. Each clip plays the original bar first, then both effects.</p>
-          <div class="sw-moves">
-            <button class="sw-move sw-filter" type="button" data-sample="filter" aria-pressed="false">
-              <span class="sw-demo" aria-hidden="true">
-                <svg viewBox="0 0 220 150">
+   <figure id="item-1-0" ><div class="plate"><div class="scores"><div>Earlier<strong>371 / 400</strong><meter max="400" value="371"></meter></div><div>Revised<strong>395 / 400</strong><meter max="400" value="395"></meter></div></div></div><figcaption><b>FIG. 02</b> Simulated commands only</figcaption></figure>
+   </div></section>
+<section class="spread" id="leaf-4" data-part="2">
+   <div class="words">
+    <div class="kicker"><span>03</span>Design choices</div>
+    <h2>The song changed. The outline didn’t.</h2>
+    <p>I lined up frames at the same instant. More particles just made the sphere brighter. Mapping 16 frequency bands to shape let the outline stretch and twist with the music.</p>
 
-                  <path class="motionArrow" d="M20 75h180M31 65 20 75l11 10m158-20 11 10-11 10"/>
-                </svg>
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-              </span>
-              <span class="sw-move-title"><i aria-hidden="true"></i>Sweep</span>
-              <span class="sw-map"><span>Left</span><b>Cut highs</b></span>
-              <span class="sw-map"><span>Right</span><b>Cut bass</b></span>
-            </button>
-            <button class="sw-move sw-pitch" type="button" data-sample="pitch" aria-pressed="false">
-              <span class="sw-demo" aria-hidden="true">
-                <svg viewBox="0 0 220 150">
+    <div class="links"><a class="out" href="study-sway.html?leaf=4#visuals">View project notes <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
+   <div class="steps" role="group" aria-label="Select view"><button aria-pressed="true" aria-controls="item-2-0">Earlier</button><button aria-pressed="false" aria-controls="item-2-1">Revised</button></div>
+   <figure id="item-2-0" ><div class="plate"><a class="enlarge" href="./assets/sway/baseline-02.webp" aria-label="Enlarge · Earlier particle cloud in Prism Rush"><img style="aspect-ratio:auto 768 / 432" loading="lazy" src="./assets/sway/baseline-02.webp" alt="Earlier particle cloud in Prism Rush"></a></div><figcaption><b>FIG. 03 / 01</b> Earlier</figcaption></figure><figure id="item-2-1" hidden><div class="plate"><a class="enlarge" href="./assets/sway/final-02.webp" aria-label="Enlarge · Revised particle choreography in Prism Rush"><img style="aspect-ratio:auto 768 / 432" loading="lazy" src="./assets/sway/final-02.webp" alt="Revised particle choreography in Prism Rush"></a></div><figcaption><b>FIG. 03 / 02</b> Revised</figcaption></figure>
+   </div></section>
+<section class="spread" id="leaf-5" data-part="3">
+   <div class="words">
+    <div class="kicker"><span>04</span>Experience</div>
+    <h2>Your turn at the decks</h2>
+    <p>Open the mixer, choose a record or import audio and trim a passage. Start on the pads. Allow camera access when you want to try gestures.</p>
 
-                  <path class="motionArrow" d="M175 24v102m-10-91 10-11 10 11m-20 80 10 11 10-11"/>
-                </svg>
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-              </span>
-              <span class="sw-move-title"><i aria-hidden="true"></i>Lift &amp; lower</span>
-              <span class="sw-map"><span>Up</span><b>Higher</b></span>
-              <span class="sw-map"><span>Down</span><b>Lower</b></span>
-            </button>
-            <button class="sw-move sw-drums" type="button" data-sample="drums" aria-pressed="false">
-              <span class="sw-demo" aria-hidden="true">
-                <svg viewBox="0 0 220 150">
-                  <path d="M110 18v114" stroke-width="1.3" opacity=".48" stroke-dasharray="3 6"/>
+    <div class="links"><a class="out" href="study-sway.html?leaf=5#library">Try the pads <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
 
-                  <g class="motionArrow"><path d="M41 49 22 30m0 13V30h13m144 19 19-19m0 13V30h-13M41 101l-19 19m0-13v13h13m144-19 19 19m0-13v13h-13"/></g>
-                </svg>
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-              </span>
-              <span class="sw-move-title"><i aria-hidden="true"></i>Push forward</span>
-              <span class="sw-map"><span>Left side</span><b>Kick</b></span>
-              <span class="sw-map"><span>Right side</span><b>Snare</b></span>
-            </button>
-            <button class="sw-move sw-space" type="button" data-sample="space" aria-pressed="false">
-              <span class="sw-demo" aria-hidden="true">
-                <svg viewBox="0 0 220 150">
+   <figure id="item-3-0" ><div class="plate"><video style="aspect-ratio:auto 960 / 540" controls playsinline muted preload="none" poster="./assets/sway/ribbon.jpg" src="./assets/sway/prism.mp4" aria-label="Prism Rush, a 30-second preview of the SWAY visualizer with instrumental music"></video></div><figcaption><b>FIG. 04</b> Visual preview</figcaption></figure>
+   </div></section>
+<section class="spread" id="leaf-6" data-part="4">
+   <div class="words">
+    <div class="kicker"><span>05</span>Reflection</div>
+    <h2>Could you hear it with the screen off?</h2>
+    <p>I used MediaPipe to track hands and Codex to prototype the mappings. I chose each gesture’s range. Next I would hide the visuals and ask players which changes they could hear.</p>
+    <aside><strong>Next check</strong><p>Record missed and double hits with a real camera, then compare them with the simulation under low light and partial occlusion.</p></aside>
+    <div class="links"><a class="out" href="study-sway.html?leaf=6#reflection">View project notes <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
 
-                  <path class="motionArrow" d="M29 124h162M40 115l-11 9 11 9m140-18 11 9-11 9"/>
-                </svg>
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-              </span>
-              <span class="sw-move-title"><i aria-hidden="true"></i>Two hands</span>
-              <span class="sw-map"><span>Apart</span><b>Echo</b></span>
-              <span class="sw-map"><span>Together</span><b>Reverb</b></span>
-            </button>
-          </div>
-          <audio preload="none"></audio>
-          <span role="status" class="sw-feedback"></span>
-        </div>
-      </section>
-
-      <section class="sw-section" id="testing" data-case-section="testing" aria-labelledby="testing-title">
-        <div class="sw-split sw-test">
-          <div class="sw-copy">
-            <p class="sw-label">Testing on simulated inputs</p>
-          <h2 id="testing-title">One push, one drum hit.</h2>
-            <p>A forward push was especially easy to miss on mobile. I used the change in both palm width and length to recognize a push, allowed brief gaps in tracking, and waited for the hand to pull back before the next hit.</p>
-            <p>I replayed the same 400 simulated pushes through both versions. A pass meant exactly one drum command on the intended side. All five remaining misses came from sequences with missing frames.</p>
-          </div>
-          <figure class="sw-results">
-            <div class="sw-charts">
-              <div><span class="sw-label">Earlier controls</span><strong>371 <small>/ 400</small></strong><div class="sw-plot" aria-hidden="true" data-scores="1110111101111111111111111111111111110110111111111111111111111110111111111011111111101111111111111111111111111111111101111110111111111111111111101111111111111111111011111111111101101111111111111111111011111111011111111111111011110111111111111110111111111111111011101111011111110110111011111111111111111111111111111111111111111111111111111110111011111111111111101111111111111111111111101111111111111110"></div></div>
-              <div><span class="sw-label">Revised Flow</span><strong>395 <small>/ 400</small></strong><div class="sw-plot" aria-hidden="true" data-scores="1111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111"></div></div>
-            </div>
-            <div class="sw-key"><span>Single hit</span><span>Miss</span></div>
-            <figcaption>Each dot is one simulated push. This measures mixer commands only. It doesn’t measure camera accuracy or speaker latency.</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="sw-section" id="visuals" data-case-section="visuals" aria-labelledby="visuals-title">
-        <div class="sw-split">
-          <div><p class="sw-label">Visual iteration</p>
-          <h2 id="visuals-title">The song changed. The shape barely did.</h2></div>
-          <div class="sw-copy">
-            <p>When I lined up frames from Prism Rush, the particles were moving, but the outline stayed round. Adding more sparks made the same shape brighter.</p>
-            <p>I changed how the visuals respond to 16 frequency bands. Now a shift in the music can pull the same particles into a ribbon, a vortex, petals or a rolling sea. Pinching turns the scene into a ripple of color. Opening the fingers sends it back out.</p>
-          </div>
-        </div>
-        <figure class="sw-compare">
-          <div class="sw-pair">
-            <div><div class="sw-label">Before</div><img src="./assets/sway/baseline-02.webp" alt="Earlier particle cloud in Prism Rush" width="768" height="432" loading="lazy"></div>
-            <div><div class="sw-label">After</div><img src="./assets/sway/final-02.webp" alt="Revised particle choreography in Prism Rush" width="768" height="432" loading="lazy"></div>
-          </div>
-          <figcaption>
-            <span>Compare the same moment in Prism Rush</span>
-            <span role="group" aria-label="Choose a moment in seconds">
-              <button type="button" data-take="01" aria-pressed="false">3.85s</button>
-              <button type="button" data-take="02" aria-pressed="true">6.75s</button>
-              <button type="button" data-take="03" aria-pressed="false">9.43s</button>
-              <button type="button" data-take="06" aria-pressed="false">20.38s</button>
-            </span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="sw-section sw-library" aria-labelledby="library-title" data-case-section="library" id="library">
-        <div class="sw-split">
-          <div><p class="sw-label">Live studio</p>
-          <h2 id="library-title">Mix a track.</h2></div>
-          <div class="sw-copy"><p>Flip through the records or import a song. Trim it in the editor, then try the pads or use your hands to shape the sound.</p></div>
-        </div>
-        <div class="sw-live-box">
-          <div class="sw-live-tools">
-            <button type="button" data-live="camera" aria-pressed="false" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></svg>
-              <span>Enable camera</span>
-            </button>
-            <button type="button" data-live="edit" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>
-              <span>Edit audio</span>
-            </button>
-            <button type="button" data-live="expand" aria-label="Expand studio" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></svg>
-            </button>
-          </div>
-          <iframe id="sway-live" src="./assets/sway/live/#library" loading="lazy" title="Interactive SWAY studio" allow="camera 'self'; fullscreen 'self'"></iframe>
-          <div class="sw-live-note">
-            <span role="status">Camera and audio stay on this device.</span>
-            <a href="https://aurorasun1008.github.io/SWAY/" target="_blank" rel="noopener noreferrer">Open SWAY ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="sw-section" id="reflection" data-case-section="reflection" aria-labelledby="reflection-title">
-        <div class="sw-split">
-          <div><p class="sw-label">Working with AI</p>
-          <h2 id="reflection-title">Could I hear it with my eyes closed?</h2></div>
-          <div class="sw-copy">
-            <p>MediaPipe tracks hand landmarks. I used Codex to prototype how that data could drive the sound and to replay the same movements across versions. I chose which gestures to keep and how far each one should bend the mix.</p>
-            <p>A bright burst could make a subtle filter feel dramatic. My next phone test would hide the visuals and ask players to tell me what changed by ear, especially when the camera loses a few frames.</p>
-            <div class="sw-actions">
-              <a class="sw-action" href="https://aurorasun1008.github.io/SWAY/" target="_blank" rel="noopener noreferrer">Try SWAY</a>
-              <a class="sw-text" href="./playground.html#sway">Back to My Desk</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <script src="./script.js"></script>
-    <script src="./sway-project.js"></script>
-    <script src="./sway-live.js"></script>
-  </body>
-</html>
+   <figure id="item-4-0" ><div class="plate"><a class="enlarge" href="./assets/sway/final-02.webp" aria-label="Enlarge · Revised particle choreography in Prism Rush"><img style="aspect-ratio:auto 768 / 432" loading="lazy" src="./assets/sway/final-02.webp" alt="Revised particle choreography in Prism Rush"></a></div><figcaption><b>FIG. 05</b> Visual feedback</figcaption></figure>
+   </div></section></main>
+ <footer id="shelf"><a class="next" href="case-fleura.html"><span>Next project</span><strong>Fleura ↗</strong></a>
+ <h2>All projects</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="Apartment floor plan"><a href="case-plantpal.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" ><i></i></a><a href="case-skillswap.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" aria-current="page"><i></i></a><a href="case-fleura.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" ><i></i></a><a href="case-cafe.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="Sun Café" ><i></i></a><a href="case-museo.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="MuseoVivo" ><i></i></a><a href="case-parfums.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index.html?intro=0">↖ Back to floor plan</a></div><div class="shelves"><div><h3>Everyday products</h3><a href="case-plantpal.html">PlantPal <span aria-hidden="true">↗</span></a><a href="case-skillswap.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>Services & systems</h3><a href="case-kohler.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>Interactive experiments</h3><a aria-current="page" href="case-sway.html">SWAY <span aria-hidden="true">●</span></a><a href="case-fleura.html">Fleura <span aria-hidden="true">↗</span></a><a href="case-cafe.html">Sun Café <span aria-hidden="true">↗</span></a><a href="case-museo.html">MuseoVivo <span aria-hidden="true">↗</span></a><a href="case-parfums.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
+ <div class="end"><a href="index.html?intro=0">↖ APT. SUN</a><a href="mailto:qiuqisun@gmail.com">Email</a><a href="https://www.linkedin.com/in/qiuqisun1008">LinkedIn</a><a href="#cover">↑ Top</a></div></footer>
+ <dialog aria-label="Image viewer"><button aria-label="Close">×</button><div class="viewer"><button class="zoom" aria-label="Toggle zoom" aria-pressed="false"><img alt=""></button></div><a class="original" target="_blank" rel="noopener">Open original ↗</a></dialog>
+ </body></html>

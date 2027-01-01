@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>画外 · Museo Vivo | Aurora Sun</title>
 <meta name="description" content="我设计了一座双语线上美术馆，让第一次看展的人跟着艺术家的分歧，找到自己愿意多看一眼的细节。">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="assets/voyage/home.webp">
 <link rel="alternate" hreflang="zh-CN" href="case-museo-zh.html">
 <link rel="alternate" hreflang="en" href="case-museo.html">
 <link rel="stylesheet" href="apartment/museo-title.css?v=1">
 <link rel="stylesheet" href="assets/fonts/figtree/font.css">
-<link rel="stylesheet" href="museo-story.css?v=18">
+<link rel="stylesheet" href="museo-story.css?v=20">
 <link rel="stylesheet" href="museo-system.css?v=1">
 <script>
 try{
@@ -25,15 +25,23 @@ try{
 </script>
 <link rel="stylesheet" href="museo-moments.css?v=3">
 <link rel="stylesheet" href="museo-hands.css?v=1">
-<script src="museo-story.js?v=17" defer></script>
-<script src="museo-moments.js?v=3" defer></script>
+<link rel="stylesheet" href="apartment/masthead.css?v=73">
+<link rel="stylesheet" href="museo-edition.css?v=2">
+<script src="museo-story.js?v=19" defer></script>
+<script src="museo-moments.js?v=4" defer></script>
 <script src="museo-hands.js?v=1" defer></script>
-</head>
+<link rel="stylesheet" href="case-shelf.css?v=56"><script defer src="case-rooms.js?v=18"></script>
+<link rel="stylesheet" href="./apartment/elevator.css?v=75"><script src="./apartment/elevator.js?v=75"></script></head>
 <body>
-<header class="mast">
- <a class="brand" href="index-zh.html">AURORA SUN</a>
- <a class="room" href="work-zh.html#museo">↖ &nbsp; 全部作品</a>
- <nav><a href="work-zh.html#museo">全部作品</a><a href="about-zh.html">关于我</a><a id="lang" href="case-museo.html">EN</a></nav>
+<header>
+ <a id="logo" href="index-zh.html?intro=0"><small>PRODUCT &amp; INTERACTION DESIGNER</small>AURORA SUN</a>
+ <nav aria-label="公寓导航">
+  <a id="home" href="index-zh.html?intro=0">首页</a>
+  <a id="index" aria-current="location" href="index-zh.html?intro=0#projects">作品</a>
+  <a href="about-zh.html">关于</a>
+  <a href="mailto:qiuqisun@gmail.com">联系</a>
+  <a id="lang" hreflang="en" href="case-museo.html">中 / EN</a>
+ </nav>
 </header>
 <main>
  <section id="cover" aria-labelledby="title">
@@ -41,11 +49,31 @@ try{
    <div class="opening">
     <p class="folio"><span><b>01</b>项目概览</span><small lang="en">Project Overview</small></p>
     <h1 class="mv-title" id="title">画外 <i lang="en">Museo Vivo</i></h1>
-    <p class="pitch">第一次看展，不知道该问什么？我让两位 AI 艺术家先聊起画里的一个细节。观众可以放大画面，自己判断谁说得更有道理。</p>
-    <div class="actions"><a href="#leaf-2">看设计过程 ↓</a><a class="out" href="https://aurorasun1008.github.io/MuseoVivo/" target="_blank" rel="noopener noreferrer">体验上线作品 ↗</a></div>
+    <h2>站在一幅画前，第一眼看哪里？</h2>
+    <p class="pitch"><span>我设计了一座美术馆，让两位 AI 艺术家陪你看展。</span><span>听他们聊同一处细节，放大看看，你更认同谁？</span></p>
+    <div class="actions"><a class="out" href="https://aurorasun1008.github.io/MuseoVivo/" target="_blank" rel="noopener noreferrer">体验画外 ↗</a><a href="#leaf-2">看设计过程</a></div>
+    <p class="credits">产品与交互设计 · 视觉设计 · AI 对话设计 · 前端开发</p>
    </div>
-   <dl class="fields"><div><dt>目标用户</dt><dd>第一次看展、想学会独立欣赏作品的观众</dd></div><div><dt>我的职责</dt><dd>产品与交互设计、视觉设计、艺术资料整理、AI 对话设计与前端开发</dd></div><div><dt>交付成果</dt><dd>已上线的中英文网站，适配电脑与手机</dd></div></dl>
+   <div class="companions" data-switch data-active="0">
+    <p id="choose-guide">点选同行者，看看他们如何观察珍珠</p>
+    <div class="guides" role="group" aria-labelledby="choose-guide">
+     <button type="button" data-index="0" data-study="2" aria-pressed="true" aria-controls="guide-sample">
+      <img src="assets/apartment-cases/mv-cast-vangogh.png" width="288" height="480" alt=""><span>梵高</span>
+     </button><button type="button" data-index="1" data-study="0" aria-pressed="false" aria-controls="guide-sample">
+      <img src="assets/apartment-cases/mv-cast-kusama.png" width="288" height="480" alt=""><span>草间弥生</span>
+     </button><button type="button" data-index="2" data-study="1" aria-pressed="false" aria-controls="guide-sample">
+      <img src="assets/apartment-cases/mv-cast-monet.png" width="288" height="480" alt=""><span>莫奈</span>
+     </button><button type="button" data-index="3" data-study="3" aria-pressed="false" aria-controls="guide-sample">
+      <img src="assets/apartment-cases/mv-cast-mondrian.png" width="288" height="480" alt=""><span>蒙德里安</span>
+     </button>
+    </div>
+    <div id="guide-sample" aria-live="polite" aria-atomic="true">
+     <p data-panel><span class="sr-artist">梵高 · </span>从珍珠往下看，衣领也在发光。遮住衣领，珍珠还会这么亮吗？</p><p data-panel hidden><span class="sr-artist">草间弥生 · </span>上面一个亮点，下面一弯弧光。少了下面那一笔，你还会看见一个圆吗？</p><p data-panel hidden><span class="sr-artist">莫奈 · </span>眯起眼睛，沿着耳垂往下看。耳环的挂钩在哪儿消失在阴影里了？</p><p data-panel hidden><span class="sr-artist">蒙德里安 · </span>这颗珍珠看起来有多大？拿它当尺子，量一量少女的嘴唇有多宽。</p>
+    </div>
+    <a class="try-pearl" href="#pearl-study">去《戴珍珠耳环的少女》里试一试 ↓</a>
+   </div>
   </div>
+  <dl class="fields"><div><dt>目标用户</dt><dd>第一次看展、想学会独立欣赏作品的观众</dd></div><div><dt>我的职责</dt><dd>产品与交互设计、视觉设计、艺术资料整理、AI 对话设计与前端开发</dd></div><div><dt>交付成果</dt><dd>已上线的中英文网站，适配电脑与手机</dd></div></dl>
   <div class="figures"><a href="#leaf-2"><strong>1,484</strong><span>幅馆藏图像参与取色 ↘</span></a><a href="#archive"><strong>129</strong><span>条艺术家研究来源 ↘</span></a><a href="#archive"><strong>112</strong><span>个艺术家鉴赏角度 ↘</span></a><a href="#checks"><strong>4,946</strong><span>段中英文配音 ↘</span></a></div>
  </section>
  <div class="contents-slot"><nav class="contents" aria-label="案例目录">
@@ -56,7 +84,7 @@ try{
   </details>
   <a class="step-back" aria-label="上一章" href="#cover">←</a>
   <a class="step-next" aria-label="下一章" href="#leaf-2">→</a>
-  <a class="return" href="work-zh.html#museo">↖ 全部作品</a>
+  <a class="return" href="index-zh.html?intro=0&amp;room=museo">↖ 回到客厅</a>
  </nav></div>
  <section id="leaf-2" class="chapter start">
   <div class="spread">
@@ -320,6 +348,7 @@ try{
  </section>
  <section class="chapter art" id="visual">
   <div class="lead"><div><p class="folio"><span><b>06</b>视觉方向</span><small lang="en">Art Direction</small></p><h2>为什么把棋盘格织进古典油画？</h2></div><p>馆藏从欧洲古典绘画延伸到现代主义和后现代主义。只用一幅油画开场，很容易让人以为这里只有古典画。我把几何色块和印刷拼贴放进古典风景，让观众在读目录前就看见这段跨度。</p></div>
+  <div class="study-track">
   <div class="study" data-switch data-active="0">
    <figure class="layer-plate">
   <div class="art-board" role="img" aria-label="指尖和画笔指向中央的标题，逐层叠上圆盘、网点与棋盘格。">
@@ -361,6 +390,7 @@ try{
     <p data-panel hidden>到了「近看」，观众要判断珍珠的轮廓究竟画了几笔。我撤掉拼贴与想象分镜，把对白放回说话者身边。放大、取色和 AI 解说共用同一份馆藏图像，观众可以直接核对每句话。</p>
    </div>
 
+  </div>
   </div>
   <div class="cast-study" id="characters">
    <div>
@@ -638,7 +668,7 @@ try{
   <div class="ai-intro">
    <h3>同一颗珍珠，四次重看</h3><p>我固定画作、局部和两位说话者，连续检查四轮 AI 对话。每一轮我只追问两件事。第二个人接住了哪句话？观众现在能回到画上验证什么？</p>
   </div>
-  <div class="duet" data-switch data-active="0">
+  <div class="duet" id="pearl-study" data-switch data-active="0">
    <div id="leaf-4">
   <label class="pearl"><input type="checkbox">
    <span class="crop"><span class="sheet">
@@ -757,4 +787,7 @@ try{
   </div>
  </section>
 </main>
-<footer style="padding-top:36px"><a href="work-zh.html#museo">← 全部作品</a></footer></body></html>
+<footer id="shelf"><a class="next" href="case-parfums-zh.html"><span>下一个作品</span><strong>Parfums ↗</strong></a>
+ <h2>全部作品</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="公寓户型图"><a href="case-plantpal-zh.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" ><i></i></a><a href="case-skillswap-zh.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift-zh.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler-zh.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect-zh.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton-zh.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway-zh.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" ><i></i></a><a href="case-fleura-zh.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" ><i></i></a><a href="case-cafe-zh.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="Sun Café" ><i></i></a><a href="case-museo-zh.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="Museo Vivo" aria-current="page"><i></i></a><a href="case-parfums-zh.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index-zh.html?intro=0">↖ 回到户型图</a></div><div class="shelves"><div><h3>日常产品</h3><a href="case-plantpal-zh.html">PlantPal <span aria-hidden="true">↗</span></a><a href="case-skillswap-zh.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift-zh.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>服务与系统</h3><a href="case-kohler-zh.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect-zh.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton-zh.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>互动实验</h3><a href="case-sway-zh.html">SWAY <span aria-hidden="true">↗</span></a><a href="case-fleura-zh.html">Fleura <span aria-hidden="true">↗</span></a><a href="case-cafe-zh.html">Sun Café <span aria-hidden="true">↗</span></a><a aria-current="page" href="case-museo-zh.html">Museo Vivo <span aria-hidden="true">●</span></a><a href="case-parfums-zh.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
+ <div class="end"><a href="index-zh.html?intro=0">↖ APT. SUN</a><a href="mailto:qiuqisun@gmail.com">Email</a><a href="https://www.linkedin.com/in/qiuqisun1008">LinkedIn</a><a href="#cover">↑ 顶部</a></div></footer>
+</body></html>

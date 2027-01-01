@@ -1,886 +1,245 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>PlantPal｜Aurora Sun</title>
-    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./related-projects.css" />
-  <link rel="alternate" hreflang="en" href="./case-plantpal.html" />
-    <link rel="alternate" hreflang="zh-CN" href="./case-plantpal-zh.html" />
-    <link rel="stylesheet" href="./portfolio-language.css" />
-    <script src="./portfolio-language.js" defer></script>
-  </head>
-  <body class="content-page case-page plantpal-case">
-    <div class="grain" aria-hidden="true"></div>
+<html class="reading" data-theme="plantpal" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PlantPal · 孙秋祺</title>
+<link rel="icon" href="assets/sun-icon.svg">
+<link rel="stylesheet" href="assets/fonts/figtree/font.css">
+<link rel="stylesheet" href="apartment/elevator.css?v=75">
+<link rel="stylesheet" href="plantpal-case.css?v=75">
+<script defer src="plantpal-case.js?v=75"></script>
+<script defer data-sound-control src="apartment/elevator.js?v=75"></script>
+<link rel="stylesheet" href="case-shelf.css?v=56"><script defer src="case-rooms.js?v=18"></script><link rel="stylesheet" href="plantpal-expo.css?v=75"><script type="module" src="plantpal-expo.js?v=75"></script><link rel="stylesheet" href="plantpal-intro.css?v=75">
+<link rel="stylesheet" href="plantpal-tour.css?v=75">
+<link rel="stylesheet" href="plantpal-proof.css?v=75">
+<link rel="stylesheet" href="plantpal-map.css?v=75">
+<link rel="stylesheet" href="plantpal-research.css?v=75">
+<link rel="stylesheet" href="plantpal-layout.css?v=75">
+<link rel="stylesheet" href="apartment/masthead.css?v=73">
+</head>
+<body>
+<header>
+ <a id="logo" href="./index-zh.html?intro=0"><small>PRODUCT &amp; INTERACTION DESIGNER</small>AURORA SUN</a>
+<nav aria-label="公寓导航"><a id="home" href="./index-zh.html?intro=0">首页</a><a id="index" aria-current="location" href="./index-zh.html?intro=0#projects">作品</a><a href="./about-zh.html">关于</a><a href="mailto:qiuqisun@gmail.com">联系</a><a id="lang" href="case-plantpal.html" hreflang="en">中 / EN</a></nav>
+</header>
+<button id="section-toggle" type="button" aria-label="项目章节" aria-haspopup="dialog" aria-controls="section-menu" hidden><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 4h2m2 0h12M1 9h2m2 0h12M1 14h2m2 0h12"/></svg></button>
+<nav id="section-rail" aria-label="项目章节">
+ <a href="#overview">项目概览</a>
+ <a href="#product">核心功能</a>
+ <a href="#tour">产品演示</a>
+ <a href="#research">用户研究</a>
+ <a href="#observations">设计手记</a>
+ <a href="#decisions">屏幕适配</a>
+ <a href="#iteration">首页迭代</a>
+ <a href="#details">交互细节</a>
+ <a href="#connections">功能地图</a>
+ <a href="#impact">项目交付</a>
+</nav>
+<dialog id="section-menu" aria-label="项目章节"><button type="button" aria-label="关闭">×</button></dialog>
+<main>
+<section id="overview">
+<div class="cover">
+<h1>Plant<em>Pal</em></h1>
+<div class="lead">
+<small><i></i> SCAD MVP LAB　 /　 产品设计</small>
 
-    <header class="site-header">
-      <a class="header-back-link" href="./work-zh.html#plantpal" data-cursor="回到工作岗位">返回</a>
-      <a class="brand" href="./index-zh.html">aurora sun</a>
-      <nav class="page-nav" aria-label="主导航">
-        <a href="./index-zh.html">首页</a>
-        <a href="./work-zh.html" aria-current="page">作品</a>
-        <a href="./playground-zh.html">我的桌面</a>
-        <a href="./about-zh.html">关于</a>
-      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="overview problem research design impact related-projects-title">
-    <a href="./case-plantpal.html" lang="en" hreflang="en" aria-label="English">EN</a>
-    <a href="./case-plantpal-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
-  </span></nav>
-    </header>
-
-    <nav class="case-rail" aria-label="PlantPal 案例导航">
-      <a class="active" href="#overview" data-case-link="overview" data-cursor="项目概览" data-label="项目概览" aria-label="项目概览"><span></span></a>
-      <a href="#problem" data-case-link="problem" data-cursor="问题" data-label="问题" aria-label="问题"><span></span></a>
-      <a href="#research" data-case-link="research" data-cursor="研究" data-label="研究" aria-label="研究"><span></span></a>
-      <a href="#design" data-case-link="design" data-cursor="设计" data-label="设计" aria-label="设计"><span></span></a>
-      <a href="#impact" data-case-link="impact" data-cursor="成果" data-label="成果" aria-label="成果"><span></span></a>
-    </nav>
-
-    <main class="case-shell plantpal-shell">
-      <section id="overview" class="case-section case-hero plantpal-cover" data-case-section="overview">
-        <a class="back-link" href="./work-zh.html#plantpal" data-cursor="回到工作岗位">返回</a>
-        <div class="plantpal-cover-copy">
-          <p class="kicker">AI 产品设计 · 用户研究 · 交互设计</p>
-          <h1><span class="case-project-name plantpal-project-name">PlantPal</span> 用 AI 串起原本分散的植物养护步骤。</h1>
-          <p class="case-lead">
-            一款已上线的移动端网页应用，提供 <strong>AI 植物识别</strong>、可保存的浇水提醒和私人照片日记，无需注册。
-          </p>
+<p>哪一盆该浇水了？<br>拍照识别植物，记录每次养护。</p>
+<div class="actions"><a class="cta" href="https://grounded-stack-321448.framer.app/" target="_blank" rel="noopener">体验 PlantPal　↗</a><a href="#tour">产品演示　↓</a></div>
+</div>
+<a class="phone hero" href="#tour"><img src="assets/plantpal-current/garden.png" alt="查看花园演示"></a>
+</div>
+<div id="contribution">
+<div><small>我的角色</small>独立产品设计师</div>
+<div><small>项目周期</small>8 周</div>
+<div><small>产品平台</small>移动端网页</div>
+<div><small>设计与开发</small>Figma · Framer · Supabase · OpenAI</div>
+</div>
+</section>
+<div class="paper-source"><div id="paper-content">
+<div class="story" id="product-story">
+ <section id="product" class="product-index">
+  <img class="section-mark" alt="" width="60" height="60" src="assets/sun-icon.svg">
+  <h2>核心功能</h2>
+  <p>从第一张照片开始，认出一盆植物，记住它的浇水时间，再把每一次变化留在日记里。</p>
+  <div class="capabilities">
+   <a href="#add"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M12 21V10M12 15C5 15 3 12 3 7c5 0 9 2 9 8ZM12 11c0-5 3-8 9-8 0 6-3 8-9 8ZM6 21h12"/></svg><h3>从第一盆植物开始</h3><p>填上名字、摆放位置和浇水间隔就能开始。没有合适的照片，也可以稍后再补。</p></a>
+   <a href="#watering"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M12 2C10 6 5 10 5 15a7 7 0 1 0 14 0C19 10 14 6 12 2ZM8.5 15c0 1.9 1.6 3.5 3.5 3.5"/></svg><h3>看照片，找到今天要浇的那盆</h3><p>浇水清单把植物的照片和名字放在一起。即使忘了名字，也能一眼认出它。</p></a>
+   <a href="#identify"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M3 8V4h5M16 4h5v4M21 16v4h-5M8 20H3v-4M8 15c-1-6 4-7 9-8 0 6-3 10-9 8ZM7 17l6-6"/></svg><h3>拍下叶子，核对品种</h3><p>上传一张照片，看看可能的品种、光照和浇水建议。结果对不上，换个角度再拍一次。</p></a>
+   <a href="#garden"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg><h3>把家里的植物放在一起</h3><p>在花园里按照片浏览每盆植物。点开熟悉的那片叶子，就能找到它的养护记录。</p></a>
+   <a href="#journal"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M4 5h16v16H4ZM8 3v4M16 3v4M4 10h16M7 17l3-3 3 3 2-2 3 3"/></svg><h3>记下新叶长出来的那一天</h3><p>给同一天的照片写一篇日记。从整株切换到叶片特写，文字会留在原位。</p></a>
+   <a href="#details"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M4 12a8 8 0 1 0 8-8M3 7l1 5 5-1M9 12l2 2 5-5"/></svg><h3>浇过水，轻点一下水滴</h3><p>水滴慢慢填满，变成一个勾。今天还剩几盆没浇，清单上就能看到。</p></a>
+  </div>
+ </section>
+ <section id="tour">
+ <div class="tour-intro">
+  <h2>跟着 PlantPal 养一盆植物</h2>
+  <div class="steps-nav" role="group" aria-label="切换产品演示"><a id="choose-add" href="#add" aria-controls="add"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M12 21V10M12 15C5 15 3 12 3 7c5 0 9 2 9 8ZM12 11c0-5 3-8 9-8 0 6-3 8-9 8ZM6 21h12"/></svg>添加植物</a><a id="choose-watering" href="#watering" aria-controls="watering"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M12 2C10 6 5 10 5 15a7 7 0 1 0 14 0C19 10 14 6 12 2ZM8.5 15c0 1.9 1.6 3.5 3.5 3.5"/></svg>今日浇水</a><a id="choose-identify" href="#identify" aria-controls="identify"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M3 8V4h5M16 4h5v4M21 16v4h-5M8 20H3v-4M8 15c-1-6 4-7 9-8 0 6-3 10-9 8ZM7 17l6-6"/></svg>拍照识别</a><a id="choose-garden" href="#garden" aria-controls="garden"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z"/></svg>我的花园</a><a id="choose-journal" href="#journal" aria-controls="journal"><svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.25"><path d="M4 5h16v16H4ZM8 3v4M16 3v4M4 10h16M7 17l3-3 3 3 2-2 3 3"/></svg>照片日记</a></div>
+ </div>
+ <article class="plate" id="add" data-id="0"><div><h2>给窗边的吊兰建个档案</h2><p>录入名字、位置和浇水间隔，就能把吊兰添加到花园。照片可以稍后再补。下次点开这盆吊兰，就能看到它的养护记录。</p></div><div class="stage-wrap"><div class="screens"><video autoplay muted playsinline loop preload="metadata" poster="assets/plantpal-current/home.png" src="assets/plantpal-recordings/guest-tour.mp4" aria-label="添加植物实录"></video><button type="button"><img src="assets/plantpal-live/spider-detail.png" alt="吊兰详情"></button></div></div></article>
+<article class="plate" id="watering" data-id="1"><div><h2>今天，哪盆该浇水？</h2><p>首页把照片、植物名和浇水时间放在一起。找到那一盆，点水滴就能记下这次浇水。</p></div><div class="stage-wrap"><div class="screens"><button type="button" aria-label="放大首页"><img src="assets/plantpal-current/home.png" alt="首页"></button><button type="button" aria-label="放大浇水清单"><img src="assets/plantpal-current/watering.png" alt="浇水清单"></button></div></div></article>
+<article class="plate" id="identify" data-id="2"><div><h2>认对了，再保存。</h2><p>先看品种和养护建议。如果结果和眼前的植物对不上，可以换个角度重拍。</p></div><div class="stage-wrap"><div class="screens"><button type="button" aria-label="放大上传照片"><img src="assets/plantpal-current/identify.png" alt="上传照片"></button><button type="button" aria-label="放大识别结果"><img src="assets/plantpal-current/identify-result.png" alt="识别结果"></button></div></div></article>
+<article class="plate" id="garden" data-id="3"><div><h2>看照片，找植物。</h2><p>在「我的花园」里，点开熟悉的照片，就能查看这盆植物的养护记录。</p></div><div class="stage-wrap"><div class="screens"><button type="button" aria-label="放大我的花园"><img src="assets/plantpal-current/garden.png" alt="我的花园"></button><button type="button" aria-label="放大吊兰详情"><img src="assets/plantpal-live/spider-detail.png" alt="吊兰详情"></button></div></div></article>
+<article class="plate" id="journal" data-id="4"><div><h2>新叶是哪天长的？</h2><p>同一天的照片和笔记放在一起。点开照片，可以从整株切换到叶片特写。</p></div><div class="stage-wrap"><div class="screens"><button type="button" aria-label="放大照片日记"><img src="assets/plantpal-current/journal.png" alt="照片日记"></button><button type="button" aria-label="放大照片浏览"><img src="assets/plantpal-current/journal-gallery.png" alt="照片浏览"></button></div></div></article>
+ </section>
+</div>
+<section id="research" class="story pad" aria-labelledby="research-title">
+  <small>用户研究　·　探索性访谈</small>
+  <h2 id="research-title">照顾一盆植物，要翻四个地方</h2>
+  <p>我和 6 位养植物的人聊了他们平时怎样照料植物。品种名留在识别软件里，浇水时间记在闹钟里，照片和笔记又分散在相册和备忘录里。提醒响起时，还得靠自己把这些记录和眼前的植物对上。</p>
+  <p>我想象了一下，早上闹钟提醒我照顾「植物 1」，晚上我给绿萝的新叶拍了照。一个月后，我还知道这两条记录说的是同一盆吗？这让我决定，先给每盆植物建一份档案，再把提醒、照片和笔记归到它名下。</p>
+  <div class="interviews" id="interviews">
+    <div class="chat-question-tabs" role="group" aria-label="访谈主题">
+      <button type="button" data-chat-tab="0" aria-controls="chat-0 response-0" aria-pressed="true">辨认植物</button>
+      <button type="button" data-chat-tab="1" aria-controls="chat-1 response-1" aria-pressed="false">日常养护</button>
+      <button type="button" data-chat-tab="2" aria-controls="chat-2 response-2" aria-pressed="false">回看变化</button>
+    </div>
+    <small>莎拉和亚历克斯是根据访谈主题创作的角色，以下为模拟对话。</small>
+    <article id="chat-0" class="chat-thread active" data-chat-thread="0" aria-label="辨认植物">
+      <div class="chat-bubble question aurora-bubble"><img src="assets/chat-characters/aurora.png" alt=""><div class="speech">闹钟响了，你知道该浇哪盆吗？<span>我</span></div></div>
+      <div class="chat-bubble answer sarah-bubble"><img src="assets/chat-characters/sarah.png" alt=""><div class="speech">我设了两个闹钟，一个叫「植物 1」，一个叫「植物 2」。忙起来就随手关了。<span>莎拉</span></div></div>
+      <div class="chat-bubble answer alex-bubble"><img src="assets/chat-characters/alex.png" alt=""><div class="speech">我每盆都拍了照。看到叶子我就认得，光看名字就不一定了。<span>亚历克斯</span></div></div>
+    </article>
+    <article id="chat-1" class="chat-thread" data-chat-thread="1" aria-label="日常养护">
+      <div class="chat-bubble question aurora-bubble"><img src="assets/chat-characters/aurora.png" alt=""><div class="speech">什么时候最容易忘了照料植物？<span>我</span></div></div>
+      <div class="chat-bubble answer sarah-bubble"><img src="assets/chat-characters/sarah.png" alt=""><div class="speech">工作一忙就顾不上了。有时是看见叶子打蔫，才想起要去看看。<span>莎拉</span></div></div>
+      <div class="chat-bubble answer alex-bubble"><img src="assets/chat-characters/alex.png" alt=""><div class="speech">刚买回家的时候天天惦记。时间一长，很难每盆都记得。<span>亚历克斯</span></div></div>
+    </article>
+    <article id="chat-2" class="chat-thread" data-chat-thread="2" aria-label="回看变化">
+      <div class="chat-bubble question aurora-bubble"><img src="assets/chat-characters/aurora.png" alt=""><div class="speech">想看看上个月的叶子，你会去哪儿找？<span>我</span></div></div>
+      <div class="chat-bubble answer sarah-bubble"><img src="assets/chat-characters/sarah.png" alt=""><div class="speech">我会翻相册。照片找到了，但想不起来那阵子是怎么养的。<span>莎拉</span></div></div>
+      <div class="chat-bubble answer alex-bubble"><img src="assets/chat-characters/alex.png" alt=""><div class="speech">我拍了新叶，也写了笔记。过几周再看，得靠日期把它们拼起来。<span>亚历克斯</span></div></div>
+    </article>
+  </div>
+  <div class="research-response" aria-live="polite" aria-atomic="true">
+    <div id="response-0" data-response="0">
+      <h3>只看名字，能分清两盆绿萝吗？</h3>
+      <p>我试着把两盆同名的绿萝放进一张清单。名字没法区分它们，叶子看起来也很像。于是我在照片旁边加了一行摆放位置。看到「窗边」或「书架」，就知道该走向哪一盆。</p>
+      <a class="research-link" href="#watering">看浇水清单 <span aria-hidden="true">→</span></a>
+    </div>
+    <div id="response-1" data-response="1" hidden>
+      <h3>浇到一半被打断，回来从哪儿接着看？</h3>
+      <p>我把「还要看哪盆」和「刚才浇过哪盆」分开处理。首页先列今天要检查的植物，清单上方保留当天的进度。如果拿不准刚才有没有记上，切到历史记录就能核对。</p>
+      <a class="research-link" href="#iteration">对比两版首页 <span aria-hidden="true">→</span></a>
+    </div>
+    <div id="response-2" data-response="2" hidden>
+      <h3>一个月后，还能看懂这张照片吗？</h3>
+      <p>单看一张黄叶特写，很难回忆那天整盆植物是什么样子。我把同一天的照片放进一篇日记，让日期和笔记在翻照片时留在原处。这样就能来回看叶片和整株，也能读到当时记下的变化。</p>
+      <a class="research-link" href="#journal">看照片日记 <span aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>
+<section id="observations" class="story pad" aria-labelledby="observation-title">
+  <div class="observation-copy">
+    <small>研究延伸　·　界面设计手记</small>
+    <h2 id="observation-title">第一眼，应该先看到什么？</h2>
+    <p>选颜色、排文字时，我总会问自己，站在花盆旁的人现在最需要看清什么？是一片叶子、一个名字，还是下一步能做的事？</p>
+    <div class="observation-list">
+      <div class="observation">
+        <button type="button" id="note-color" aria-expanded="true" aria-controls="study-color">三种绿色，各自提醒我什么？<span aria-hidden="true"></span></button>
+        <div id="study-color" role="region" aria-labelledby="note-color">
+          <p>一张浇水清单里，日期、进度和水滴都在争夺视线。最深的绿我只用来标出今天的日期和当前选项，这样从历史记录切回来，一眼就能知道自己在哪儿。</p><ul class="pal-colors"><li style="--sample:#213830">当前选中</li><li style="--sample:#3a7c60">可点按</li><li style="--sample:#eaf4ec">今日进度</li></ul>
+          <p>右侧的绿更亮，白色水滴提示这里可以点。进度占的面积最大，我反而给它最浅的底色，把视线留给下一盆植物。</p>
+          <button type="button" class="observation-image" aria-haspopup="dialog" aria-label="放大界面，三种绿色，各自提醒我什么？"><img src="assets/plantpal-current/watering.png" width="390" height="844" alt="浇水清单中，12 日和 Today 使用深绿色，水滴为叶绿色，进度为浅绿色。"></button>
         </div>
-        <dl class="case-meta-grid" aria-label="PlantPal 项目信息">
-          <div>
-            <dt>角色</dt>
-            <dd>产品设计师</dd>
-          </div>
-          <div>
-            <dt>范围</dt>
-            <dd>研究、用户体验、界面与 AI 交互流程</dd>
-          </div>
-          <div>
-            <dt>团队</dt>
-            <dd>个人项目</dd>
-          </div>
-          <div>
-            <dt>工具</dt>
-            <dd>Framer, OpenAI, Supabase</dd>
-          </div>
-          <div>
-            <dt>项目周期</dt>
-            <dd>8 周</dd>
-          </div>
-        </dl>
-      </section>
-
-      <section class="case-section plantpal-overview-lab" data-case-section="overview">
-        <div class="project-video-placeholder project-phone-demo hover-module" data-cursor="屏幕浏览" aria-label="PlantPal 当前移动端截图之旅">
-          <div class="phone-shell overview-phone-shell" aria-label="2026年11月 植物伙伴移动应用屏幕">
-            <video src="./assets/plantpal-current/screen-tour.mp4" autoplay muted loop playsinline preload="auto" data-autoplay></video>
-          </div>
+      </div>
+      <div class="observation">
+        <button type="button" id="note-photos" aria-expanded="false" aria-controls="study-photos">同一盆植物，照片有两种大小<span aria-hidden="true"></span></button>
+        <div id="study-photos" role="region" aria-labelledby="note-photos" hidden>
+          <p>在花园里找一盆叫不出名字的植物，我会先看叶形和花纹。所以我把照片放大，排成两列，让虎尾兰的长叶和十二卷的白色条纹可以一眼对比。</p>
+          <p>到了浇水清单，我已经知道自己要做什么。照片缩成一枚方形缩略图，腾出的位置正好可以写下它放在哪儿。认出是哪一盆之后，手指不用离开这一行就能记下浇水。</p>
+          <button type="button" class="observation-image" aria-haspopup="dialog" aria-label="放大界面，同一盆植物，照片有两种大小"><img src="assets/plantpal-current/garden.png" width="390" height="844" alt="我的花园按两列显示四盆植物，照片在名称上方。"></button>
         </div>
-        <div class="plantpal-overview-copy">
-          <p class="kicker">项目概览</p>
-          <div class="overview-text-grid">
-            <article>
-              <h2>项目背景</h2>
-              <p>
-                人们买植物，是想让家里多一点生气、自然和自己的风格。但养护很容易陷入循环：一忙就忘了浇水或给植物补光，眼看它慢慢枯萎，再买一盆从头开始。
-              </p>
-              <p>
-                PlantPal 把识别、提醒和成长记录串成一套养护流程。即使买植物的新鲜劲过去了，用户也能更容易继续照料。
-              </p>
-            </article>
-            <article>
-              <h2>我的工作</h2>
-              <p>
-                我和 <strong>6 位植物爱好者</strong> 进行了探索性研究，了解在不同工具之间来回切换带来的疲劳。我简化了用户体验，把原本彼此分离的三种使用场景汇入一个应用。
-              </p>
-              <p>
-                在静态设计稿之外，我还通过 Supabase 接入了
-                <strong>OpenAI API</strong> ，实现照片识别、保存植物、记录浇水以及只对自己可见的多图日记。
-              </p>
-              <a class="button-link" href="https://grounded-stack-321448.framer.app/" target="_blank" rel="noopener noreferrer">体验 PlantPal</a>
-            </article>
-          </div>
+      </div>
+      <div class="observation">
+        <button type="button" id="note-home" aria-expanded="false" aria-controls="study-home">把「先看看土」写在植物名下面<span aria-hidden="true"></span></button>
+        <div id="study-home" role="region" aria-labelledby="note-home" hidden>
+          <p>闹钟能告诉我过了几天，却不知道土还湿不湿。我把「Check the soil」放在每盆植物的名字下方。手指移向水滴之前，正好会先读到这句话。</p>
+          <p>我把浇水清单排在日记前面。早上匆匆打开首页，先看哪几盆值得去检查。有空再往下看，昨天拍的新叶还留在那里。</p>
+          <button type="button" class="observation-image" aria-haspopup="dialog" aria-label="放大界面，把「先看看土」写在植物名下面"><img src="assets/plantpal-current/home.png" width="390" height="844" alt="首页中每盆植物名下方都有 Check the soil，最近的日记排在浇水清单之后。"></button>
         </div>
-      </section>
-
-      <section id="problem" class="case-section problem-studio-section" data-case-section="problem">
-        <div class="case-section-title">
-          <p class="kicker">问题</p>
-          <h2>大家都希望植物茁壮成长，但忙起来容易忘记照顾，也很难坚持。</h2>
+      </div>
+      <div class="observation">
+        <button type="button" id="note-type" aria-expanded="false" aria-controls="study-type">让名字和位置读起来有先后<span aria-hidden="true"></span></button>
+        <div id="study-type" role="region" aria-labelledby="note-type" hidden>
+          <p>植物名、位置和浇水时间挤在同一行，我每次都得从头读到尾。我把植物名换成较大的衬线字，位置和时间用小一号的无衬线字，另起一行。</p>
+          <p>找虎尾兰时，只扫第一行就够了。碰到两盆同名的，视线才需要往下移，核对是书架旁还是客厅里的那盆。</p>
+          <button type="button" class="observation-image" aria-haspopup="dialog" aria-label="放大界面，让名字和位置读起来有先后"><img src="assets/plantpal-current/watering.png" width="390" height="844" alt="清单用较大的衬线字标出植物名，下方用较小的无衬线字写位置和到期时间。"></button>
         </div>
-      </section>
-
-      <section id="research" class="case-section plantpal-research-editorial" data-case-section="research">
-        <div class="research-editorial-wrap reveal">
-          <div class="research-hero-grid">
-            <div class="research-headline">
-              <p class="kicker research-eyebrow">研究</p>
-              <h2>养植物<br />并不难。<br />难在 <span class="research-accent">步骤太分散</span>。</h2>
-              <p class="research-intro">日常养护往往要靠多个互不相通的工具。</p>
-            </div>
-            <div class="research-fragment-map" aria-label="零散的植物养护工具">
-              <div class="fragment-plant-core">
-                <svg class="fragment-plant-svg" viewBox="0 0 180 180" role="img" aria-label="室内盆栽">
-                  <ellipse cx="90" cy="160" rx="38" ry="8" fill="rgba(23, 23, 29, 0.08)" />
-                  <path d="M62 91h56l-8 58H70Z" fill="#f7f5ef" stroke="#d8d8cf" stroke-width="2" />
-                  <path d="M75 98h30M78 115h24M82 132h17" stroke="#d0d0c8" stroke-width="1.5" stroke-linecap="round" opacity=".8" />
-                  <path d="M90 96c-2-24-2-48 0-72" stroke="#497a52" stroke-width="5" stroke-linecap="round" />
-                  <path d="M88 57C67 39 54 35 44 39c5 18 19 29 42 26Z" fill="#5d9367" stroke="#3f704a" stroke-width="3" />
-                  <path d="M94 56c18-20 34-28 48-23-2 19-16 32-46 32Z" fill="#6aa173" stroke="#3f704a" stroke-width="3" />
-                  <path d="M89 35C72 19 60 16 50 20c4 17 16 25 38 23Z" fill="#6ea677" stroke="#3f704a" stroke-width="3" />
-                  <path d="M93 34c16-18 30-24 43-20-1 17-14 27-41 28Z" fill="#5f9669" stroke="#3f704a" stroke-width="3" />
-                  <path d="M88 78c-20-12-36-12-48-4 9 15 25 20 48 12Z" fill="#78ad80" stroke="#3f704a" stroke-width="3" />
-                  <path d="M96 80c20-14 39-15 51-7-8 16-26 22-51 15Z" fill="#689d72" stroke="#3f704a" stroke-width="3" />
-                </svg>
-              </div>
-              <span class="fragment-node search">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6"></circle><path d="m16 16 5 5"></path></svg>
-                搜索
-              </span>
-              <span class="fragment-node reminders">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"></path><path d="M10 21h4"></path></svg>
-                提醒
-              </span>
-              <span class="fragment-node notes">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h8l4 4v14H7z"></path><path d="M15 3v5h5"></path><path d="M10 13h6"></path><path d="M10 17h4"></path></svg>
-                备忘录
-              </span>
-              <span class="fragment-node calendar">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2"></rect><path d="M8 3v4"></path><path d="M16 3v4"></path><path d="M4 10h16"></path></svg>
-                日历
-              </span>
-              <span class="fragment-line vertical"></span>
-              <span class="fragment-line horizontal"></span>
-              <div class="fragment-hand-note" aria-label="日常护理被分散在相互关联但独立的工具中">
-                <span>日常养护<br />被分散在<br />互不相通的<br />工具里。</span>
-                <svg viewBox="0 0 82 72" aria-hidden="true">
-                  <path d="M72 4c-2 28-14 48-48 54"></path>
-                  <path d="M27 46 12 60l19 4"></path>
-                </svg>
-              </div>
-            </div>
-          </div>
-
-          <div class="research-stat-strip" aria-label="PlantPal设计优先级">
-            <article>
-              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 21c8-1 14-7 15-15-8 1-14 7-15 15Z"></path><path d="M5 21 20 6"></path></svg></span>
-              <div>
-                <strong>照护</strong>
-                <span>相互衔接的支持</span>
-                <p>设计优先级：将识别功能和日常护理功能整合为一项流程。</p>
-              </div>
-            </article>
-            <article>
-              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2"></path><circle cx="12" cy="8" r="4"></circle><path d="M22 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 4.13a4 4 0 0 1 0 7.75"></path></svg></span>
-              <div>
-                <strong>常规操作</strong>
-                <span>植物养护习惯</span>
-                <p>设计优先级：使定期护理更容易记住。</p>
-              </div>
-            </article>
-            <article>
-              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z"></path></svg></span>
-              <div>
-                <strong>背景</strong>
-                <span>护理指南</span>
-                <p>设计优先级：确保每个保存的植物都保持与指导系统的连接。</p>
-              </div>
-            </article>
-            <article>
-              <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-8 0v2"></path><circle cx="12" cy="8" r="4"></circle><path d="M4 17a4 4 0 0 1 4-4"></path><path d="M20 17a4 4 0 0 0-4-4"></path></svg></span>
-              <div>
-                <strong>焦点</strong>
-                <span>流程手册反馈</span>
-                <p>更简单的导航，更少的干扰。 <a href="./assets/evidence/project-sources.txt">来源：过程手册，幻灯片10。</a></p>
-              </div>
-            </article>
-          </div>
-
-          <div class="research-heard-block" aria-label="示例性护理场景">
-            <p class="research-heard-label">示例场景 · 非逐字采访记录</p>
-            <div class="research-heard-grid quote-only">
-              <div class="research-quote-row">
-                <article>
-                  <img src="./assets/shop-participants/jia-chen.jpg" alt="具有代表性的学生人物画像" />
-                  <div>
-                    <span>学生</span>
-                    <blockquote>“我从来不知道什么时候该浇水”</blockquote>
-                  </div>
-                </article>
-                <article>
-                  <img src="./assets/shop-participants/marcus-reed.jpg" alt="示例性办公室职员的形象描述" />
-                  <div>
-                    <span>办公室职员</span>
-                    <blockquote>“我使用Notes、Google和提醒功能”</blockquote>
-                  </div>
-                </article>
-                <article>
-                  <img src="./assets/shop-participants/anaya-patel.jpg" alt="示例性的初学者人物画像" />
-                  <div>
-                    <span>初学者</span>
-                    <blockquote>“我忘了这是哪种植物”</blockquote>
-                  </div>
-                </article>
-              </div>
-            </div>
-          </div>
-
-          <div class="problem-studio-section research-followup-block">
-            <div class="interview-chat-stage reveal" data-chat-stage>
-              <div class="chat-question-label" aria-live="polite">
-                <span data-chat-question-number>Q1</span>
-                <strong data-chat-question-text>在植物养护方面，你最大的挑战是什么？</strong>
-              </div>
-              <div class="chat-question-tabs" aria-label="面试问题选择器">
-                <button class="active" type="button" data-chat-tab="0" data-question="在植物养护方面，你最大的挑战是什么？">Q1</button>
-                <button type="button" data-chat-tab="1" data-question="您目前是如何管理植物养护任务的？">Q2</button>
-                <button type="button" data-chat-tab="2" data-question="这个过程最常出现断裂的地方在哪里？">Q3</button>
-              </div>
-              <article class="chat-thread active" data-chat-thread="0">
-                <div class="chat-bubble question aurora-bubble">在植物养护方面，你最大的挑战是什么？<span>我</span></div>
-                <div class="chat-bubble answer sarah-bubble">我喜欢在家里养植物，但有时我会很忙，以至于忘记了直到植物的叶子开始变得不健康。<span>莎拉，市场经理，28岁</span></div>
-                <div class="chat-bubble answer alt alex-bubble">我希望我的植物能够茁壮成长，但是一旦购买植物的兴奋感消退后，要维持这些养护习惯就变得困难了。<span>亚历克斯，研究生，24岁</span></div>
-              </article>
-              <article class="chat-thread" data-chat-thread="1">
-                <div class="chat-bubble question aurora-bubble">您目前是如何管理植物养护任务的？<span>我</span></div>
-                <div class="chat-bubble answer sarah-bubble">我设置了随机闹钟，比如“植物1”和“植物2”，但当工作繁忙时，就忽略它们。<span>莎拉，市场经理，28岁</span></div>
-                <div class="chat-bubble answer alt alex-bubble">我记录笔记和照片，但没有简单的机制能让我保持继续查看的动力。<span>亚历克斯，研究生，24岁</span></div>
-              </article>
-              <article class="chat-thread" data-chat-thread="2">
-                <div class="chat-bubble question aurora-bubble">这个过程最常出现断裂的地方在哪里？<span>我</span></div>
-                <div class="chat-bubble answer sarah-bubble">我购买植物是为了让我的公寓看起来更美观，但后来却忘记了植物的养护方法，最终不得不更换这些植物。<span>莎拉，市场经理，28岁</span></div>
-                <div class="chat-bubble answer alt alex-bubble">当植物衰退时，我通常意识到为时已晚。我需要更早的提醒和可见的进展。<span>亚历克斯，研究生，24岁</span></div>
-              </article>
-              <div class="chat-people" aria-hidden="true">
-                <div class="chat-person alex-person">
-                  <img src="./assets/chat-characters/alex.png" alt="" />
-                  <span>Alex</span>
-                </div>
-                <div class="chat-person sarah-person">
-                  <img src="./assets/chat-characters/sarah.png" alt="" />
-                  <span>Sarah</span>
-                </div>
-                <div class="chat-person aurora-person interviewer">
-                  <img src="./assets/chat-characters/aurora.png" alt="" />
-                  <span>我</span>
-                </div>
-              </div>
-            </div>
-
-            <div class="case-section-title persona-derived-title">
-              <p class="kicker">人物设定</p>
-              <h2>用两位示例人物呈现养护难题。</h2>
-              <p>
-                Alex和Sarah是设计角色，并非经过验证的采访参与者。他们的简介和上述对话展示了他们在忘记日常流程、失去植物相关背景以及需要更明确的后续步骤时的表现。
-              </p>
-            </div>
-            <div class="problem-persona-row reveal" aria-label="PlantPal 用户画像">
-              <img class="persona-duo-art" src="./assets/chat-characters/persona-duo.png" alt="亚历克斯和莎拉为用户角色绘制了插图" />
-              <article class="problem-persona-copy alex-copy">
-                <p class="kicker">Alex</p>
-                <h3>研究生，24 岁</h3>
-                <ul>
-                  <li>在家里拥有15种以上的植物</li>
-                  <li>热爱收集稀有物种</li>
-                  <li>文件与照片共同成长</li>
-                  <li>需要激励以保持长期护理的持续性</li>
-                </ul>
-                <blockquote>“我喜欢收集植物，但每种植物的养护需求让我的负担变得非常沉重”</blockquote>
-              </article>
-              <article class="problem-persona-copy sarah-copy">
-                <p class="kicker">Sarah</p>
-                <h3>市场经理，28 岁</h3>
-                <ul>
-                  <li>每周工作50多个小时</li>
-                  <li>希望她的公寓能更有活力</li>
-                  <li>在6个月内摧毁了3个植物</li>
-                  <li>努力回忆浇水计划</li>
-                </ul>
-                <blockquote>“我喜欢植物的概念，但我的日程安排实在无法让它们存活下来”</blockquote>
-              </article>
-            </div>
-
-            <div class="pain-summary-block">
-              <div class="case-section-title">
-                <p class="kicker">痛点</p>
-                <h2>养护陷入了循环：想养好、忘记照料、植物枯萎，再换一盆。</h2>
-              </div>
-              <div class="pain-point-image-wrap reveal hover-module" data-cursor="痛点" aria-label="PlantPal 归纳的五个痛点">
-                <img src="./assets/plantpal-pain-points.png" alt="PlantPal的五大痛点：识别困难、浇水混乱、生长追踪的缺失、缺乏中央管理中心，以及手动设置带来的疲劳感" />
-              </div>
-            </div>
-
-            <aside class="research-insight-card insight-after-pain">
-              <span>洞察力</span>
-              <p>人们希望能够好好照顾他们的植物，但在购买之后，这种照顾的循环就断裂了：植物的身份、提醒、日常操作以及生长记录都存在于不同的地方。</p>
-              <strong>他们需要的是一个简单、能持续保持关注的生态系统。</strong>
-            </aside>
-          </div>
-
-          <div class="research-conclusion-box">
-            <p class="kicker research-root-label">根本原因</p>
-            <h3>高度 <span class="research-data">分散的工具</span>。</h3>
-            <p>
-              用户的积极性并不缺乏。他们只是缺乏…… <span class="research-accent">一个连接系统</span> 能够移动
-              <span class="research-accent">植物识别</span> 包括关怀指导、提醒以及成长记录。
-            </p>
-            <div class="research-tags" aria-label="Core PlantPal 功能">
-              <span>人工智能识别</span>
-              <span>智能提醒器</span>
-              <span>《成长日志》</span>
-            </div>
-          </div>
+      </div>
+      <div class="observation">
+        <button type="button" id="note-match" aria-expanded="false" aria-controls="study-match">把「可能」放在照片上<span aria-hidden="true"></span></button>
+        <div id="study-match" role="region" aria-labelledby="note-match" hidden>
+          <p>「Plant Identified」读起来很肯定。我把「Likely match」直接放到原图左下角，让人看见叶片时，也能看见识别结果还有不确定性。</p>
+          <p>我把常用名放大，学名紧跟在下面。熟悉这盆植物的人可以快速核对，想进一步查证的人也有更精确的名字可用。确认之后，再决定要不要采用下面的养护建议。</p>
+          <button type="button" class="observation-image" aria-haspopup="dialog" aria-label="放大界面，把「可能」放在照片上"><img src="assets/plantpal-current/identify-result.png" width="390" height="844" alt="龟背竹的原图上带有 Likely match，下方同时显示常用名和学名。"></button>
         </div>
-      </section>
-
-      <section id="design" class="case-section" data-case-section="design">
-        <div class="case-section-title">
-          <p class="kicker">设计目标</p>
-          <h2>把 AI 做进完整的手机养护流程，而不是另做一个聊天机器人。</h2>
-          <p>
-            PlantPal以照片作为入口点，然后将结果与保存的植物档案关联起来。应用内的浇浇水提醒、采集管理和照片回忆功能使得养护工作流程更加连贯。
-          </p>
-          <p>
-            该产品仅适用于移动设备：用户可以在植物附近拍摄照片、查看养护提醒并撰写日志。私人访客会话无需注册；记录将与该浏览器绑定。
-          </p>
+      </div>
+      <div class="observation">
+        <button type="button" id="note-journal" aria-expanded="false" aria-controls="study-journal">让第二张照片露出一个角<span aria-hidden="true"></span></button>
+        <div id="study-journal" role="region" aria-labelledby="note-journal" hidden>
+          <p>拍到第一片新叶那天，我可能会拍一张全景，再拍两张特写。如果每张照片都单独占一条日记，翻几下还是同一天。</p>
+          <p>我让后面的照片露出白边，再把张数写在笔记旁边。露出的边角暗示这叠照片还能翻，具体数字则告诉人还有多少张。日期只写一次，往前翻时更容易找到上个月的样子。</p>
+          <button type="button" class="observation-image" aria-haspopup="dialog" aria-label="放大界面，让第二张照片露出一个角"><img src="assets/plantpal-current/journal.png" width="390" height="844" alt="日记里三张照片错落叠放，笔记下方标有 3 photos。"></button>
         </div>
-        <div class="ai-flow-panel" aria-label="人工智能驱动的PlantPal养护流程">
-          <div class="ai-flow-copy">
-            <p class="kicker">人工智能驱动的护理流程</p>
-            <h3>以识别作为养护的起点。</h3>
-            <ul class="insight-checklist">
-              <li>AI 通过手机照片识别植物。</li>
-              <li>用户可以查看结果，并将其保存到自己的私人花园中。</li>
-              <li>提醒、花园管理和日志记录在扫描后仍能保持工作流程的活跃性。</li>
-            </ul>
-          </div>
-          <div class="ai-flow-steps">
-            <article>
-              <img src="./assets/plantpal-current/identify.png" alt="无需注册即可上传PlantPal照片" />
-              <span>01</span>
-              <strong>拍照</strong>
-            </article>
-            <article>
-              <img src="./assets/plantpal-current/identify-result.png" alt="Real OpenAI的识别结果已保存到Garden中" />
-              <span>02</span>
-              <strong>识别</strong>
-            </article>
-            <article>
-              <img src="./assets/plantpal-current/watering.png" alt="PlantPal 实时浇浇水提醒和养护进度" />
-              <span>03</span>
-              <strong>计划表</strong>
-            </article>
-            <article>
-              <img src="./assets/plantpal-current/garden.png" alt="PlantPal花园包含六种被保存下来的示范植物" />
-              <span>04</span>
-              <strong>管理</strong>
-            </article>
-          </div>
-        </div>
-        <div class="ai-before-after-grid reveal" aria-label="前后护理工作流程对比">
-          <article>
-            <p class="kicker">改版前</p>
-            <h3>手动设置养护</h3>
-            <div class="workflow-line">
-              <span>在谷歌搜索</span>
-              <span>比较图片</span>
-              <span>阅读护理指南</span>
-              <span>手动记录</span>
-            </div>
-            <ul class="insight-checklist">
-              <li>多个应用程序</li>
-              <li>手工工作</li>
-              <li>高认知负荷</li>
-            </ul>
-          </article>
-          <article class="after">
-            <p class="kicker">改版后</p>
-            <h3>串起养护流程</h3>
-            <div class="workflow-line">
-              <span>照片</span>
-              <span>OpenAI</span>
-              <span>护理计划</span>
-              <span>花园</span>
-            </div>
-            <ul class="insight-checklist">
-              <li>一张照片</li>
-              <li>一个工作流程</li>
-              <li>无需注册</li>
-            </ul>
-          </article>
-        </div>
-        <div class="ai-decision-panel" aria-label="基于信心的AI决策流程">
-          <div>
-            <p class="kicker">为AI的不确定性设计</p>
-            <h3>识别没有把握时，要让用户知道下一步怎么做。</h3>
-            <p>
-              实时流量标签会标记可能匹配的内容，并允许用户进行查看或重试。这里的百分比只是设计示例，并非实际测量的AI准确性。
-            </p>
-          </div>
-          <div class="confidence-card" data-confidence-card>
-            <span>示例自信</span>
-            <strong data-confidence-total="70">≈0%</strong>
-            <div class="confidence-bars" aria-label="自信范例">
-              <p><span>85%</span><i data-bar-target="85"></i></p>
-              <p><span>65%</span><i data-bar-target="65"></i></p>
-              <p><span>42%</span><i data-bar-target="42"></i></p>
-            </div>
-          </div>
-          <div class="decision-tree">
-            <span>照片</span>
-            <span>OpenAI</span>
-            <div class="decision-split">
-              <article>
-                <small>可能匹配</small>
-                <strong>核对后保存</strong>
-              </article>
-              <article>
-                <small>结果不明确</small>
-                <strong>请用户重新扫描</strong>
-              </article>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section" data-case-section="design">
-        <div class="case-section-title">
-          <p class="kicker">设计探索与迭代</p>
-          <h2>最重要的取舍，是如何让养护回到产品中心。</h2>
-        </div>
-        <div class="iteration-grid">
-          <article>
-            <p class="kicker">最初的概念</p>
-            <h3>一站式平台</h3>
-            <p>在我的初版版本中，PlantPal包含了四个主要功能：人工智能识别、养护提醒、成长日记和商店。</p>
-            <p>这个逻辑似乎很合理：如果用户需要帮助照料植物，他们自然也需要相关用品。为什么不在应用程序中直接提供土壤、肥料和花盆呢？</p>
-          </article>
-          <article>
-            <p class="kicker">版本1.0，适用于商店使用</p>
-            <h3>识别 · 提醒 · 购买 · 日记</h3>
-            <p>四个标签页争夺注意力，而商店功能则削弱了核心价值主张。</p>
-          </article>
-          <article>
-            <p class="kicker">重新聚焦版</p>
-            <h3>识别 · 提醒 · 日记</h3>
-            <p>简洁、专注的导航功能，强化了核心工作流程：扫描到安排再到跟踪。</p>
-          </article>
-        </div>
-        <div class="before-after-panel case-flow-showcase before-shop-showcase" aria-label="PlantPal在與Shop功能对比之前的版本">
-          <div class="case-flow-copy">
-            <p class="kicker">测试前的原型制作</p>
-            <h3>识别 · 提醒 · 购买 · 日记</h3>
-            <p>
-              在测试之前，我首先构建了第一个包含商店功能的互动版本。这使得产品能够作为真实的导航决策来测试，而不仅仅是一个理论上的功能列表。
-            </p>
-            <div class="flow-chips" aria-label="导航结构之前">
-              <span>扫描</span>
-              <span>计划表</span>
-              <span class="removed">商店</span>
-              <span>日记</span>
-            </div>
-            <p>
-              该原型旨在探索Shop是否应该被纳入护理工作流程中，或者是否应该使其分散了护理工作的注意力。
-            </p>
-          </div>
-          <div class="case-phone-demo hover-module" data-cursor="购物前视频">
-            <div class="phone-shell" aria-label="在带有商店的版本应用程序演示之前">
-              <video src="./assets/plantpal-live/shop-flow.mp4" autoplay muted loop playsinline preload="auto" data-autoplay></video>
-            </div>
-          </div>
-        </div>
-        <section class="shop-testing-section reveal" aria-label="店铺功能设计 rationale">
-          <div class="shop-interview-block">
-            <div class="case-section-title">
-              <p class="kicker">设计合成</p>
-              <h2>改版把养护放在购物之前。</h2>
-              <p>
-                该流程手册记录了关于复杂页面、混乱的导航以及分散注意力的按钮的反馈。以下场景展示了首要的注意事项；姓名、人物画像和对话均为示例，并非经过验证的参与者记录。
-                <a href="./assets/evidence/project-sources.txt">来源和证据范围。</a>
-              </p>
-            </div>
-            <div class="shop-empathy-grid" aria-label="示例性商店情感地图">
-              <article>
-                <p class="kicker">思考</p>
-                <ul>
-                  <li>我现在可以在任何地方购买植物用品。</li>
-                  <li>我主要需要帮助来了解我的植物需要什么。</li>
-                  <li>我打开这个应用并不是为了购物。</li>
-                  <li>这家商店的标签感觉特别。</li>
-                </ul>
-              </article>
-              <article>
-                <p class="kicker">做</p>
-                <ul>
-                  <li>跳过购物标签</li>
-                  <li>使用亚马逊、Target或本地育婴中心</li>
-                  <li>打开应用程序进行身份识别和提醒</li>
-                  <li>比较其他地方的产品</li>
-                </ul>
-              </article>
-              <article>
-                <p class="kicker">感觉</p>
-                <ul>
-                  <li>专注于护理，而非购物</li>
-                  <li>不感兴趣于应用内购买</li>
-                  <li>略感被额外的功能所淹没</li>
-                  <li>应用保持简单时更加自信</li>
-                </ul>
-              </article>
-              <article>
-                <p class="kicker">说</p>
-                <ul>
-                  <li>“我就会在亚马逊上购买这个”</li>
-                  <li>“我已经有了在当地可以购买商品的地方了”</li>
-                  <li>“我更希望得到的是关怀和帮助，而不是商店里的商品”</li>
-                  <li>“这个应用程序应该帮助我照顾植物，而不是向我销售产品”</li>
-                </ul>
-              </article>
-            </div>
-            <div class="shop-quote-grid" aria-label="示例性人物对话，而非参与者引用">
-              <article class="shop-quote-card">
-                <blockquote>“我下载这类应用是想弄清植物怎么了。如果需要买用品，我已经知道上哪儿买。”</blockquote>
-                <div><img src="./assets/shop-participants/jia-chen.jpg" alt="贾晨肖像" /><p><strong>Jia Chen</strong>22 - 研究生<br />学生/初学者植物爱好者</p></div>
-              </article>
-              <article class="shop-quote-card">
-                <blockquote>“商店”标签感觉有点多余。我可能会忽略它，直接去查看护理提示或提醒事项”</blockquote>
-                <div><img src="./assets/shop-participants/yuki-sato.jpg" alt="佐藤由纪肖像" /><p><strong>佐藤由纪</strong>24 - 市场协调员<br />在职专业人士 / 业余爱好者</p></div>
-              </article>
-              <article class="shop-quote-card">
-                <blockquote>“我已经会在亚马逊或附近的苗圃买东西，应用里再加个商店，对我没什么帮助。”</blockquote>
-                <div><img src="./assets/shop-participants/marcus-reed.jpg" alt="马库斯·里德肖像" /><p><strong>马库斯·里德</strong>23 - 信息技术支持专家<br />职场专业人士 / 新入职员工</p></div>
-              </article>
-              <article class="shop-quote-card">
-                <blockquote>“我喜欢亲自观察植物，所以不会通过应用程序购买。我只是需要可靠的养护建议”</blockquote>
-                <div><img src="./assets/shop-participants/linh-nguyen.jpg" alt="林·阮肖像" /><p><strong>林·阮</strong>25 - 产品设计学生<br />学生/植物爱好者</p></div>
-              </article>
-              <article class="shop-quote-card">
-                <blockquote>“如果我看到一个商店页面，我会认为它试图向我出售什么东西。我来这里是为了植物养护，而不是购物”</blockquote>
-                <div><img src="./assets/shop-participants/ethan-brooks.jpg" alt="伊桑·布鲁克斯肖像" /><p><strong>伊桑·布鲁克斯</strong>24 - 小学教师<br />在职专业人士 / 室内植物爱好者</p></div>
-              </article>
-              <article class="shop-quote-card">
-                <blockquote>“这些养护工具是我继续使用PlantPal的原因。商店的体验让人感觉不够专注”</blockquote>
-                <div><img src="./assets/shop-participants/anaya-patel.jpg" alt="阿纳亚·帕特尔肖像" /><p><strong>阿纳亚·帕特尔</strong>24 - 数据分析师<br />职业人士 / 阳台园艺师</p></div>
-              </article>
-            </div>
-          </div>
-
-          <div class="shop-learned-block">
-            <div class="case-section-title">
-              <p class="kicker">设计理念</p>
-              <h2>减少干扰，重新聚焦养护。</h2>
-            </div>
-            <div class="shop-evidence-grid">
-              <article>
-                <p class="kicker">01 x 优先级</p>
-                <h3>围绕养护设计</h3>
-                <p><strong>商店位于核心关怀圈之外。</strong> 重新设计时，重点考虑了标识、浇水和记录方面。</p>
-              </article>
-              <article>
-                <p class="kicker">02 x 考虑因素</p>
-                <h3>沿用其他购买渠道</h3>
-                <p><strong>现有的店铺是一种替代选择。</strong> 这是设计上的考量，而非参与者实际偏好的体现。</p>
-              </article>
-              <article>
-                <p class="kicker">03 x 目标</p>
-                <h3>服务于养护目标</h3>
-                <p>选定的方向优先考虑 <strong>识别、提醒和护理指导</strong> 商业特点。</p>
-              </article>
-            </div>
-            <div class="shop-decision-card">
-              <span class="decision-number">04</span>
-              <div>
-                <p class="kicker">决策已作出</p>
-                <h3>聚焦体验，串好养护流程</h3>
-                <div class="flow-chips">
-                  <span>植物养护</span>
-                  <span>识别</span>
-                  <span>提醒</span>
-                </div>
-                <p>
-                  我从商店方向转移，将产品的重点放在了护理任务上。这是否能提升清晰度和持续使用效果，还需要进一步测试。
-                </p>
-              </div>
-            </div>
-            <p class="shop-transition-note">这个设计决策为最终的导航流程提供了指导：在扫描、调度和日志记录方面，形成了更紧密的关怀闭环。</p>
-          </div>
-        </section>
-      </section>
-
-      <section class="case-section build-evidence-section" data-case-section="design">
-        <div class="case-section-title">
-          <p class="kicker">构建证据</p>
-          <h2>从完整的 Figma 设计，走到已上线的移动养护应用。</h2>
-          <p>
-            Figma 构建了移动系统；Framer 则负责界面设计。OpenAI 负责识别植物，而 Supabase 则保护用户拥有的植物、浇水记录以及相册中的照片。
-          </p>
-        </div>
-
-        <div class="work-trace-grid" aria-label="PlantPal 工作过程证据">
-          <article class="work-trace-card large reveal hover-module" data-cursor="FIGMA系统">
-            <img src="./assets/plantpal-recordings/figma-full-design.png?v=20261112-current" alt="当前版本的PlantPal Figma第2页，包含移动设备屏幕上的养护功能、浇水动画状态以及照片日记功能。" />
-            <div>
-              <p class="kicker">01 x 菲格玛系统</p>
-              <h3>移动端产品全图</h3>
-              <p>当前第2页包含主页、植物识别、花园、浇水状态以及照片日记，包括文字写作、堆叠照片和画廊展示。</p>
-            </div>
-          </article>
-          <article class="work-trace-card reveal hover-module" data-cursor="Supbase后端">
-            <img src="./assets/plantpal-recordings/supabase-garden.png?v=20261112-current" alt="Supabase 查询结果显示了六株已保存的示例植物" />
-            <div>
-              <p class="kicker">02 x Supabase</p>
-              <h3>把实际识别的植物存入 Supabase</h3>
-              <p>只读查询显示了通过识别和手动输入保存的六株示例植物。画面仅展示植物信息，账户标识和凭据均已省略。</p>
-            </div>
-          </article>
-          <article class="work-trace-card reveal hover-module" data-cursor="制造者之家">
-            <img src="./assets/plantpal-process/image16.png?v=20261112-current" alt="在Framer编辑器中查看当前的PlantPal主页，包括原始植物背景、浇浇水提醒以及最近的日志记录。" />
-            <div>
-              <p class="kicker">03 x 创建者之家</p>
-              <h3>串联养护的移动首页</h3>
-              <p>当前的Framer画布保留了原始的植物背景，同时将浇浇水提醒、最近的日志记录以及核心导航功能整合到一个移动视图中。</p>
-            </div>
-          </article>
-          <article class="work-trace-card reveal hover-module" data-cursor="创建者身份识别">
-            <img src="./assets/plantpal-process/image17.png?v=20261112-current" alt="Current Framer 移动版预览功能，支持通过照片上传、手动输入进行植物识别，无需注册。" />
-            <div>
-              <p class="kicker">04 x 帧识别器</p>
-              <h3>从拍一张照片，到存入你的花园</h3>
-              <p>当前的移动端预览可以直接进入照片上传页面，也可以选择手动输入方式。OpenAI的识别功能通过Supabase实现，无需让访问者注册。</p>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <section class="case-section feature-demo-section" data-case-section="design">
-        <div class="case-section-title">
-          <p class="kicker">特性演示</p>
-          <h2>最终方案围绕四个相连的养护环节展开。</h2>
-          <p>
-            当前移动设备拍摄的内容包括：每日提醒、真实的人工智能识别功能、一个包含六种植物的花园，以及三本照片日记。概述视频是屏幕浏览。
-          </p>
-        </div>
-        <div class="feature-switcher" data-feature-switcher style="--feature-count: 4" aria-label="PlantPal 功能切换器">
-          <div class="feature-switcher-stage">
-            <div class="feature-switch-copy">
-              <article class="active" data-feature-panel="0">
-                <p class="kicker">01 x 首页</p>
-                <h3>每日养护一目了然</h3>
-                <p>原始的植物学背景现在包含了实时浇浇水提醒、最新的照片记录以及识别信息。</p>
-              </article>
-              <article data-feature-panel="1">
-                <p class="kicker">02 x 识别</p>
-                <h3>从拍照到保存植物</h3>
-                <p>OpenAI 识别了上传的照片。用户可以评论养护指南，在需要时重试，或者将结果保存到Garden中。</p>
-              </article>
-              <article data-feature-panel="2">
-                <p class="kicker">03 x 花园</p>
-                <h3>便于浏览的植物收藏</h3>
-                <p>照片卡片可以打开并保存植物详细信息。通过识别和手动输入，可以创建属于个人的、持久性的花园记录。</p>
-              </article>
-              <article data-feature-panel="3">
-                <p class="kicker">04 x 期刊</p>
-                <h3>个人照片日记</h3>
-                <p>可以上传最多六张照片，打开这些照片进行浏览，并可以在Supabase中私信保存标题、日期、故事和类别。</p>
-              </article>
-            </div>
-            <div class="feature-switch-media">
-              <figure class="active" data-feature-media="0">
-                <div class="switch-phone-shell">
-                  <img src="./assets/plantpal-current/home.png" alt="PlantPal 家庭版，带有实时提醒功能和最近日记的预览功能" />
-                </div>
-              </figure>
-              <figure data-feature-media="1">
-                <div class="switch-phone-shell">
-                  <img src="./assets/plantpal-current/identify.png" alt="PlantPal 移动照片识别应用" />
-                </div>
-              </figure>
-              <figure data-feature-media="2">
-                <div class="switch-phone-shell">
-                  <img src="./assets/plantpal-current/garden.png" alt="PlantPal私人花园，包含六种被保存下来的植物" />
-                </div>
-              </figure>
-              <figure data-feature-media="3">
-                <div class="switch-phone-shell">
-                  <img src="./assets/plantpal-current/journal.png" alt="PlantPal 用三张照片的相册保存了照片日记" />
-                </div>
-              </figure>
-            </div>
-            <div class="feature-switch-dots" aria-hidden="true">
-              <span class="active"></span>
-              <span></span>
-              <span></span>
-              <span></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="case-section" data-case-section="design">
-        <div class="case-section-title">
-          <p class="kicker">最终解决方案</p>
-          <h2>让每一步自然接上下一步。</h2>
-          <p>
-            PlantPal 的结构是一个单一的养护循环。识别功能并不是孤立的：它成为安排日程、日常操作以及长期增长记录的触发点。
-          </p>
-        </div>
-        <div class="system-flow-line reveal" aria-label="PlantPal 最终系统流程">
-          <article>
-            <span>01</span>
-            <h3>识别</h3>
-            <p>查看AI的结果，然后保存到Garden中。</p>
-          </article>
-          <article>
-            <span>02</span>
-            <h3>制定养护计划</h3>
-            <p>保存间隔引导中的应用内提醒。</p>
-          </article>
-          <article>
-            <span>03</span>
-            <h3>日常照护</h3>
-            <p>一滴填充物证实了已保存的浇水行为。</p>
-          </article>
-          <article>
-            <span>04</span>
-            <h3>记录成长</h3>
-            <p>照片堆存着各种笔记和里程碑。</p>
-          </article>
-        </div>
-      </section>
-
-      <section id="impact" class="case-section plantpal-impact-section" data-case-section="impact">
-        <div class="case-section-title reveal">
-          <p class="kicker">实施与收获</p>
-          <h2>PlantPal 把识别、养护和记录连在一起。</h2>
-          <p>
-            最终的方向不是另一个功能繁多的植物应用。而是一个集成的养护系统，其中识别、提醒和生长记录支持一种核心行为。
-          </p>
-        </div>
-
-        <div class="impact-result-strip reveal" data-impact-metrics aria-label="PlantPal录制了技术演示视频">
-          <article>
-            <span>照片识别</span>
-            <strong>扫描</strong>
-            <p>11月12日录制的技术演示中，出现了真实的照片识别响应。</p>
-          </article>
-          <article>
-            <span>保存记录</span>
-            <strong>保存</strong>
-            <p>相同的操作流程中，可以保存私有的花园记录，并重新加载它。</p>
-          </article>
-          <article class="impact-check-note">
-            <span>证据范围</span>
-            <svg class="draw-check" viewBox="0 0 64 64" aria-hidden="true">
-              <circle cx="32" cy="32" r="25" />
-              <path d="M20 33.5 29 42l16-20" />
-            </svg>
-            <p>一项技术流程评估，而非准确性或可用性研究。 <a href="./assets/evidence/project-sources.txt">查看已过期的记录。</a></p>
-          </article>
-        </div>
-
-        <div class="impact-field reveal">
-          <article>
-            <p class="kicker">产品聚焦</p>
-            <h3>设计的目标是减少干扰。</h3>
-            <p>
-              该操作手册描述了简化导航和去除干扰性控制功能。最终系统以……为中心。 <strong>扫描、安排和记录</strong>其对用户行为的影响尚未被测量。
-            </p>
-          </article>
-          <article>
-            <p class="kicker">人工智能用户体验</p>
-            <h3>明确告诉用户哪些结果仍不确定，帮助建立信任。</h3>
-            <p>
-              真实照片识别、保存确认和重新加载检查使应用程序的功能超越了模拟界面。相似度标签和重试路径使得人工智能的不确定性得以显现。
-            </p>
-          </article>
-        </div>
-
-        <div class="reflection-panel reveal" aria-label="PlantPal 的反思与未来改进">
-          <div class="case-section-title">
-            <p class="kicker">项目反思</p>
-            <h2>把研究做成可用产品，我学到了什么。</h2>
-          </div>
-          <div class="reflection-grid">
-            <article>
-              <p class="kicker">我的收获</p>
-              <h3>AI 的价值在于帮助用户走完整个流程。</h3>
-              <p>
-                关键的设计挑战并不是为了增加新颖性而引入人工智能。而是决定人工智能应该出现在用户旅程的哪个环节，应该展示多少信任度，以及结果应该如何成为有用的护理行动。
-              </p>
-            </article>
-            <article>
-              <p class="kicker">未来改进</p>
-              <h3>让用户换个浏览器也能继续养护。</h3>
-              <p>
-                访客访问使首次访问变得简单，但清除浏览器数据会失去访问权限。接下来是可选的账户恢复和跨设备连续性，以及更灵活的护理计划。
-              </p>
-            </article>
-          </div>
-        </div>
-
-      </section>
-    </main>
-    <div class="project-related reveal" aria-labelledby="related-projects-title">
-          <div class="project-related-heading">
-            <div>
-              <p class="project-related-label">精选项目</p>
-              <h2 id="related-projects-title">继续探索其他案例</h2>
-            </div>
-            <a class="project-related-all" href="./work-zh.html">所有工作 <img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></a>
-          </div>
-          <div class="project-related-grid">
-            <a class="project-related-card" href="./case-nightshift-zh.html" aria-label="阅读 NightShift 案例">
-              <div class="project-related-media" style="--project-tint: #edf0f6">
-                <img src="./assets/nightshift-ui-clean/plan-notes.png" alt="夜班便签计划本" loading="lazy" />
-                <img src="./assets/nightshift-ui-clean/sapling-home.png" alt="夜间睡眠家庭接口" loading="lazy" />
-              </div>
-              <div class="project-related-copy">
-                <span class="project-related-category">睡眠与用户界面设计</span>
-                <h3>NightShift</h3>
-                <p>通过用户界面设计探索更平静的睡前流程。</p>
-                <span class="project-related-action">阅读案例研究<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
-              </div>
-            </a>
-            <a class="project-related-card" href="./case-deafconnect-zh.html" aria-label="阅读 Deaf Connect 案例">
-              <div class="project-related-media project-related-media-single" style="--project-tint: #eaf3f1">
-                <img src="./assets/deafconnect/mint-v4/interface-overview.webp" alt="聋人连接护理和预订界面" loading="lazy" />
-              </div>
-              <div class="project-related-copy">
-                <span class="project-related-category">易于获取的医疗服务</span>
-                <h3>Deaf Connect</h3>
-                <p>以视觉为先的沟通方式，让护理更加易于理解。</p>
-                <span class="project-related-action">阅读案例研究<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
-              </div>
-            </a>
-            <a class="project-related-card" href="./case-skillswap-zh.html" aria-label="阅读 SkillSwap 案例">
-              <div class="project-related-media" style="--project-tint: #f0edf3">
-                <img src="./assets/skillswap/capture-2026-11-13/home-current.jpg" alt="SkillSwap 同行提供界面" loading="lazy" />
-                <img src="./assets/skillswap/capture-2026-11-13/communities-current.jpg" alt="SkillSwap社区界面" loading="lazy" />
-              </div>
-              <div class="project-related-copy">
-                <span class="project-related-category">同伴学习</span>
-                <h3>SkillSwap</h3>
-                <p>通过提问、技能和课程来实现同伴学习。</p>
-                <span class="project-related-action">阅读案例研究<img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
-              </div>
-            </a>
-            <a class="project-related-card" href="./work-zh.html#peloton" aria-label="查看 Peloton 生态项目介绍">
-              <div class="project-related-media project-related-media-single" style="--project-tint: #eff0ee">
-                <img src="./assets/next-case-previews/peloton-preview.png" alt="Peloton连接的健身生态系统概念" loading="lazy" />
-              </div>
-              <div class="project-related-copy">
-                <span class="project-related-category">连接健身</span>
-                <h3>Peloton Ecosystem</h3>
-                <p>在应用、自行车和工作室之间实现连接的健身体验。</p>
-                <span class="project-related-action">项目预览 <small>进行中</small><img src="./assets/nightshift-icons/arrow-right.svg" alt="" width="16" height="16" /></span>
-              </div>
-            </a>
-          </div>
-        </div>
-
-    <div class="cursor-hint" aria-hidden="true"></div>
-    <script src="./script.js"></script>
-  </body>
-</html>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="decisions" class="story pad" aria-labelledby="decision-title">
+  <div class="decision-copy">
+    <small>设计取舍　·　移动网页</small>
+    <h2 id="decision-title">站在花盆旁就能记下来</h2>
+    <p>我最初也做过桌面方案。大屏方便整理资料，可发现一片新叶时，人正站在花盆旁。我最终选择移动网页，让人拿起手机就能拍照、核对品种、记下观察，省去把照片传到电脑的步骤。</p>
+    <h3>少放一行，给手指留足空间</h3>
+    <p>同样有 4 盆待浇，小屏首页只列 1 盆，大屏列 3 盆。这样每个水滴都能保留 44 × 44 像素的点击范围。看其余几盆要多点一次，所以我把待浇总数放在清单入口旁，免得用户以为眼前就是全部。</p>
+    <p class="research-check"><strong>布局验证</strong>我在 5 种手机尺寸上做了 25 组自动化检查。即使出现长名称或保存失败的提示，水滴按钮仍有足够的点击空间，底部导航也没有被挤出屏幕。</p>
+  </div>
+  <div class="size-study" role="group" aria-label="两种屏幕尺寸下的首页">
+    <figure><button type="button" aria-label="放大小屏首页"><img src="assets/plantpal-current/home-spacing-photos-320x568.png" width="320" height="568" alt="四盆待浇，首页显示一盆"></button><figcaption>320 × 568</figcaption></figure>
+    <figure><button type="button" aria-label="放大大屏首页"><img src="assets/plantpal-current/home-spacing-photos-440x956.png" width="440" height="956" alt="四盆待浇，首页显示三盆"></button><figcaption>440 × 956</figcaption></figure>
+    <small>同一组模拟数据，4 盆待浇。两图按相同比例展示。</small>
+  </div>
+</section>
+<section id="iteration" class="story pad split"><div><small>首页迭代　·　早期测试反馈</small>
+<h2>为什么拿掉商店？</h2>
+<p>早期测试反馈提到页面太多、导航难懂，次要按钮也会分散注意力。我重新想了想，买回植物的第二天，用户打开 PlantPal 最想先做什么？</p>
+<p>买植物是偶尔的事，照料它却得持续好几个月。我保留了两版都有的「我的花园」，拿掉商店，把浇水清单放在首页。少了一个逛新品种的入口，用户却能在打开首页时直接看到待浇的植物。</p>
+<div class="choices"><button data-value="100">改版前 · 有商店</button><button data-value="0">改版后 · 无商店</button></div>
+<p class="research-check"><strong>还需要验证</strong>我会让两组新用户各用一版首页，找出书架上的绿萝并记一次浇水。观察他们第一下点在哪里、有没有选错盆、是否需要提示。</p>
+</div>
+<div class="compare"><div class="phone"><img src="assets/plantpal-current/home.png" alt="新版首页，已移除商店"><img class="shop" src="assets/plantpal-live/home-with-shop.png" alt="旧版首页，带商店入口"><b>↔</b><input type="range" aria-label="对比移除商店前后的首页" value="100"></div><small>左右拖动对比首页</small></div>
+</section>
+<section class="story pad detail-lab" id="details">
+<div class="lab-grid">
+<div class="lab-copy">
+<small>交互细节　 ·　 设计稿演示</small>
+<div class="choices" role="group" aria-label="切换交互细节">
+<button data-study="0">浇水反馈</button>
+<button data-study="1">识别失败</button>
+<button data-study="2">照片日记</button>
+</div>
+<article><h3>点下水滴，为什么不立刻打勾？</h3>
+<p>网络慢时，立刻打勾会让人误以为记录已经保存。我让水滴先慢慢填满，保存成功才打勾并更新进度。等待时多点几次也只记一笔，失败后可以在原处重试。</p></article>
+<article hidden><h3>识别失败，也能继续建档</h3>
+<p>一张模糊的照片可能让识别卡住。我保留原图，让用户看清上次拍了哪里，再决定换个角度重拍，或直接手动添加。即使认不出品种，也能先安排浇水。</p></article>
+<article hidden><h3>换一张照片，笔记留在原处</h3>
+<p>想看一片新叶长在哪儿，需要在特写和全景间来回看。缩略图让人直接跳到想看的角度。日期和观察留在原位，切换时就不用重新找那行字。</p></article>
+<button class="try-study"></button><span class="lab-status" aria-live="polite"></span>
+</div>
+<div class="lab-board"><div class="lab-strip"></div><div class="lab-caption"></div></div>
+</div>
+</section>
+<section id="connections" class="story pad"></section>
+<section class="story pad" id="impact"><small>项目交付</small>
+<div class="workbench" id="workbench">
+<h3>19 个界面与状态</h3>
+<div class="bench-layout"><div class="bench-list"><button data-proof="0" aria-expanded="true">01　Figma<span></span></button><p >我把识别、添加、浇水和日记排在同一张画布上。顺着第二行看，能看到识别失败的分支和浇水完成前后的状态。</p><button data-proof="1" aria-expanded="false">02　Framer<span></span></button><p hidden>我把拍照、上传和手动添加放在同一步。没有合适的照片时，用户也可以把植物存进花园。</p><button data-proof="2" aria-expanded="false">03　Supabase<span></span></button><p hidden>我通过 Supabase 接入 OpenAI 识别植物，并验证了访客保存的数据。刷新同一浏览器后，花园里仍能读到刚才添加的植物。</p></div><div class="proofs"><a href="assets/plantpal-recordings/figma-full-design.png" target="_blank"><img src="assets/plantpal-recordings/figma-full-design.png" alt="">Figma · 界面全览 ↗</a><a href="assets/plantpal-process/image17.png" target="_blank"><img src="assets/plantpal-process/image17.png" alt="">Framer · 照片上传 ↗</a><a href="assets/plantpal-recordings/supabase-garden.png" target="_blank"><img src="assets/plantpal-recordings/supabase-garden.png" alt="">Supabase · 花园记录 ↗</a></div></div></div></section>
+</div></div>
+ <dialog id="movie"><button aria-label="关闭">×</button><video controls playsinline muted loop src="assets/plantpal-recordings/guest-tour.mp4" preload="none"></video></dialog>
+ <dialog id="zoom"><button aria-label="关闭">×</button><img alt=""></dialog>
+</main>
+<footer id="shelf"><a class="next" href="case-skillswap-zh.html"><span>下一个作品</span><strong>SkillSwap ↗</strong></a>
+ <h2>全部作品</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="公寓户型图"><a href="case-plantpal-zh.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" aria-current="page"><i></i></a><a href="case-skillswap-zh.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift-zh.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler-zh.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect-zh.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton-zh.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway-zh.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" ><i></i></a><a href="case-fleura-zh.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" ><i></i></a><a href="case-cafe-zh.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="Sun Café" ><i></i></a><a href="case-museo-zh.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="Museo Vivo" ><i></i></a><a href="case-parfums-zh.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index-zh.html?intro=0">↖ 回到户型图</a></div><div class="shelves"><div><h3>日常产品</h3><a aria-current="page" href="case-plantpal-zh.html">PlantPal <span aria-hidden="true">●</span></a><a href="case-skillswap-zh.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift-zh.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>服务与系统</h3><a href="case-kohler-zh.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect-zh.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton-zh.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>互动实验</h3><a href="case-sway-zh.html">SWAY <span aria-hidden="true">↗</span></a><a href="case-fleura-zh.html">Fleura <span aria-hidden="true">↗</span></a><a href="case-cafe-zh.html">Sun Café <span aria-hidden="true">↗</span></a><a href="case-museo-zh.html">Museo Vivo <span aria-hidden="true">↗</span></a><a href="case-parfums-zh.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
+ <div class="end"><a href="index-zh.html?intro=0">↖ APT. SUN</a><a href="mailto:qiuqisun@gmail.com">Email</a><a href="https://www.linkedin.com/in/qiuqisun1008">LinkedIn</a><a href="#overview">↑ 顶部</a></div></footer>
+</body></html>

@@ -1,0 +1,69 @@
+body.home-page:has(.project-run.perspective) > header.site-header.in-work {background:#080a10;color:#fffaf0;--paint:#080a10;--type:#fffaf0;border-color:#fff2}
+.home-page:has(.perspective) .site-header.in-work .sun-mark img {filter:brightness(0) invert(86%) sepia(92%) saturate(900%) hue-rotate(330deg)}
+.project-run.perspective {background:#080a10;--guide-ink:#fff!important}
+.perspective .run-hud {background:radial-gradient(#bbd4ff32 .65px,transparent .85px) 50% / 9px 9px}
+.run-hud canvas {width:100%;height:100%;display:block}
+.project-run:not(.perspective) :is(.run-hud canvas,.atlas-hint),.perspective .work-prompt{display:none}
+.project-run.perspective .run-sheet {width:62vw;left:auto;margin-inline:auto}
+.perspective .chapter {height:var(--viewport);display:grid;place-items:center;pointer-events:none}
+.perspective .chapter .case-link {
+  pointer-events:auto;transform:var(--projection);height:100%;width:100%;min-height:0;
+  padding:0 8%;grid-template-rows:100%;
+}
+.perspective .chapter .case-link:before {
+  transform:scaleX(var(--rule,1));content:attr(data-index);position:absolute;top:calc(8% + var(--offset,0px));left:8%;right:8%;
+  padding-bottom:1.1em;border-bottom:1px solid currentColor;
+  font:14px ui-monospace,monospace;letter-spacing:.1em;
+}
+.perspective .chapter .vista {display:none}
+.perspective .chapter .case-link :is(.chapter-copy,.project-art) {transform:none;scale:none}
+.perspective .chapter .project-art img {box-shadow:none;translate:none}
+.perspective .case-cta {margin-top:1.25em}
+.perspective .chapter-copy h2 {font-size:min(4.2vw,8svh)}
+.perspective .chapter.peloton h2 {font-size:min(3.45vw,7svh)}
+.perspective .chapter-copy .pitch {font-size:clamp(15px,min(1.35vw,2.55svh),25px)}
+.perspective .chapter-copy .discipline,.perspective .case-cta {font-size:clamp(13px,1.08vw,20px)}
+.perspective .chapter .project-art {height:65%;min-width:0;min-height:0}
+.perspective .chapter .chapter-copy {padding-block:0}
+.perspective .waypoints {left:1.4vw}
+.perspective .waypoints a {width:11vw;justify-content:space-between;flex-direction:row-reverse}
+.perspective .waypoints a span {position:static;opacity:.65;font:clamp(10px,.95vw,15px) ui-monospace,monospace;padding:0;transform:none;background:none;color:white;text-shadow:0 1px 5px #000}
+.perspective .waypoints a:before,.perspective .waypoints a[aria-current]:before {width:4px;margin:0;background:#eee9}
+.perspective .waypoints a:is([aria-current],:hover) span {opacity:1;text-decoration:none;color:#fff}
+.perspective .waypoints a[aria-current]:before {background:white;box-shadow:0 0 8px white}
+.atlas-hint,.perspective .camera,.perspective .work-steps {position:absolute;color:white;background:#090c14df;border:1px solid #fff3;border-radius:2px;font:12px/1.35 ui-monospace,monospace;bottom:18px;top:auto;padding:11px 14px}
+.atlas-hint {left:50%;transform:translateX(-50%);white-space:nowrap}
+.perspective .camera {right:18px}
+.perspective .work-steps {left:18px;padding:0;gap:0}
+.perspective .work-steps button {height:39px}
+.perspective .work-steps svg {width:16px}
+@media(max-width:950px){
+ .project-run.perspective .run-sheet {width:74vw}
+ .perspective .waypoints {left:1vw}
+ .perspective .waypoints a {width:10vw}
+ .perspective .waypoints a:before {display:none}
+}
+@media(max-width:720px){
+ .project-run.perspective .run-sheet {width:82vw}
+ .perspective .chapter .case-link {grid-template-rows:44% 56%;padding:5% 7%}
+ .perspective .chapter .project-art {height:91%;margin:0}
+ .perspective .chapter .chapter-copy {padding:0}
+ .perspective .chapter-copy h2,.perspective .chapter.peloton h2 {font-size:min(8vw,5svh)}
+ .perspective .chapter-copy .pitch {font-size:min(4vw,2.1svh)}
+ .perspective .case-cta {margin-top:.6em}
+ .atlas-hint {top:10px;bottom:auto;font-size:10px;padding:7px}
+ .perspective .chapter .case-link:before {display:none}
+ .perspective .camera,.perspective .work-steps {bottom:10px}
+}
+.perspective .case-link:focus-visible{outline-color:#fff}
+@media(max-height:560px) and (min-width:721px){
+ .perspective .chapter-copy .pitch {font-size:13px}
+ .perspective .chapter-copy h2 {font-size:7vh}
+ .perspective .chapter .case-link:before {display:none}
+}
+.perspective .chapter .case-link {clip-path:var(--mask,inset(0))}
+
+.perspective .chapter .case-link .chapter-copy {transform:matrix(1,0,var(--ink,0),1,0,0)}
+.perspective .chapter .case-link .project-art {transform:matrix(1,0,calc(-1 * var(--ink,0)),1,0,0)}
+.perspective #project-sway .case-link .project-art {transform:none}
+@media(min-width:951px){.project-run.perspective .run-sheet{width:56vw}}

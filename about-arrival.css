@@ -1,0 +1,756 @@
+/* Match the last frame of the sun dive, keeping the shared navigation still. */
+@property --sun-aperture {
+  syntax: '<percentage>';
+  inherits: false;
+  initial-value: -32%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-sun-entry]::after {
+    content: '';
+    position: fixed;
+    inset: var(--header) 0 0;
+    z-index: 31;
+    pointer-events: none;
+    background: radial-gradient(
+      circle at 50% 48%,
+      #fff3cf00 calc(var(--sun-aperture, -32%) - 42%),
+      #fff2c955 calc(var(--sun-aperture, -32%) - 16%),
+      #ffe9acc0 calc(var(--sun-aperture, -32%) + 6%),
+      #fff3cf calc(var(--sun-aperture, -32%) + 32%)
+    );
+    animation: sun-arrival 650ms cubic-bezier(0.28, 0.32, 0.44, 1) both;
+  }
+}
+
+@keyframes sun-arrival {
+  from {
+    opacity: 1;
+  }
+  43% {
+    opacity: 0.91;
+  }
+  to {
+    --sun-aperture: 126%;
+    opacity: 0;
+  }
+}
+
+:root {
+  --paint: #0b2437;
+  --type: #effaf7;
+  --signal: #91f6da;
+  background: #071421;
+}
+body.about-orbit {
+  --ink: var(--type);
+  --sans: 'Figtree', '975 Yuan SC', 'PingFang SC', system-ui, sans-serif;
+  --edge: clamp(22px, 2.35vw, 54px);
+  margin: 0;
+  padding: 0;
+  background: #081429;
+  color: var(--ink);
+  isolation: isolate;
+}
+body.about-orbit > header.site-header {
+  background: linear-gradient(104deg, #081928a8, #0f39406b 68%, #1a244da6);
+  border-bottom-color: #c5ffed28;
+}
+body.about-orbit > .site-header > .home-links a[aria-current],
+.about-orbit .mission a:hover,
+.about-orbit button:hover {
+  color: var(--signal);
+}
+.about-orbit .site-header .sun-mark img {
+  filter: brightness(0) saturate(100%) invert(82%) sepia(81%) saturate(936%) hue-rotate(329deg);
+}
+.about-orbit .site-header .portfolio-language a[aria-current] {
+  background: var(--signal);
+}
+.about-orbit .sun-cursor {
+  mix-blend-mode: normal;
+}
+.about-orbit ::selection {
+  color: #061a2d;
+  background: var(--signal);
+}
+.about-orbit [hidden] {
+  display: none !important;
+}
+.about-orbit :is(button, a):focus-visible {
+  outline: 2px solid var(--signal);
+  outline-offset: 5px;
+}
+.aurora-sky {
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 80% 16%, #07465a88, transparent 60%),
+    linear-gradient(151deg, #0b2a469c, #070e20c9 57%, #1b235480),
+    url('./assets/cosmos/sky.webp') center / cover;
+}
+.aurora-sky::before,
+.aurora-sky::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  mix-blend-mode: screen;
+}
+.aurora-sky::before {
+  background: url('./assets/cosmos/aurora-stars.webp') center / cover;
+  opacity: 0.88;
+}
+.aurora-sky::after {
+  inset: -8%;
+  background: url('./assets/cosmos/aurora-veil.webp') 68% 12% / 100% 100% no-repeat;
+  transform-origin: 74% 50%;
+}
+@keyframes drift-light {
+  0% {
+    transform: translate(-3%, -3%) skewX(-7deg);
+  }
+  50% {
+    transform: translate(1%, 2%) skewX(2deg) scaleY(1.13);
+  }
+  100% {
+    transform: translate(3%, -2%) skewX(-3deg) scale(1.12, 1.16);
+  }
+}
+.mission {
+  position: relative;
+  top: 0;
+  width: 100%;
+  height: calc(100svh - var(--header));
+  margin: var(--header) 0 0;
+}
+.about-orbit .collection .artifact:focus-visible {
+  outline: none;
+}
+.collection .artifact:focus-visible span {
+  color: var(--signal);
+  text-decoration: underline 2px;
+  text-underline-offset: 5px;
+}
+.archive-title {
+  position: absolute;
+  height: 1px;
+  width: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.archive-scene,
+.flight-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.archive-scene {
+  opacity: 0;
+}
+.flight-path {
+  color: #caffe9;
+  fill: none;
+  opacity: 0;
+  stroke: currentColor;
+  stroke-width: 1;
+}
+.flight-path > path {
+  stroke-opacity: 0.44;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.flight-path g {
+  fill: currentColor;
+  stroke: none;
+}
+[data-view='archive'] .flight-path {
+  opacity: 1;
+}
+[data-view='archive'] .flight-path > path {
+  stroke-dashoffset: 0;
+}
+.mission button {
+  color: inherit;
+  padding: 0;
+  background: none;
+  text-align: center;
+}
+.artifact,
+.turn-object {
+  position: absolute;
+  left: var(--x);
+  top: var(--y);
+  width: var(--w);
+  height: var(--h);
+  transform: translate(-50%, -50%);
+  touch-action: manipulation;
+}
+.artifact img {
+  position: absolute;
+  width: var(--sprite);
+  max-width: none;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.case-file img:nth-child(2),
+[data-view='archive'] .case-file img:first-child {
+  display: none;
+}
+[data-view='archive']:not(.live-scene) .case-file img:nth-child(2) {
+  display: block;
+}
+.live-scene .artifact img,
+.live-scene .turn-object img {
+  display: none;
+}
+.collection .artifact img {
+  top: calc(50% - 14px);
+}
+.live-scene .archive-scene {
+  opacity: 1;
+}
+.artifact span,
+.turn-object span {
+  position: absolute;
+  left: 50%;
+  top: calc(100% - 28px);
+  transform: translate(-50%, 0);
+  font-size: clamp(16px, 1.36vw, 22px);
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-shadow: 0 2px 8px #04111f;
+  white-space: nowrap;
+}
+.artifact .open-note {
+  top: 20%;
+  left: 100%;
+  transform: rotate(-7deg);
+  font:
+    600 clamp(24px, 2.3vw, 40px) / 1.2 'Bradley Hand',
+    'Segoe Print',
+    cursive;
+  color: #fff2af;
+}
+.open-note:lang(zh) {
+  font-family: 'Kaiti SC', 'STKaiti', serif;
+}
+.open-note svg {
+  position: absolute;
+  right: 53%;
+  top: 98%;
+  width: 73%;
+}
+.mission button svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.artifact .close-note {
+  top: 100%;
+  font-size: clamp(14px, 1.08vw, 18px);
+  color: #d8e3eb;
+  font-weight: 500;
+}
+[data-view='cover'] .close-note,
+.mission:not([data-view='cover']) .open-note {
+  display: none;
+}
+.mission .return-link,
+.archive-resume,
+.signature {
+  position: absolute;
+  left: var(--edge);
+  bottom: clamp(20px, 3.6svh, 42px);
+  font-size: clamp(16px, 1.26vw, 21px);
+  font-weight: 560;
+}
+.signature {
+  display: grid;
+  gap: 3px;
+}
+.signature strong {
+  font-weight: 610;
+  font-size: clamp(26px, 2.3vw, 40px);
+  letter-spacing: -0.045em;
+}
+.signature span {
+  color: #c2d5df;
+  font-weight: 480;
+  font-size: clamp(14px, 1.15vw, 18px);
+}
+.mission:not([data-view='cover']) .signature {
+  display: none;
+}
+.archive-resume {
+  left: auto;
+  right: var(--edge);
+  border-bottom: 1px solid;
+  padding: 5px 0;
+}
+.mission .return-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  top: 18px;
+  bottom: auto;
+  min-height: 44px;
+  z-index: 2;
+}
+.mission .return-link svg,
+.film-controls svg {
+  width: 26px;
+  display: block;
+}
+.return-link svg,
+.film-controls button:first-child svg {
+  transform: rotate(180deg);
+}
+.mission .turn-object {
+  cursor: grab;
+  display: grid;
+  place-items: center;
+  touch-action: pan-y;
+  user-select: none;
+}
+.mission .turn-object:active {
+  cursor: grabbing;
+}
+.turn-object img {
+  position: absolute;
+  width: var(--sprite);
+  max-width: none;
+}
+.turn-object span {
+  top: 100%;
+  font: 500 15px/1.5 var(--sans);
+  color: #b4cdda;
+  opacity: 0.86;
+}
+.turn-object span::before {
+  content: '↔';
+  font-size: 1.25em;
+  margin-right: 0.5em;
+}
+.mission:not(.live-scene) .turn-object {
+  cursor: default;
+}
+.mission:not(.live-scene) .turn-object span {
+  visibility: hidden;
+}
+.mission::before {
+  content: '';
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, #07152d80 65%, #05132755);
+  pointer-events: none;
+  opacity: 0;
+}
+.mission[data-detail]::before {
+  opacity: 1;
+}
+.reading {
+  position: absolute;
+  left: 51%;
+  width: min(43%, 650px);
+  top: 50%;
+  transform: translateY(-50%);
+  max-height: calc(100% - 140px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: 10px 12px;
+  color: #f3fbff;
+  scroll-padding: 12px;
+  text-shadow: 0 1px 8px #05112c54;
+}
+.reading h2 {
+  outline: none;
+  font: 600 clamp(42px, 5vw, 86px) / 1.04 var(--sans);
+  letter-spacing: -0.052em;
+  text-transform: none;
+  margin: 0 0 clamp(22px, 3.2vh, 40px);
+}
+.reading h2:lang(zh) {
+  font-size: clamp(34px, 3.7vw, 65px);
+  letter-spacing: -0.035em;
+}
+.reading p,
+.reading dd {
+  margin: 0;
+  font: 440 clamp(17px, 1.4vw, 23px) / 1.55 var(--sans);
+  color: #e4f0fa;
+  text-wrap: pretty;
+}
+.reading dl {
+  margin: 0;
+}
+.reading dt {
+  font-size: clamp(20px, 1.7vw, 28px);
+  letter-spacing: -0.02em;
+  margin: 1.04em 0 0.18em;
+  font-weight: 600;
+}
+.address-book {
+  display: flex;
+  gap: 26px;
+  margin: 32px 0 2px;
+}
+.address-book a {
+  font-size: clamp(17px, 1.4vw, 21px);
+  color: var(--signal);
+  text-decoration: underline;
+  text-underline-offset: 5px;
+}
+.examples a {
+  padding: 1em 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4em 16px;
+  font-size: clamp(18px, 1.56vw, 26px);
+  border-block-start: 1px solid #b0fded4a;
+}
+.examples strong {
+  font-weight: 560;
+  letter-spacing: -0.025em;
+}
+.examples span {
+  font-size: 0.82em;
+  color: var(--signal);
+}
+[data-page='life'] {
+  width: min(100%, 49svh, 490px);
+  margin: auto;
+}
+[data-page='life'] h2 {
+  font-size: clamp(28px, 3vw, 50px);
+  margin-bottom: 20px;
+  text-align: center;
+}
+.album {
+  position: relative;
+  touch-action: pan-y;
+  user-select: none;
+}
+.album .previous-print {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+.album figure {
+  position: relative;
+  margin: 0;
+}
+.album img {
+  width: 100%;
+  height: min(46svh, 490px);
+  object-fit: cover;
+  object-position: var(--focal);
+  display: block;
+  border: 5px solid #edf2ed;
+  pointer-events: none;
+}
+.album figcaption {
+  text-align: center;
+  margin-top: 15px;
+  color: #fff6cf;
+  transform: rotate(-2deg);
+  font:
+    600 clamp(21px, 1.9vw, 30px) / 1.2 'Bradley Hand',
+    'Kaiti SC',
+    cursive;
+}
+.film-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 6px;
+}
+.film-controls button {
+  display: grid;
+  place-items: center;
+  width: 45px;
+  height: 45px;
+}
+.film-controls span {
+  font: 500 13px/1 var(--mono);
+  color: #c7dbea;
+}
+@keyframes write-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes tip-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .aurora-sky::after {
+    animation: drift-light 18s ease-in-out infinite alternate;
+  }
+  .mission::before {
+    transition: opacity 0.6s;
+  }
+  .flight-path {
+    transition: opacity 0.25s;
+  }
+  [data-view='archive'] .flight-path {
+    transition: opacity 0.55s 0.47s;
+  }
+  [data-view='archive'] .flight-path > path {
+    transition: stroke-dashoffset 0.8s 0.45s;
+  }
+  .reading article {
+    animation: write-in 0.42s 0.23s both;
+  }
+  .album figcaption {
+    animation: tip-in 0.22s both;
+  }
+  .artifact span {
+    transition: color 0.24s;
+  }
+  .mission:not(.live-scene) .artifact img {
+    transition: transform 0.22s;
+  }
+  .mission:not(.live-scene) .artifact:hover img {
+    transform: translate(-50%, -50%) scale(1.055);
+  }
+  .open-note,
+  .turn-object span {
+    animation: tip-in 0.4s 0.55s both;
+  }
+}
+@media (max-width: 1024px) and (max-aspect-ratio: 9/10), (max-width: 550px) {
+  body.about-orbit {
+    --edge: 19px;
+  }
+  .aurora-sky::after {
+    background-size: auto 100%;
+    background-position: 72% 0;
+  }
+  .artifact .open-note {
+    top: calc(100% + 46px);
+    left: 61%;
+    font-size: 26px;
+  }
+  .open-note svg {
+    top: auto;
+    right: 96%;
+    bottom: 50%;
+    transform: rotate(88deg);
+    width: 69px;
+  }
+  .mission .return-link {
+    top: 4px;
+    font-size: 15px;
+    gap: 7px;
+  }
+  .mission .return-link svg {
+    width: 22px;
+  }
+  .reading {
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: none;
+    overflow: visible;
+    transform: none;
+    padding: var(--reading-top) 7vw 90px;
+    pointer-events: none;
+  }
+  .reading article {
+    pointer-events: auto;
+    max-width: 625px;
+    margin-inline: auto;
+  }
+  .reading article[data-page='life'] {
+    max-width: 460px;
+  }
+  .reading h2,
+  .reading h2:lang(zh) {
+    font-size: clamp(30px, 8.5vw, 48px);
+    margin-bottom: 18px;
+  }
+  .reading dt {
+    margin-top: 0.85em;
+  }
+  .reading p,
+  .reading dd {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .mission[data-detail] {
+    height: auto;
+    min-height: calc(100svh - var(--header));
+  }
+  .mission[data-detail] .archive-resume {
+    bottom: 23px;
+  }
+  .mission[data-detail] .archive-scene {
+    height: calc(100svh - var(--header));
+  }
+  [data-page='life'] {
+    width: 100%;
+  }
+  [data-page='life'] h2 {
+    font-size: 26px;
+    margin-bottom: 12px;
+  }
+  .album img {
+    height: clamp(195px, 32svh, 420px);
+  }
+  .album figcaption {
+    margin-top: 12px;
+  }
+  .signature strong {
+    font-size: 24px;
+  }
+  .signature span {
+    font-size: 13px;
+  }
+  .artifact span {
+    font-size: 15px;
+  }
+  .turn-object span {
+    font-size: 13px;
+  }
+  .mission[data-detail]::before {
+    background: linear-gradient(transparent 25%, #020c2091 58%);
+  }
+}
+@media (max-height: 530px) and (orientation: landscape) {
+  .mission .return-link {
+    top: 3px;
+  }
+  .artifact .open-note {
+    left: 108%;
+    top: 20%;
+  }
+  .open-note svg {
+    top: 83%;
+    transform: none;
+    width: 55px;
+  }
+  .artifact span:not(.open-note) {
+    font-size: 14px;
+  }
+  .collection .artifact span {
+    text-shadow:
+      0 0 3px #061528,
+      0 2px 4px #061528;
+  }
+  .archive-resume,
+  .signature {
+    bottom: 10px;
+  }
+  .signature span {
+    display: none;
+  }
+  .turn-object span {
+    font-size: 12px;
+  }
+}
+@media (max-height: 660px) and (min-width: 551px) and (orientation: landscape) {
+  .reading {
+    top: 47%;
+    width: 46%;
+    left: 50%;
+    max-height: calc(100% - 64px);
+    padding-block: 4px;
+  }
+  .reading h2,
+  .reading h2:lang(zh) {
+    font-size: clamp(24px, 5vw, 40px);
+    margin-bottom: 14px;
+  }
+  .reading dt {
+    font-size: 17px;
+    margin-top: 12px;
+  }
+  .reading dd,
+  .reading p {
+    font-size: 15px;
+    line-height: 1.38;
+  }
+  .address-book {
+    margin-top: 18px;
+  }
+  .address-book a {
+    font-size: 15px;
+  }
+  .examples a {
+    font-size: 16px;
+    padding: 0.7em 0;
+  }
+  .reading [data-page='life'] {
+    width: min(100%, 65svh);
+    position: relative;
+  }
+  .reading [data-page='life'] h2 {
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .album img {
+    height: calc(100svh - var(--header) - 177px);
+    border-width: 3px;
+  }
+  .album figcaption {
+    margin-top: 6px;
+    font-size: 17px;
+  }
+  .film-controls {
+    margin-top: 0;
+  }
+  .film-controls button {
+    height: 36px;
+  }
+  .mission[data-detail] .archive-resume {
+    bottom: 10px;
+  }
+}
+@media (min-width: 681px) and (max-width: 1024px) and (max-aspect-ratio: 9/10) {
+  .artifact .open-note {
+    font-size: 34px;
+  }
+  .reading article {
+    margin-inline: auto;
+  }
+  .reading dd,
+  .reading p {
+    font-size: 20px;
+  }
+  .artifact span {
+    font-size: 19px;
+  }
+}
+@media (max-width: 550px) and (max-height: 650px) {
+  .mission .archive-resume {
+    bottom: 9px;
+    font-size: 14px;
+  }
+  .artifact span,
+  .artifact .close-note {
+    font-size: 13px;
+  }
+}

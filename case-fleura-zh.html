@@ -1,170 +1,199 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fleura · 花间插花室｜Aurora Sun</title>
-    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./sway-project.css" />
-    <link rel="stylesheet" href="./fleura-project.css" />
-    <meta name="description" content="An interactive floral atelier by Aurora Sun. Pick flowers, trace the stems and send a bouquet as a postcard." />
-    <meta property="og:title" content="Fleura · Aurora Sun" />
-    <meta property="og:image" content="https://aurorasunportfolio.com/assets/fleura/cover.webp" />
-  <link rel="alternate" hreflang="en" href="./case-fleura.html" />
-    <link rel="alternate" hreflang="zh-CN" href="./case-fleura-zh.html" />
-    <link rel="stylesheet" href="./portfolio-language.css" />
-    <script src="./portfolio-language.js" defer></script>
-  </head>
-  <body class="content-page case-page sway-case fleura-case">
-    <div class="grain" aria-hidden="true"></div>
+<html lang="zh-CN" data-theme="fleura" style="--tint:#eee6db" data-study="study-fleura-zh.html">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Fleura | Aurora Sun</title><meta name="description" content="我为不熟悉花材的送礼者设计了一间线上插花室。挑一束喜欢的花，或让 AI 把参考图变成三维草稿。每一枝都能亲手改，最后连同留言一起寄出。">
+ <link rel="icon" href="assets/voyage/home.webp"><link rel="alternate" hreflang="en" href="case-fleura.html"><link rel="alternate" hreflang="zh-CN" href="case-fleura-zh.html">
+ <link rel="stylesheet" href="assets/fonts/figtree/font.css"><link rel="stylesheet" href="case-book.css?v=17">
+ <script src="case-book.js?v=20" defer></script>
+ <link rel="stylesheet" href="case-evidence.css?v=19"><link rel="stylesheet" href="fleura-story.css?v=4"><script defer src="fleura-demo.js?v=2"></script>
+ <link rel="stylesheet" href="case-rooms.css?v=18"><script src="case-rooms.js?v=19" defer></script>
+ <link rel="stylesheet" href="./apartment/elevator.css?v=75"><script src="./apartment/elevator.js?v=75"></script></head><body>
+ <header><div class="bar"><a class="brand" href="index-zh.html?intro=0" aria-label="返回公寓"><svg class="apt-sun" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32"><g stroke="#ed671f" stroke-width="2.2" stroke-linecap="round"><path transform="rotate(0 20 20)" d="M20 2v4"/><path transform="rotate(36 20 20)" d="M20 2v4"/><path transform="rotate(72 20 20)" d="M20 2v4"/><path transform="rotate(108 20 20)" d="M20 2v4"/><path transform="rotate(144 20 20)" d="M20 2v4"/><path transform="rotate(180 20 20)" d="M20 2v4"/><path transform="rotate(216 20 20)" d="M20 2v4"/><path transform="rotate(252 20 20)" d="M20 2v4"/><path transform="rotate(288 20 20)" d="M20 2v4"/><path transform="rotate(324 20 20)" d="M20 2v4"/></g><circle cx="20" cy="20" r="11.5" fill="#ff9138"/><g fill="#492313"><circle cx="16.5" cy="18" r="1.4"/><circle cx="23.5" cy="18" r="1.4"/></g><path d="M16.8 22q3.2 4 6.4 0" fill="none" stroke="#492313" stroke-linecap="round" stroke-width="1.6"/></svg> AURORA SUN</a>
+ <details><summary>本篇目录</summary><nav><a href="#cover">Fleura</a><a href="#contribution">我的贡献与商业判断</a><a href="#leaf-2"><span>01</span>产品演示</a><a href="#challenge"><span>02</span>设计机会</a><a href="#inspiration"><span>03</span>人机协作</a><a href="#leaf-3"><span>04</span>三维交互</a><a href="#structure"><span>05</span>创作路径</a><a href="#leaf-4"><span>06</span>视觉与赠礼</a><a href="#launch"><span>07</span>交付与验证</a><a href="#shelf">全部作品</a></nav></details>
+ <a href="#shelf" class="catalog">全部作品</a><a href="about-zh.html" class="about">关于我</a>
+ <a id="lang" href="case-fleura.html">EN</a></div><div class="progress"></div></header>
+ <main><section id="cover">
+ <div class="fl-intro">
+   <span class="overline">交互设计 · AI 产品设计</span>
+   <h1><img src="assets/fleura/story/signature.svg" alt="Fleura" width="2003" height="1006"></h1>
+   <p>让 AI 把一张照片变成三维花束。<br>你亲手改好每一枝，写一句话，寄给朋友。</p>
+   <div class="hero-links"><a href="#film" data-watch><span aria-hidden="true">▶</span> 观看演示 · 0:18</a>
+   <a href="https://aurorasun1008.github.io/fleura-atelier/" target="_blank" rel="noopener noreferrer">体验网站 ↗</a></div>
+  </div>
+  <figure class="fl-hero-art"><img src="assets/fleura/story/cinder.webp" fetchpriority="high" width="1024" height="1536" alt="余烬之舞，Fleura 网站首页的红色花束"></figure>
+  <div class="fl-credit"><span>个人项目　/　两周</span><span>独立设计与开发　/　Codex 辅助</span><span>Web　/　电脑与手机</span><i>余烬之舞</i></div></section>
+ <div class="route"><a href="#leaf-2"><span>01</span>产品演示</a><a href="#challenge"><span>02</span>设计机会</a><a href="#inspiration"><span>03</span>人机协作</a><a href="#leaf-3"><span>04</span>三维交互</a><a href="#structure"><span>05</span>创作路径</a><a href="#leaf-4"><span>06</span>视觉与赠礼</a><a href="#launch"><span>07</span>交付与验证</a></div>
 
-    <header class="site-header">
-      <a class="header-back-link" href="./playground-zh.html#fleura">返回</a>
-      <a class="brand" href="./index-zh.html">aurora sun</a>
-      <nav class="page-nav" aria-label="主导航">
-        <a href="./index-zh.html">首页</a>
-        <a href="./work-zh.html">作品</a>
-        <a href="./playground-zh.html" aria-current="page">我的桌面</a>
-        <a href="./about-zh.html">关于</a>
-      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="overview fleura-title glasshouse glasshouse-title fl-frame stems stems-title print print-title postcard postcard-title">
-    <a href="./case-fleura.html" lang="en" hreflang="en" aria-label="English">EN</a>
-    <a href="./case-fleura-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
-  </span></nav>
-    </header>
+  <section class="chapter walkthrough" id="leaf-2" data-part="0" aria-labelledby="leaf-2-title">
+   <div class="eyeline"><b>01</b>产品演示</div><h2 id="leaf-2-title">一张照片，怎样变成一份礼物？</h2>
+  <figure class="fl-film" id="film">
+   <video playsinline muted controls preload="none" width="1440" height="900" poster="assets/fleura/story/shop-zh.webp" src="assets/fleura/story/walk-zh.mp4" aria-label="18 秒无声产品演示，从逛花店到写花笺"></video>
+   <div class="cues" role="group" aria-label="跳转到演示片段"><button type="button" data-sec="0"><small>00:00</small>逛花店</button><button type="button" data-sec="2"><small>00:02</small>翻花册</button><button type="button" data-sec="4"><small>00:04</small>读图选花</button><button type="button" data-sec="8"><small>00:08</small>逐枝调整</button><button type="button" data-sec="14"><small>00:14</small>写花笺</button></div>
+   <figcaption>实机录屏 · 翻阅花册、上传参考图、旋转花束、给一枝绣球试色，最后写下留言。AI 读图和精修使用已保存的「蓝绢微光」结果。</figcaption>
+  </figure>
+ </section>
 
-    <nav class="case-rail" aria-label="Fleura 章节">
-      <a href="#overview" data-case-link="overview" data-label="项目概览" aria-label="项目概览"><span></span></a>
-      <a href="#glasshouse" data-case-link="glasshouse" data-label="花房" aria-label="花房"><span></span></a>
-      <a href="#stems" data-case-link="stems" data-label="花茎" aria-label="花茎"><span></span></a>
-      <a href="#print" data-case-link="print" data-label="成片" aria-label="成片"><span></span></a>
-      <a href="#postcard" data-case-link="postcard" data-label="明信片" aria-label="明信片"><span></span></a>
-    </nav>
+ <section class="chapter problem" id="challenge" data-part="1" aria-labelledby="challenge-title">
+   <div class="eyeline"><b>02</b>设计机会</div><h2 id="challenge-title">记得朋友喜欢的蓝，<br>却叫不出花名。</h2>
+  <div class="problem-art"><figure><a class="enlarge" href="assets/fleura/story/girl.webp" aria-label="放大 · 维米尔《戴珍珠耳环的少女》"><img style="aspect-ratio:auto 1152 / 1364" loading="lazy" src="assets/fleura/story/girl.webp" alt="维米尔《戴珍珠耳环的少女》"></a><figcaption>设计场景 · 维米尔《戴珍珠耳环的少女》</figcaption></figure></div>
+  <div class="premise">
+   <p>假如朋友喜欢这幅画，我想送她一束有头巾那抹蓝、又带一点珍珠光泽的花。打开花材库，我却不知道先选哪一枝。</p>
+   <p>我从三款产品的公开流程里找线索。送礼工具把步骤排得很清楚，专业工具能复用花材配方，图像生成工具能理解参考图。把三者放在一起，我想验证一个想法。</p>
+   <strong>如果系统先搭好一束花，新手能否只改一朵，就让礼物有自己的心意？</strong>
+  </div>
+  <div id="comparison" class="research">
+   <h3>三个产品，三项取舍</h3><div class="fl-research"><article>
+   <h3><a href="https://digibouquet.net/faq" target="_blank" rel="noopener noreferrer">DigiBouquet ↗</a></h3>
+   <p>先选至少三种花，再配绿叶、写留言，最后生成链接。 每一步都很明确，但手上只有照片时，第一步仍要自己判断该选哪些花。</p><p><strong>设计选择</strong> 同样用链接送花，起点则可以是一张参考图或一束现成的花。</p>
+  </article><article>
+   <h3><a href="https://bloomypro.com/" target="_blank" rel="noopener noreferrer">BloomyPro ↗</a></h3>
+   <p>花艺从业者能复用配方、调整花束、核算成本并展示设计。 复用配方能省下从零开始的功夫。库存和报价对花店很重要，送一张数字花笺却用不上。</p><p><strong>设计选择</strong> 把花册里的作品做成可拆开的起点，选中一枝再显示它的工具。</p>
+  </article><article>
+   <h3><a href="https://helpx.adobe.com/firefly/mobile/generate-images-with-text-to-image/generate-images-using-text-prompts/create-images-from-text-prompts.html" target="_blank" rel="noopener noreferrer">Adobe Firefly ↗</a></h3>
+   <p>可以分开指定构图参考和风格参考。 能分别控制布局和画风，但生成一张图后，如何只改其中一枝？</p><p><strong>设计选择</strong> 先保存每枝花的位置和颜色。精修只生成成片，原稿仍可编辑。</p>
+  </article></div>
+  </div>
+ </section>
 
-    <main class="sway-story fleura-story">
-      <section class="sw-overview" id="overview" data-case-section="overview" aria-labelledby="fleura-title">
-        <div class="sw-intro">
-          <p class="sw-label">线上插花 / 2026</p>
-          <h1 id="fleura-title">Fleura</h1>
-          <p>走进花房，挑几枝喜欢的花。亲手插好，再写成一张明信片送出去。</p>
-          <div class="sw-actions">
-            <a class="sw-action" href="https://aurorasun1008.github.io/fleura-atelier/" target="_blank" rel="noopener noreferrer">体验 Fleura</a>
-            <a class="sw-text" href="#postcard">看明信片</a>
-          </div>
-        </div>
-        <figure class="sw-film">
-          <video controls muted autoplay loop playsinline preload="metadata" width="1440" height="900" poster="./assets/fleura/cover.webp" src="./assets/fleura/letters.mp4" aria-label="Fleura 首页，花瓣飘落，花束随之切换"></video>
-          <figcaption>滑动花束看花瓣飘落，滑动底栏快速换花。</figcaption>
-        </figure>
-        <dl class="sw-credits">
-          <div><dt>我的角色</dt><dd>交互设计与开发</dd></div>
-          <div><dt>平台</dt><dd>桌面与移动网页</dd></div>
-          <div><dt>技术</dt><dd>Three.js, WebGL, Canvas</dd></div>
-          <div><dt>AI 编程协作</dt><dd>Codex</dd></div>
-        </dl>
-      </section>
+ <section class="chapter ai-study" id="inspiration" data-part="2" aria-labelledby="inspiration-title">
+   <div class="eyeline"><b>03</b>人机协作</div><h2 id="inspiration-title">AI 读懂画里的线索，<br>你决定留下哪一枝。</h2>
+  <p class="standfirst">我把 AI 的输出设计成一份可修改的花材清单。它从 95 种花材和 17 款包装里选择，生成的「蓝绢微光」有八枝，每枝都有自己的位置、颜色和朝向。</p>
+  <div class="translation">
+   <figure><img src="assets/fleura/story/girl.webp" width="1152" height="1364" loading="lazy" alt="蓝头巾与珍珠耳环"><figcaption>01　参考图</figcaption></figure>
+   <figure><div class="extract"><span>蓝绢</span><span>珍珠</span><span>金色反光</span></div><figcaption>02　视觉线索</figcaption></figure>
+   <figure><a class="enlarge" href="assets/fleura/story/model.webp" aria-label="放大 · 蓝绢微光的三维原稿"><img style="aspect-ratio:auto 1536 / 1536" loading="lazy" src="assets/fleura/story/model.webp" alt="蓝绢微光的三维原稿"></a><figcaption>03　可编辑原稿</figcaption></figure>
+   <figure><a class="enlarge" href="assets/fleura/story/pearl.webp" aria-label="放大 · 线上精修后的蓝绢微光"><img style="aspect-ratio:auto 1536 / 1536" loading="lazy" src="assets/fleura/story/pearl.webp" alt="线上精修后的蓝绢微光"></a><figcaption>04　精修成片</figcaption></figure>
+  </div>
+  <div class="callouts">
+   <div class="pin-art"><figure><a class="enlarge" href="assets/fleura/story/analysis.webp" aria-label="放大 · 灵感定制界面，参考图、花束预览、推荐理由与染色选项"><img style="aspect-ratio:auto 956 / 774" loading="lazy" src="assets/fleura/story/analysis.webp" alt="灵感定制界面，参考图、花束预览、推荐理由与染色选项"></a><figcaption>「蓝绢微光」· 选择标注查看设计决策</figcaption></figure>
+    <button type="button" data-pin="0" style="left:35%;top:24%" aria-label="从图片开始" aria-pressed="true">1</button><button type="button" data-pin="1" style="left:93%;top:78%" aria-label="解释推荐的依据" aria-pressed="false">2</button><button type="button" data-pin="2" style="left:42%;top:67%" aria-label="把决定交还给人" aria-pressed="false">3</button>
+   </div><div class="notes"><div><button type="button" data-pin="0" aria-pressed="true"><small>01</small>从图片开始</button><p>旧版只取颜色，换上维米尔的画，上一份波点裙示例仍在推荐粉玫瑰。现在换图会清掉示例，保留自己写的要求。</p></div><div><button type="button" data-pin="1" aria-pressed="false"><small>02</small>解释推荐的依据</button><p>蓝绢的弧线对应靛蓝绣球，珍珠的亮点对应白玫瑰与铃兰。我把依据放在预览旁，让人能对照原画判断。</p></div><div><button type="button" data-pin="2" aria-pressed="false"><small>03</small>把决定交还给人</button><p>先在预览中试色或换搭配。只有选定方案，才把花枝、染色和包装一起带进三维插花室。</p></div></div>
+  </div>
+  <p class="boundary">选图后先在本机预览，确认分析才发送缩小的图片。等待时可取消，换图后旧结果会失效。即使服务超时，仍能手动搭配。</p>
+ </section>
 
-      <section class="sw-section" id="glasshouse" data-case-section="glasshouse" aria-labelledby="glasshouse-title">
-        <div class="sw-split">
-          <div>
-            <h2 id="glasshouse-title">穿过拱门</h2>
-          </div>
-          <div class="sw-copy">
-            <p>起初，花店尽头的拱门只是一幅背景。我把两个全景空间接起来，让人能走进去，认出花名，再把选好的花带回插花室。</p>
-          </div>
-        </div>
-        <figure class="fl-walk">
-          <div class="fl-steps" role="group" aria-label="选择花店中的场景">
-            <button type="button" data-stop="passage" aria-pressed="true" aria-controls="fl-frame">拱门</button>
-            <button type="button" data-stop="glasshouse" aria-pressed="false" aria-controls="fl-frame">花房</button>
-            <button type="button" data-stop="tulip" aria-pressed="false" aria-controls="fl-frame">选花</button>
-            <button type="button" data-stop="basket" aria-pressed="false" aria-controls="fl-frame">花篮</button>
-            <button type="button" data-stop="studio3" aria-pressed="false" aria-controls="fl-frame">插花室</button>
-          </div>
-          <div id="fl-frame" aria-live="polite">
-            <img data-view="passage" src="./assets/fleura/passage.jpg" width="1440" height="900" alt="花店拱门后的玻璃花房" loading="lazy" />
-            <img data-view="glasshouse" src="./assets/fleura/glasshouse.jpg" width="1440" height="900" alt="玻璃穹顶下，小路两旁布满花圃" loading="lazy" hidden />
-            <img data-view="tulip" src="./assets/fleura/tulip.jpg" width="1440" height="900" alt="花房中的郁金香及花材介绍" loading="lazy" hidden />
-            <img data-view="basket" src="./assets/fleura/basket.jpg" width="1440" height="900" alt="花篮里有两枝郁金香和一枝雏菊" loading="lazy" hidden />
-            <img data-view="studio3" src="./assets/fleura/studio3.jpg" width="1440" height="900" alt="相同的三枝花进入插花室，插在圆形白瓷瓶中" loading="lazy" hidden />
-          </div>
-          <figcaption>两枝郁金香和一枝雏菊，从花房到花瓶。 <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#glasshouse" target="_blank" rel="noopener noreferrer">进入花房</a></figcaption>
-        </figure>
-      </section>
+ <section class="chapter studio-story" id="leaf-3" data-part="3" aria-labelledby="leaf-3-title">
+   <div class="eyeline"><b>04</b>三维交互</div><h2 id="leaf-3-title">两朵一样的绣球，<br>只改其中一朵。</h2>
+  <div class="studio-text">
+   <p>花材库按品种分类，插花时却要区分每一枝。我把添加新花和编辑已有花枝拆开，选中后才显示它的属性。</p>
+   <p class="task">试试看。选中 8 号绣球，给它换个颜色，再转到侧面看看 6 号。</p>
+   <p>拖花朵改变位置，拖空白处转动视角。花头互相遮挡时，可从列表直接选择。恢复原色只影响当前花枝。</p>
+  </div>
+  <figure class="fl-live">
+  <div class="fl-stage">
+   <img loading="lazy" src="assets/fleura/story/pearl.webp" alt="蓝绢微光，白玫瑰和蓝绣球">
+   <canvas width="900" height="900" hidden tabindex="0" aria-label="三维花束，左右键旋转，Shift 加方向键移动选中的花枝"></canvas>
+  </div>
+  <div class="fl-tools" hidden>
+   <div class="fl-dyes">
+    <select aria-label="选择花枝"></select>
+    <button type="button" data-dye="#efb4c7" style="--color:#efb4c7" aria-label="浅粉" title="浅粉" aria-pressed="false"></button><button type="button" data-dye="#9b79bb" style="--color:#9b79bb" aria-label="丁香紫" title="丁香紫" aria-pressed="false"></button><button type="button" data-dye="#211e24" style="--color:#211e24" aria-label="墨黑" title="墨黑" aria-pressed="false"></button><button type="button" data-dye="#f8f1db" style="--color:#f8f1db" aria-label="象牙白" title="象牙白" aria-pressed="false"></button>
+    <button type="button" data-clear>恢复原色</button>
+   </div>
+   <div class="fl-orbit"><label>环绕 <input type="range" min="0" max="359" value="0"></label><output>0°</output><button type="button" data-reset>重置花束</button></div>
+  </div>
+  <figcaption data-hint hidden>拖动空白处旋转，拖动花朵调整位置。选一枝试色，看看另一枝会不会变。</figcaption>
+  <figcaption data-fallback>蓝绢微光 · <a href="#studio-demo">观看三维演示 ↓</a></figcaption>
+ </figure>
+  <div id="studio-demo" class="gallery">
+   <div><h3>左边添加花材，右边只改选中的一枝</h3>
+   <p>桌面端把画布留在中间，试色时随时看整束效果。手机上把属性移到画布下方，让手指调节时也能看到花头。</p>
+   <p>试染黑玫瑰时，我还发现一处细节。白玫瑰内层偏黄，原来的染色规则把它当花粉保留下来。按花种区分后，玫瑰内层能一起染色，雏菊仍保留金色花心。</p></div>
+   <div><div class="steps" role="group" aria-label="单枝调整演示"><button type="button" aria-pressed="true" aria-controls="edit-dye">单枝试色</button><button type="button" aria-pressed="false" aria-controls="edit-demo">操作演示</button><button type="button" aria-pressed="false" aria-controls="edit-turn">转动</button><button type="button" aria-pressed="false" aria-controls="edit-reset">还原</button></div>
+  <div id="edit-dye"><figure><a class="enlarge" href="assets/fleura/story/dye-zh.webp" aria-label="放大 · 第八枝绣球变粉，第六枝仍是蓝色"><img style="aspect-ratio:auto 2100 / 1350" loading="lazy" src="assets/fleura/story/dye-zh.webp" alt="第八枝绣球变粉，第六枝仍是蓝色"></a><figcaption>同一种花也能单独改色。8 号变粉，6 号保留靛蓝。</figcaption></figure></div><div id="edit-demo" hidden><figure class="fl-demo"><video playsinline muted controls preload="none" width="720" height="720" poster="assets/fleura/story/rotation.webp" aria-label="转动花束，给前方绣球试粉色，再恢复蓝色" src="assets/fleura/story/rotation.mp4"></video><button type="button" data-play hidden></button>
+   <figcaption>6 秒无声演示，取自实际三维画布。转到侧面辨认前后，再把前方的绣球染粉、恢复原色。</figcaption></figure></div><div id="edit-turn" hidden><figure><a class="enlarge" href="assets/fleura/story/turn-zh.webp" aria-label="放大 · 视角转到 57 度"><img style="aspect-ratio:auto 1960 / 1316" loading="lazy" src="assets/fleura/story/turn-zh.webp" alt="视角转到 57 度"></a><figcaption>拖动画布空白处环绕观察。转到 57° 时，原来重叠的花枝前后分开。</figcaption></figure></div><div id="edit-reset" hidden><figure><a class="enlarge" href="assets/fleura/story/restore-zh.webp" aria-label="放大 · 恢复第八枝原色"><img style="aspect-ratio:auto 1960 / 1316" loading="lazy" src="assets/fleura/story/restore-zh.webp" alt="恢复第八枝原色"></a><figcaption>恢复原色只作用于所选花枝，位置与包装保持不变。</figcaption></figure></div></div>
+  </div>
+ </section>
 
-      <section class="sw-section" id="stems" data-case-section="stems" aria-labelledby="stems-title">
-        <div class="sw-split">
-          <div>
-            <h2 id="stems-title">打开包装，看一看花茎</h2>
-          </div>
-          <div class="sw-copy">
-            <p>转动花束时，花朵和茎之间会露出空隙。我沿着每朵花的背面推算它穿过扎口的路径，再用程序逐枝检查。20 枝花各转 25 个角度，确认切口始终留在原位。</p>
-          </div>
-        </div>
-        <figure class="fl-study">
-          <div class="fl-reveal">
-            <img src="./assets/fleura/stems.jpg" width="1440" height="900" loading="lazy" alt="移开包装纸后露出的花茎与扎口" />
-            <img class="fl-top" src="./assets/fleura/map.jpg" width="1440" height="900" loading="lazy" alt="同一束花系着红色缎带的样子" />
-            <span aria-hidden="true"></span>
-            <input type="range" min="0" max="100" value="48" aria-label="拖动以显示或遮住花茎" />
-          </div>
-          <figcaption>拖动分界线，揭开包装。 <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#crimson" target="_blank" rel="noopener noreferrer">查看单枝花</a></figcaption>
-        </figure>
-      </section>
+ <section class="chapter routes" id="structure" data-part="4" aria-labelledby="structure-title">
+   <div class="eyeline"><b>05</b>创作路径</div><h2 id="structure-title">四种起点，汇入同一间插花室。</h2>
+  <p class="standfirst">有人想慢慢逛，有人已经有参考图。我让每条路径都能进入同一个编辑器，送出后，朋友打开链接就能读信。</p>
+  <div class="flow-map">
+  <div><p>还在找灵感<strong>花店与花册</strong></p><p>有一张喜欢的图<strong>灵感定制</strong></p><p>想亲手从头做<strong>自由插花</strong></p><p>想继续上次的作品<strong>我的花作</strong></p></div>
+  <svg viewBox="0 0 140 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C85 50 45 200 140 200 M0 150 C85 150 45 200 140 200 M0 250 C85 250 45 200 140 200 M0 350 C85 350 45 200 140 200"/></svg>
+  <ol><li><strong>三维插花室</strong>逐枝调整</li><li><strong>预览与收藏</strong>保留原稿</li><li><strong>明信片</strong>写信与分享</li><li><strong>收件页</strong>下载或回赠</li></ol>
+ </div>
+  <div id="leaf-5" class="study-row gallery">
+   <div><h3>首页看一束，<br>花册翻 63 件。</h3>
+   <p>首页一次只展示一件，可从收藏换入最多五件。比较作品时，花册用双页展示轮廓，手机改成单页。触控板滑动时，翻页会过滤惯性尾段，减少误跳。</p>
+   <p>两周内先打通选花、修改、保存和分享。AI 与花册帮助起步，喷色、珍珠和水钻留给想继续加工的人。花店场景和首页收藏服务于回访。</p></div>
+   <div><div class="steps" role="group" aria-label="浏览创作流程"><button type="button" aria-pressed="true" aria-controls="tour-book">翻花册</button><button type="button" aria-pressed="false" aria-controls="tour-shop">逛花店</button><button type="button" aria-pressed="false" aria-controls="tour-edit">进插花室</button><button type="button" aria-pressed="false" aria-controls="tour-send">寄花笺</button></div>
+  <div id="tour-book"><figure class="fl-book">
+  <div class="fl-pages" tabindex="0" role="group" aria-label="花册选页，左右键翻页">
+   <div ><img draggable="false" loading="lazy" alt="锦匣垂兰" src="assets/fleura/story/anna-1.webp"><i>锦匣垂兰</i></div><div ><img draggable="false" loading="lazy" alt="莓果春舞" src="assets/fleura/story/anna-3.webp"><i>莓果春舞</i></div><div hidden><img draggable="false" loading="lazy" alt="兰影轻纱" src="assets/fleura/story/anna-4.webp"><i>兰影轻纱</i></div><div hidden><img draggable="false" loading="lazy" alt="晴枝含露" src="assets/fleura/story/anna-5.webp"><i>晴枝含露</i></div><div hidden><img draggable="false" loading="lazy" alt="粉雪缀珠" src="assets/fleura/story/anna-6.webp"><i>粉雪缀珠</i></div><div hidden><img draggable="false" loading="lazy" alt="彩瓣星屑" src="assets/fleura/story/anna-7.webp"><i>彩瓣星屑</i></div>
+  </div>
+  <div class="fl-pager"><button type="button" aria-label="上一页" disabled>←</button><output aria-live="polite"></output><button type="button" aria-label="下一页">→</button></div>
+  <figcaption>从花册中选出六件，横滑或点箭头翻阅。<a href="https://v.douyin.com/W5mOn7YhNXU/" target="_blank" rel="noopener noreferrer">灵感来源 · AnnaKarenina 花束与文学 ↗</a></figcaption>
+ </figure></div><div id="tour-shop" hidden><figure><a class="enlarge" href="assets/fleura/story/shop-zh.webp" aria-label="放大 · 花店空间中的花艺作品与花册入口"><img style="aspect-ratio:auto 1960 / 1316" loading="lazy" src="assets/fleura/story/shop-zh.webp" alt="花店空间中的花艺作品与花册入口"></a><figcaption>想随意逛逛时，可以在花店里点一束花。想快速找作品，可以直接打开花册。</figcaption></figure></div><div id="tour-edit" hidden><figure><a class="enlarge" href="assets/fleura/story/studio-zh.webp" aria-label="放大 · 可编辑的三维花束与单枝控制区"><img style="aspect-ratio:auto 2100 / 1350" loading="lazy" src="assets/fleura/story/studio-zh.webp" alt="可编辑的三维花束与单枝控制区"></a><figcaption>选择花材会添加新枝。选中已有的一枝，可以调高度、朝向、位置和颜色。</figcaption></figure></div><div id="tour-send" hidden><figure><a class="enlarge" href="assets/fleura/story/write-zh.webp" aria-label="放大 · 花笺编辑页显示留言、背景选项和分享操作"><img style="aspect-ratio:auto 1960 / 1316" loading="lazy" src="assets/fleura/story/write-zh.webp" alt="花笺编辑页显示留言、背景选项和分享操作"></a><figcaption>收藏后可以写信、换纸色或上传背景，再复制链接。对方打开后就能读信、下载或回赠。</figcaption></figure></div></div>
+  </div>
+ </section>
 
-      <section class="sw-section" id="print" data-case-section="print" aria-labelledby="print-title">
-        <div class="sw-split">
-          <div>
-            <h2 id="print-title">花为什么像浮在空中？</h2>
-          </div>
-          <div class="sw-copy">
-            <p>每朵花都有一圈投影，整束就像拼贴画。我保留了同一组花材和花瓶，把花茎收拢到瓶口，只在花瓣交叠处画上阴影。</p>
-          </div>
-        </div>
-        <div class="fl-prints">
-          <figure>
-            <img src="./assets/fleura/early.webp" loading="lazy" width="1000" height="1000" alt="早期成片，每朵粉花都有独立的投影" />
-            <figcaption>初版 · 逐朵投影</figcaption>
-          </figure>
-          <figure>
-            <img src="./assets/fleura/revised.webp" loading="lazy" width="1000" height="1000" alt="同一组花材收拢成柔和的植物插画" />
-            <figcaption>修改后 · 花瓣间的阴影和纸纹</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="sw-section" id="postcard" data-case-section="postcard" aria-labelledby="postcard-title">
-        <div class="sw-split">
-          <div>
-            <h2 id="postcard-title">寄一张花笺</h2>
-          </div>
-          <div class="sw-copy">
-            <p>收藏成片，写下想说的话，再把链接发出去。对方无需登录就能打开明信片。</p>
-          </div>
-        </div>
-        <figure class="fl-letter">
-          <a href="https://aurorasun1008.github.io/fleura-atelier/card.html#sample" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/fleura/postcard.jpg" width="1050" height="614" loading="lazy" alt="打开一张带有粉色瓶花和留言的示例明信片" />
-          </a>
-        </figure>
-        <div class="sw-split fl-reflection">
-          <div>
-            <h2>换到收件人这边</h2>
-          </div>
-          <div class="sw-copy">
-            <p>在自己的浏览器里，存过的作品可能掩盖链接的问题。我换到没有本地记录的浏览器，核对花束和留言，再试着把卡片下载下来。</p>
-            <p>下一次我想观察，选花时，人会不会已经想好了第一句留言？</p>
-            <div class="sw-actions">
-              <a class="sw-action" href="https://aurorasun1008.github.io/fleura-atelier/card.html#sample" target="_blank" rel="noopener noreferrer">打开明信片</a>
-              <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#atelier" target="_blank" rel="noopener noreferrer">动手插花</a>
-              <a class="sw-text" href="./playground-zh.html#fleura">回到我的桌面</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <script src="./script.js"></script>
-    <script src="./fleura-project.js"></script>
-  </body>
-</html>
+ <section class="chapter art-gift" id="leaf-4" data-part="5" aria-labelledby="leaf-4-title">
+   <div class="eyeline"><b>06</b>视觉与赠礼</div><h2 id="leaf-4-title">编辑时看清层次，<br>寄出时留住心意。</h2>
+  <div class="art-lead">
+   <figure><a class="enlarge" href="assets/fleura/story/home-zh.webp" aria-label="放大 · 余烬之舞首页，中央花束与两侧信息"><img style="aspect-ratio:auto 2100 / 1350" loading="lazy" src="assets/fleura/story/home-zh.webp" alt="余烬之舞首页，中央花束与两侧信息"></a><figcaption>首页用随作品变化的背景衬托整束花。进入编辑器后，固定的暖白底让换色前后有相同的参照。</figcaption></figure>
+   <div><h3>用侧光分开相邻的红色</h3>
+   <p>早期花模缩到卡片大小，花瓣糊成了色块。我选择了带侧光的植物插画风格，让薄边透光、重叠处变暗，缩小后也看得清花瓣的走向。</p>
+   <figure><a class="enlarge" href="assets/fleura/story/petals.webp" aria-label="放大 · 四种花朵调整花瓣、光照和材质前后对比"><img style="aspect-ratio:auto 1920 / 960" loading="lazy" src="assets/fleura/story/petals.webp" alt="四种花朵调整花瓣、光照和材质前后对比"></a><figcaption>上排为初稿，下排为调整后的花模。</figcaption></figure></div>
+  </div>
+  <div id="system" class="study-row">
+   <div><h3>变化的花色，固定的操作语言</h3>
+   <p>作品名用 Cormorant Garamond 与宋体，数值、菜单用 DM Sans 与苹方。深棕标出主操作，色环标出当前选择。未染色时停用恢复按钮，避免一次没有反馈的点击。</p></div>
+   <figure class="fl-specimen">
+  <div class="fl-sheet">
+   <div class="fl-type"><i>fleura<span>.</span></i><span>Cormorant Garamond<br>DM Sans · 01 / 63</span></div>
+   <ul><li><span style="background:#FAF8F3"></span>纸面<br>#FAF8F3</li><li><span style="background:#251D1A"></span>正文<br>#251D1A</li><li><span style="background:#B72D37"></span>强调<br>#B72D37</li><li><span style="background:#482A29"></span>主操作<br>#482A29</li></ul>
+   <div class="fl-controls"><span>花朵染色</span><span class="fl-color" aria-hidden="true"></span><span class="fl-color selected" aria-hidden="true"></span><span class="fl-color" aria-hidden="true"></span><b>恢复原色</b></div>
+  </div>
+  <figcaption>根据网站样式表整理的字体、色彩和选中态示意。色环标记选择，旁边保留恢复入口。</figcaption>
+ </figure>
+  </div>
+  <div class="finish-line">
+   <div><h3>精修能改变质感，<br>谁来决定构图？</h3>
+   <p>早期成片把高低错落的花头压平了。现在由三维视角提供位置与遮挡，两张首页封面只提供光影和材质参考。精修后右前方的小绣球仍在，但大绣球轮廓有变化，所以始终保留可编辑原稿。</p></div>
+   <figure><a class="enlarge" href="assets/fleura/story/model.webp" aria-label="放大 · 精修前的蓝绢微光"><img style="aspect-ratio:auto 1536 / 1536" loading="lazy" src="assets/fleura/story/model.webp" alt="精修前的蓝绢微光"></a><figcaption>三维原稿</figcaption></figure>
+   <figure><a class="enlarge" href="assets/fleura/story/pearl.webp" aria-label="放大 · 精修后的蓝绢微光"><img style="aspect-ratio:auto 1536 / 1536" loading="lazy" src="assets/fleura/story/pearl.webp" alt="精修后的蓝绢微光"></a><figcaption>AI 精修</figcaption></figure>
+  </div>
+  <div id="iterations" class="delivery study-row">
+   <div><h3>保存之前，先看到朋友会收到的花笺。</h3>
+   <p>旧版只展示花束，收藏后才知道可以写信。我把预览改成完整明信片，沿用选好的背景，让花和留言在同一张纸上相遇。</p>
+   <p>在这里换纸色、改留言，下载一张自己的「蓝绢微光」。网站里还可以上传背景、复制分享链接。</p></div>
+   <figure class="fl-card">
+  <a class="enlarge" href="assets/fleura/story/write-zh.webp"><img loading="lazy" src="assets/fleura/story/write-zh.webp" alt="花笺编辑器"></a>
+  <canvas hidden role="img" aria-label="花束明信片预览"></canvas>
+  <div class="fl-letter" hidden>
+   <div class="fl-stock"><button type="button" data-stock="4" style="--color:#e9e0d2" aria-label="亚麻" title="亚麻" aria-pressed="false"></button><button type="button" data-stock="0" style="--color:#285150" aria-label="松绿" title="松绿" aria-pressed="false"></button><button type="button" data-stock="1" style="--color:#984959" aria-label="酒红" title="酒红" aria-pressed="false"></button><button type="button" data-stock="3" style="--color:#a2b29b" aria-label="鼠尾草" title="鼠尾草" aria-pressed="false"></button><button type="button" data-stock="7" style="--color:#c1d1e6" aria-label="晴空" title="晴空" aria-pressed="false"></button><button type="button" data-save>下载花笺 ↓</button></div>
+   <label>留言<input maxlength="44" value="还记得那幅画吗？把你喜欢的那抹蓝，送给你。"></label>
+  </div>
+  <figcaption>试着换一种纸色，写一句话。这里的修改仅留在当前页面。</figcaption>
+ </figure>
+  </div>
+  <div class="mobile-tour"><h3>手机上，从单页翻阅到拆信</h3><div class="fl-phones">
+  <figure><a class="enlarge" href="assets/fleura/story/mobile-home-zh.webp" aria-label="放大 · 手机首页的花束和入口"><img style="aspect-ratio:auto 780 / 1688" loading="lazy" src="assets/fleura/story/mobile-home-zh.webp" alt="手机首页的花束和入口"></a><figcaption>首页 · 先看一束</figcaption></figure>
+  <figure><a class="enlarge" href="assets/fleura/story/mobile-book-zh.webp" aria-label="放大 · 竖屏花册一次展示一件作品"><img style="aspect-ratio:auto 780 / 1688" loading="lazy" src="assets/fleura/story/mobile-book-zh.webp" alt="竖屏花册一次展示一件作品"></a><figcaption>花册 · 单页翻阅</figcaption></figure>
+  <figure><a class="enlarge" href="assets/fleura/story/mobile-studio-zh.webp" aria-label="放大 · 手机插花室的画布、花枝设置和花材库"><img style="aspect-ratio:auto 780 / 1688" loading="lazy" src="assets/fleura/story/mobile-studio-zh.webp" alt="手机插花室的画布、花枝设置和花材库"></a><figcaption>插花室 · 下方调节</figcaption></figure>
+  <figure><a class="enlarge" href="assets/fleura/story/receive-zh.webp" aria-label="放大 · 收件人看到的竖版蓝绢微光花笺"><img style="aspect-ratio:auto 780 / 1688" loading="lazy" src="assets/fleura/story/receive-zh.webp" alt="收件人看到的竖版蓝绢微光花笺"></a><figcaption>收件页 · 读信与回赠</figcaption></figure>
+ </div></div>
+ </section>
+ <section class="chapter outcome" id="launch" data-part="6" aria-labelledby="launch-title">
+   <div class="eyeline"><b>07</b>交付与验证</div><h2 id="launch-title">两周，一个人，<br>把原型做成可寄出的花。</h2>
+  <div id="contribution" class="case-value">
+   <div><h3>我的职责</h3><p>我独立负责产品定位、信息架构、UI、三维交互、开发、测试与发布。中英文网站支持电脑和手机，收件人无需登录。</p></div>
+   <div><h3>与 Codex 协作</h3><p>我定义任务与验收条件，让 Codex 协助实现 Three.js 和 WebGL 原型，再用 Playwright 检查。比如把 8 号绣球染粉，确认 6 号仍是蓝色，撤回时两枝位置都不变。</p></div>
+   <div><h3>成本取舍</h3><p>只在读图与精修时调用 OpenAI API。选花、移动与试色都在浏览器中完成，反复微调无需重复付费生成。</p></div>
+  </div>
+  <div id="leaf-6" class="validation">
+   <h3>功能已跑通。<br>新手会怎么做？</h3>
+   <div><strong>已完成 · 功能检查</strong>
+   <p>检查花册翻页、染色还原和 20 枝花的 500 个旋转姿态。用模拟响应检查 AI 的取消、超时和换图。在全新浏览器会话中打开两种成片链接，核对留言并下载 PNG。</p>
+   <strong>待开展 · 真人可用性测试</strong>
+   <p>给第一次使用的人一张参考图，请他们只改其中一朵花的颜色，再把花笺发给朋友。我会记录他们能否找到单枝设置、是否误改整束，以及收件人能否独立打开花笺。 若误选集中在重叠花枝，我会优先测试列表与画布同步高亮。</p>
+   <a href="https://aurorasun1008.github.io/fleura-atelier/" target="_blank" rel="noopener noreferrer">打开 Fleura，亲手做一束花 ↗</a></div>
+  </div>
+ </section></main>
+ <footer id="shelf"><a class="next" href="case-cafe-zh.html"><span>下一个作品</span><strong>Sun Café ↗</strong></a>
+ <h2>全部作品</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="公寓户型图"><a href="case-plantpal-zh.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" ><i></i></a><a href="case-skillswap-zh.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift-zh.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler-zh.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect-zh.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton-zh.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway-zh.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" ><i></i></a><a href="case-fleura-zh.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" aria-current="page"><i></i></a><a href="case-cafe-zh.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="Sun Café" ><i></i></a><a href="case-museo-zh.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="Museo Vivo" ><i></i></a><a href="case-parfums-zh.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index-zh.html?intro=0">↖ 回到户型图</a></div><div class="shelves"><div><h3>日常产品</h3><a href="case-plantpal-zh.html">PlantPal <span aria-hidden="true">↗</span></a><a href="case-skillswap-zh.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift-zh.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>服务与系统</h3><a href="case-kohler-zh.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect-zh.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton-zh.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>互动实验</h3><a href="case-sway-zh.html">SWAY <span aria-hidden="true">↗</span></a><a aria-current="page" href="case-fleura-zh.html">Fleura <span aria-hidden="true">●</span></a><a href="case-cafe-zh.html">Sun Café <span aria-hidden="true">↗</span></a><a href="case-museo-zh.html">Museo Vivo <span aria-hidden="true">↗</span></a><a href="case-parfums-zh.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
+ <div class="end"><a href="index-zh.html?intro=0">↖ APT. SUN</a><a href="mailto:qiuqisun@gmail.com">Email</a><a href="https://www.linkedin.com/in/qiuqisun1008">LinkedIn</a><a href="#cover">↑ 顶部</a></div></footer>
+ <dialog aria-label="查看大图"><button aria-label="关闭">×</button><div class="viewer"><button class="zoom" aria-label="放大或缩小" aria-pressed="false"><img alt=""></button></div><a class="original" target="_blank" rel="noopener">打开原图 ↗</a></dialog>
+ </body></html>

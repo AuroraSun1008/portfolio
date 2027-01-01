@@ -1,0 +1,178 @@
+:root[data-theme="plantpal"] { --paint:#061f18; --type:#f7fae7; --sprout:#d7fc8e; }
+body.plantpal-case .site-header { border-color:transparent; }
+body.plantpal-case main #overview {
+  --name-size:clamp(70px,8.6vw,145px);
+  --scene-height:max(560px,calc(100svh - var(--bar)));
+}
+body.plantpal-case main #overview .vista {
+  background:radial-gradient(ellipse at 76% 47%,#5a7b3d 0%,#204932 26%,transparent 59%),var(--paint);
+}
+body.plantpal-case main #overview h1,body.plantpal-case main #overview h1 span {margin:0 0 .12em}
+body.plantpal-case main #overview .kicker {color:var(--sprout)!important}
+body.plantpal-case main #overview p.case-lead {max-width:34ch!important;font-size:clamp(17px,1.52vw,25px)!important}
+.pp-links,.pp-steps {display:flex;align-items:center;gap:clamp(18px,2vw,34px);font:650 clamp(15px,1.14vw,19px)/1.25 var(--display)}
+.pp-links {margin-top:2em}
+.pp-links a {color:inherit;text-decoration:none}
+.pp-links a:first-child {background:var(--sprout);color:#072a20;padding:.9em 1.25em;border-radius:50px}
+.pp-links a:first-child:hover {background:white}
+.pp-links a:last-child:hover {color:var(--sprout)}
+.pp-stage {position:relative;height:clamp(460px,74svh,820px);grid-area:1/2;min-width:0}
+.pp-stage button {appearance:none;background:none;font:inherit;color:inherit;border:none;padding:0;cursor:pointer}
+.pp-stage [hidden] {display:none!important}
+.pp-scan,#pp-results {position:absolute;inset:0;display:grid;width:100%;grid-template-rows:minmax(0,1fr) 50px;place-items:center;gap:20px}
+.pp-stage .pp-scan img {grid-area:1/1;width:115%;max-width:none;height:100%;object-fit:contain;filter:drop-shadow(8px 20px 22px #00190980)}
+.pp-prompt {font:600 16px var(--display);border-bottom:1px solid;padding-bottom:5px}
+.pp-scan:hover,.pp-steps button[aria-pressed=true],.pp-steps button:hover {color:var(--sprout)}
+.pp-steps button {padding:9px 1px;border-bottom:2px solid transparent}
+.pp-steps button[aria-pressed=true] {border-color:currentColor}
+#pp-results img {height:100%;width:100%;object-fit:contain;filter:drop-shadow(0 16px 18px #001a1377)}
+.pp-stage .pp-reset {position:absolute;right:0;top:0;font:300 32px/40px var(--display);width:42px;border:1px solid #ffffff80;border-radius:50%}
+@media (prefers-reduced-motion:no-preference) {
+  .pp-scan img {animation:pp-leaf 7s ease-in-out infinite alternate}
+  #pp-results img {animation:pp-open .45s ease-out}
+  @keyframes pp-leaf {from{transform:translateY(1%) rotate(-3deg)} to{transform:translateY(-1%) rotate(3deg)}}
+  @keyframes pp-open {from{opacity:0;transform:scale(.88)}}
+}
+@media(max-width:760px) {
+  body.plantpal-case main #overview {--name-size:min(17vw,88px);--scene-height:0}
+  .pp-stage {grid-area:2/1;height:clamp(370px,55svh,540px);margin:18px 0 32px}
+  .pp-links {margin-top:1.25em}
+  .pp-stage .pp-scan img {width:100%}
+  body.plantpal-case main #overview .vista {background:radial-gradient(ellipse at 54% 68%,#476934,transparent 55%),var(--paint)}
+}
+
+/* Keep the screen clear of its controls even on short landscape displays. */
+#pp-results img { min-height:0; min-width:0; max-height:100%; }
+.pp-stage .pp-reset {background:#0c291eed}
+body.plantpal-case main #story .project-phone-demo {
+  top:var(--bar)!important;min-height:0!important;
+  height:calc(100svh - var(--bar))!important;
+  background:radial-gradient(ellipse,#135461,transparent 68%);
+}
+body.plantpal-case main #story .overview-phone-shell {
+  width:min(34vw,360px,calc((100svh - var(--bar) - 78px) * .46))!important;
+}
+body.plantpal-case main #story {
+  position:relative;isolation:isolate;margin-bottom:0!important;padding:6vw 0!important;
+  background:var(--paint);box-shadow:0 0 0 100vmax var(--paint);clip-path:inset(-1px -100vmax);
+}
+body.plantpal-case main #overview {margin-bottom:0!important}
+body.plantpal-case main #story .overview-text-grid :is(h2,strong) {color:#f2ffff!important}
+body.plantpal-case main #story .overview-text-grid p {color:#bad0de!important;font-size:clamp(16px,1.1vw,19px)!important}
+body.plantpal-case main #story .overview-text-grid article {border-color:#8de8ff30!important}
+body.plantpal-case main #story .kicker {color:#89ebff!important}
+body.plantpal-case main #story .button-link {background:#b1f6ed;color:#031923!important;border-radius:0}
+body.plantpal-case main #story .overview-phone-shell {border-color:#66ced83b!important;box-shadow:0 0 44px #4ddff122}
+body.plantpal-case main #problem.problem-studio-section {
+  position:relative;isolation:isolate;display:flex;align-items:center;
+  min-height:52svh!important;margin-bottom:7vw!important;
+}
+#problem::before {
+  content:"";z-index:-1;position:absolute;inset:0 calc(50% - 50vw);
+  background:linear-gradient(90deg,#030d19 12%,#030d19de 51%,#030d1930),
+    url("./assets/cosmos/plantpal.webp") right -6vw top 28% / 51vw auto no-repeat,#23412b;
+}
+body.plantpal-case main #problem .case-section-title h2 {
+  font-size:clamp(30px,3.6vw,64px)!important;max-width:19ch!important;color:var(--type)!important;
+}
+body.plantpal-case main #problem .case-section-title .kicker {color:var(--sprout)!important}
+body.plantpal-case main #design>.case-section-title h2 {color:#103f30!important}
+.pp-flow {
+  display:grid;grid-template-columns:1fr 1fr;align-items:center;
+  gap:6%;margin:3em 0 6em;
+}
+.pp-choices button {
+  display:block;width:100%;padding:.8em 0;
+  text-align:left;font:590 clamp(22px,2.15vw,40px)/1.15 var(--display);
+  letter-spacing:var(--tracking);background:none;color:#456257;
+  border:none;border-top:1px solid #16362238;cursor:pointer;
+}
+.pp-choices button span {font:500 14px var(--display);display:inline-block;width:12%;vertical-align:middle}
+.pp-choices button[aria-expanded=true],.pp-choices button:hover {color:#00714b}
+.pp-choices small {
+  display:block;margin:.9em 0 0 12%;font:460 clamp(16px,1.18vw,21px)/1.5 var(--display);
+  color:#2e4339;letter-spacing:normal;
+}
+.pp-choices [aria-expanded=false] small {display:none}
+.pp-views {
+  display:grid;place-items:center;position:relative;isolation:isolate;
+  background:radial-gradient(ellipse,#568453,#123e2e 77%);overflow:hidden;
+  height:clamp(470px,73svh,780px);
+}
+.pp-views::before {content:"";position:absolute;inset:0;z-index:-1;background:url("./assets/cosmos/plantpal.webp") center / 124% auto no-repeat;opacity:.65}
+.pp-views img:not([hidden]) {
+  display:block;position:absolute;width:auto;max-width:84%;height:auto;max-height:88%;
+  box-shadow:0 16px 36px #041f18a8;border-radius:10% / 4.6%;
+}
+.pp-views img[hidden]{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .pp-views img:not([hidden]),.pp-choices [aria-expanded=true] small {animation:pp-open .32s ease-out}
+}
+@media(max-width:760px) {
+  body.plantpal-case main #story .project-phone-demo {position:relative!important;top:0!important;height:auto!important}
+  body.plantpal-case main #story .overview-phone-shell {width:min(60vw,270px)!important}
+  #problem::before {background-size:cover,85vw auto;background-position:center,right -30vw bottom -18vw}
+  .pp-flow {display:flex;flex-direction:column-reverse;gap:18px;margin:20px 0 48px}
+  .pp-views {width:100%;height:clamp(290px,48svh,470px)}
+  .pp-choices button {font-size:20px;padding:12px 0}
+  .pp-choices {width:100%}
+  .pp-choices small {font-size:15px}
+}
+
+#pp-results {display:flex;flex-direction:column;justify-content:space-between}
+#pp-results[hidden] {display:none}
+#pp-results img {height:calc(100% - 70px);border-radius:0}
+.pp-steps {margin:auto}
+.pp-stage .pp-scan {grid-template-columns:minmax(0,1fr)}
+.pp-flow {scroll-margin-top:calc(var(--bar) + 12px)}
+/* Bioluminescence */
+:root[data-theme=plantpal] {--paint:#030d19; --type:#effaff; --sprout:#93f8ef}
+body.plantpal-case main #overview .vista {
+  background:radial-gradient(ellipse at 70% 0%,#164062,transparent 47%),radial-gradient(ellipse at 74% 56%,#082e3a,transparent 42%),#030d19;
+}
+body.plantpal-case main #overview .vista::before {
+  content:""; position:absolute; inset:-20% -5% 0;
+  background:repeating-conic-gradient(from 152deg at 74% -4%,transparent 0deg 2deg,#85dfff19 4deg,transparent 6deg 10deg,#8ceaff29 13deg,transparent 17deg 22deg);
+  mask-image:radial-gradient(ellipse 41% 80% at 74% 5%,#000,transparent);
+  filter:blur(8px);
+}
+@media(prefers-reduced-motion:no-preference){
+  body.plantpal-case main #overview .vista::before {animation:canopy 14s ease-in-out infinite alternate;transform-origin:74% 0%}
+  @keyframes canopy {to{transform:rotate(9deg);opacity:.6}}
+}
+body.plantpal-case>header.site-header {border:0;background:#050f1d}
+.pp-light {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.pp-lit .pp-scan img {opacity:0;animation:none}
+body.plantpal-case main #overview .kicker, .pp-specimen {
+  font:500 clamp(11px,.88vw,14px)/1.55 ui-monospace,monospace!important;
+  text-transform:uppercase!important;letter-spacing:.13em!important;color:#adf8ff!important;
+}
+.pp-specimen {position:absolute;right:-4vw;top:9%;text-align:left}
+.pp-specimen i {font-style:normal;opacity:.7}
+.pp-specimen::before,.pp-specimen::after {content:"";position:absolute;right:107%;top:50%;width:5vw;height:1px;background:#acf8ff99}
+.pp-specimen::after {right:calc(107% + 5vw);transform-origin:right;transform:rotate(-37deg)}
+.pp-prompt {border:none;display:flex;align-items:center;gap:12px;font-size:15px;color:#d2ffff}
+.pp-prompt b {font:300 28px/1 sans-serif}
+.pp-scan:hover .pp-prompt {color:white;text-shadow:0 0 10px cyan}
+.pp-links a:first-child {border-radius:0;color:#d1ffff;background:#12507644;outline:1px solid #85edff80}
+.pp-links a:first-child:hover {background:#bdfaff;color:#05172c}
+.pp-links a:last-child {font-weight:440}
+.pp-orbit {position:fixed;bottom:24px;right:3vw;z-index:19;display:flex;align-items:center;gap:12px;font:550 14px var(--display);padding:10px 16px;color:white;background:#041420d9;border:1px solid #9adfff55;text-decoration:none}
+.pp-orbit span {font-size:19px;transition:transform .25s}
+.pp-orbit:hover span {transform:translateX(-5px)}
+body.plantpal-case #overview .pp-stage .pp-reset {background:#021322}
+@media(min-width:761px) {
+  body.plantpal-case main #overview {--name-size:clamp(66px,7.7vw,144px)}
+  body.plantpal-case main #overview p.case-lead {font-size:clamp(16px,1.35vw,21px)!important;color:#c5d6e8!important}
+}
+@media(max-width:760px){
+  .pp-specimen {right:0;font-size:10px!important;top:2%}
+  .pp-orbit {right:12px;bottom:12px;padding:5px 10px;font-size:12px;gap:6px}
+  .pp-stage {height:clamp(330px,48svh,510px);margin-bottom:62px}
+  body.plantpal-case main #overview .vista {background:radial-gradient(ellipse at 53% 70%,#124361,transparent 60%),#030d19}
+}
+@media(prefers-reduced-motion:no-preference) {
+  [data-passage=land] #overview .chapter-copy {animation:pp-arrival .8s .65s both}
+  [data-passage=land] .pp-specimen,[data-passage=land] .pp-prompt {animation:pp-arrival .6s 1.05s both}
+  @keyframes pp-arrival {from{opacity:0;transform:translateX(-20px)}}
+}

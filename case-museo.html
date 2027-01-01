@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Museo Vivo | Aurora Sun</title>
 <meta name="description" content="I designed a bilingual online museum where first-time visitors can follow two artists’ different readings of a work and form their own.">
-<meta name="theme-color" content="#f6f3ec">
+<meta name="theme-color" content="#faf9f5">
 <link rel="icon" href="assets/voyage/home.webp">
 <link rel="alternate" hreflang="zh-CN" href="case-museo-zh.html">
 <link rel="alternate" hreflang="en" href="case-museo.html">
 <link rel="stylesheet" href="apartment/museo-title.css?v=1">
 <link rel="stylesheet" href="assets/fonts/figtree/font.css">
-<link rel="stylesheet" href="museo-story.css?v=18">
+<link rel="stylesheet" href="museo-story.css?v=20">
 <link rel="stylesheet" href="museo-system.css?v=1">
 <script>
 try{
@@ -25,15 +25,23 @@ try{
 </script>
 <link rel="stylesheet" href="museo-moments.css?v=3">
 <link rel="stylesheet" href="museo-hands.css?v=1">
-<script src="museo-story.js?v=17" defer></script>
-<script src="museo-moments.js?v=3" defer></script>
+<link rel="stylesheet" href="apartment/masthead.css?v=73">
+<link rel="stylesheet" href="museo-edition.css?v=2">
+<script src="museo-story.js?v=19" defer></script>
+<script src="museo-moments.js?v=4" defer></script>
 <script src="museo-hands.js?v=1" defer></script>
-</head>
+<link rel="stylesheet" href="case-shelf.css?v=56"><script defer src="case-rooms.js?v=18"></script>
+<link rel="stylesheet" href="./apartment/elevator.css?v=75"><script src="./apartment/elevator.js?v=75"></script></head>
 <body>
-<header class="mast">
- <a class="brand" href="index.html">AURORA SUN</a>
- <a class="room" href="work.html#museo">↖ &nbsp; All work</a>
- <nav><a href="work.html#museo">All work</a><a href="about.html">About</a><a id="lang" href="case-museo-zh.html">中文</a></nav>
+<header>
+ <a id="logo" href="index.html?intro=0"><small>PRODUCT &amp; INTERACTION DESIGNER</small>AURORA SUN</a>
+ <nav aria-label="Apartment navigation">
+  <a id="home" href="index.html?intro=0">Home</a>
+  <a id="index" aria-current="location" href="index.html?intro=0#projects">Projects</a>
+  <a href="about.html">About</a>
+  <a href="mailto:qiuqisun@gmail.com">Contact</a>
+  <a id="lang" hreflang="zh-CN" href="case-museo-zh.html">EN / 中</a>
+ </nav>
 </header>
 <main>
  <section id="cover" aria-labelledby="title">
@@ -41,11 +49,31 @@ try{
    <div class="opening">
     <p class="folio"><span><b>01</b>Project Overview</span></p>
     <h1 class="mv-title" id="title">Museo Vivo <i lang="zh">画外</i></h1>
-    <p class="pitch">What do you ask about an unfamiliar painting when you have no idea where to start? I designed a gallery where two AI artists open the conversation and visitors can test what they hear against the work.</p>
-    <div class="actions"><a href="#leaf-2">Read the case ↓</a><a class="out" href="https://aurorasun1008.github.io/MuseoVivo/" target="_blank" rel="noopener noreferrer">Visit live project ↗</a></div>
+    <h2>Where do you look first in a painting?</h2>
+    <p class="pitch">I designed a gallery where two AI artists look at the same detail with you. Listen to their ideas, zoom in and decide for yourself.</p>
+    <div class="actions"><a class="out" href="https://aurorasun1008.github.io/MuseoVivo/" target="_blank" rel="noopener noreferrer">Try Museo Vivo ↗</a><a href="#leaf-2">Read the case</a></div>
+    <p class="credits">Product & interaction design · Art direction · AI dialogue design · Front-end development</p>
    </div>
-   <dl class="fields"><div><dt>Audience</dt><dd>First-time gallery visitors who want to form their own readings</dd></div><div><dt>My role</dt><dd>Product and interaction design, art direction, art research, AI dialogue design and front-end development</dd></div><div><dt>Release</dt><dd>Live bilingual website for desktop and mobile</dd></div></dl>
+   <div class="companions" data-switch data-active="0">
+    <p id="choose-guide">Pick an artist to explore the pearl</p>
+    <div class="guides" role="group" aria-labelledby="choose-guide">
+     <button type="button" data-index="0" data-study="2" aria-pressed="true" aria-controls="guide-sample">
+      <img src="assets/apartment-cases/mv-cast-vangogh.png" width="288" height="480" alt=""><span>Van Gogh</span>
+     </button><button type="button" data-index="1" data-study="0" aria-pressed="false" aria-controls="guide-sample">
+      <img src="assets/apartment-cases/mv-cast-kusama.png" width="288" height="480" alt=""><span>Kusama</span>
+     </button><button type="button" data-index="2" data-study="1" aria-pressed="false" aria-controls="guide-sample">
+      <img src="assets/apartment-cases/mv-cast-monet.png" width="288" height="480" alt=""><span>Monet</span>
+     </button><button type="button" data-index="3" data-study="3" aria-pressed="false" aria-controls="guide-sample">
+      <img src="assets/apartment-cases/mv-cast-mondrian.png" width="288" height="480" alt=""><span>Mondrian</span>
+     </button>
+    </div>
+    <div id="guide-sample" aria-live="polite" aria-atomic="true">
+     <p data-panel><span class="sr-artist">Van Gogh · </span>Follow the earring down to the white stroke on the collar. Cover the collar. Does the pearl still shine as brightly?</p><p data-panel hidden><span class="sr-artist">Kusama · </span>A glint above, a crescent below. Hide the crescent. Can you still see a circle?</p><p data-panel hidden><span class="sr-artist">Monet · </span>Squint a little and look below the earlobe. Where does the hook disappear into shadow?</p><p data-panel hidden><span class="sr-artist">Mondrian · </span>How big does this pearl seem? Use it as a ruler. How many pearls would fit across her lips?</p>
+    </div>
+    <a class="try-pearl" href="#pearl-study">Try it on Girl with a Pearl Earring ↓</a>
+   </div>
   </div>
+  <dl class="fields"><div><dt>Audience</dt><dd>First-time gallery visitors who want to form their own readings</dd></div><div><dt>My role</dt><dd>Product and interaction design, art direction, art research, AI dialogue design and front-end development</dd></div><div><dt>Release</dt><dd>Live bilingual website for desktop and mobile</dd></div></dl>
   <div class="figures"><a href="#leaf-2"><strong>1,484</strong><span>works sampled for color ↘</span></a><a href="#archive"><strong>129</strong><span>distinct research links ↘</span></a><a href="#archive"><strong>112</strong><span>ways of looking ↘</span></a><a href="#checks"><strong>4,946</strong><span>recorded voice clips ↘</span></a></div>
  </section>
  <div class="contents-slot"><nav class="contents" aria-label="Case study chapters">
@@ -56,7 +84,7 @@ try{
   </details>
   <a class="step-back" aria-label="Previous chapter" href="#cover">←</a>
   <a class="step-next" aria-label="Next chapter" href="#leaf-2">→</a>
-  <a class="return" href="work.html#museo">↖ All work</a>
+  <a class="return" href="index.html?intro=0&amp;room=museo">↖ Living room</a>
  </nav></div>
  <section id="leaf-2" class="chapter start">
   <div class="spread">
@@ -320,6 +348,7 @@ try{
  </section>
  <section class="chapter art" id="visual">
   <div class="lead"><div><p class="folio"><span><b>06</b>Art Direction</span></p><h2>Why weave checks into an oil painting?</h2></div><p>The collection spans Old Masters, modernism and postmodernism. An oil painting alone might suggest a collection devoted to the Old Masters. I worked geometric shapes and print collage into a classical landscape to show the range before anyone read the menu.</p></div>
+  <div class="study-track">
   <div class="study" data-switch data-active="0">
    <figure class="layer-plate">
   <div class="art-board" role="img" aria-label="The fingertip and brush frame the title beneath layers of discs, dots and checks.">
@@ -361,6 +390,7 @@ try{
     <p data-panel hidden>Up close, the question changes. Which strokes actually describe the pearl? I remove the collage and imagined frames, and keep speech beside the speaker. Zoom, color sampling and AI analysis share the same reproduction so visitors can check what they hear.</p>
    </div>
 
+  </div>
   </div>
   <div class="cast-study" id="characters">
    <div>
@@ -638,7 +668,7 @@ try{
   <div class="ai-intro">
    <h3>One pearl, four readings</h3><p>I kept the painting, detail and two speakers fixed for four rounds of AI dialogue testing. What did the second artist pick up from the first? What could a visitor now check in the painting?</p>
   </div>
-  <div class="duet" data-switch data-active="0">
+  <div class="duet" id="pearl-study" data-switch data-active="0">
    <div id="leaf-4">
   <label class="pearl"><input type="checkbox">
    <span class="crop"><span class="sheet">
@@ -757,4 +787,7 @@ try{
   </div>
  </section>
 </main>
-<footer style="padding-top:36px"><a href="work.html#museo">← All work</a></footer></body></html>
+<footer id="shelf"><a class="next" href="case-parfums.html"><span>Next project</span><strong>Parfums ↗</strong></a>
+ <h2>All projects</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="Apartment floor plan"><a href="case-plantpal.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" ><i></i></a><a href="case-skillswap.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" ><i></i></a><a href="case-fleura.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" ><i></i></a><a href="case-cafe.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="Sun Café" ><i></i></a><a href="case-museo.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="Museo Vivo" aria-current="page"><i></i></a><a href="case-parfums.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index.html?intro=0">↖ Back to floor plan</a></div><div class="shelves"><div><h3>Everyday products</h3><a href="case-plantpal.html">PlantPal <span aria-hidden="true">↗</span></a><a href="case-skillswap.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>Services & systems</h3><a href="case-kohler.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>Interactive experiments</h3><a href="case-sway.html">SWAY <span aria-hidden="true">↗</span></a><a href="case-fleura.html">Fleura <span aria-hidden="true">↗</span></a><a href="case-cafe.html">Sun Café <span aria-hidden="true">↗</span></a><a aria-current="page" href="case-museo.html">Museo Vivo <span aria-hidden="true">●</span></a><a href="case-parfums.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
+ <div class="end"><a href="index.html?intro=0">↖ APT. SUN</a><a href="mailto:qiuqisun@gmail.com">Email</a><a href="https://www.linkedin.com/in/qiuqisun1008">LinkedIn</a><a href="#cover">↑ Top</a></div></footer>
+</body></html>

@@ -1,227 +1,86 @@
 <!doctype html>
-<html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>SWAY · 手势打碟｜Aurora Sun</title>
-    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./sway-project.css" />
-    <link rel="stylesheet" href="./sway-live.css" />
-  <link rel="alternate" hreflang="en" href="./case-sway.html" />
-    <link rel="alternate" hreflang="zh-CN" href="./case-sway-zh.html" />
-    <link rel="stylesheet" href="./portfolio-language.css" />
-    <script src="./portfolio-language.js" defer></script>
-  </head>
-  <body class="content-page case-page sway-case">
-    <div class="grain" aria-hidden="true"></div>
+<html lang="zh-CN" data-theme="sway" style="--tint:#e2e1ea" data-study="study-sway-zh.html">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>SWAY | Aurora Sun</title><meta name="description" content="让手掌代替旋钮。横扫改变音色，抬手改变音高，向前推一下，敲出一声鼓点。">
+ <link rel="icon" href="assets/voyage/home.webp"><link rel="alternate" hreflang="en" href="case-sway.html"><link rel="alternate" hreflang="zh-CN" href="case-sway-zh.html">
+ <link rel="stylesheet" href="assets/fonts/figtree/font.css"><link rel="stylesheet" href="case-book.css?v=17">
+ <script src="case-book.js?v=19" defer></script>
+ <link rel="stylesheet" href="case-evidence.css?v=19"><script src="case-evidence.js?v=19" defer></script>
+ <link rel="stylesheet" href="case-rooms.css?v=18"><script src="case-rooms.js?v=18" defer></script>
+ <link rel="stylesheet" href="./apartment/elevator.css?v=75"><script src="./apartment/elevator.js?v=75"></script></head><body>
+ <header><div class="bar"><a class="brand" href="index-zh.html?intro=0" aria-label="返回公寓"><svg class="apt-sun" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32"><g stroke="#ed671f" stroke-width="2.2" stroke-linecap="round"><path transform="rotate(0 20 20)" d="M20 2v4"/><path transform="rotate(36 20 20)" d="M20 2v4"/><path transform="rotate(72 20 20)" d="M20 2v4"/><path transform="rotate(108 20 20)" d="M20 2v4"/><path transform="rotate(144 20 20)" d="M20 2v4"/><path transform="rotate(180 20 20)" d="M20 2v4"/><path transform="rotate(216 20 20)" d="M20 2v4"/><path transform="rotate(252 20 20)" d="M20 2v4"/><path transform="rotate(288 20 20)" d="M20 2v4"/><path transform="rotate(324 20 20)" d="M20 2v4"/></g><circle cx="20" cy="20" r="11.5" fill="#ff9138"/><g fill="#492313"><circle cx="16.5" cy="18" r="1.4"/><circle cx="23.5" cy="18" r="1.4"/></g><path d="M16.8 22q3.2 4 6.4 0" fill="none" stroke="#492313" stroke-linecap="round" stroke-width="1.6"/></svg> AURORA SUN</a>
+ <details><summary>本篇目录</summary><nav><a href="#cover">SWAY</a><a href="#contribution">我的贡献与商业判断</a><a href="#leaf-2"><span>01</span>项目起点</a><a href="#leaf-3"><span>02</span>关键观察</a><a href="#leaf-4"><span>03</span>设计选择</a><a href="#leaf-5"><span>04</span>核心体验</a><a href="#leaf-6"><span>05</span>项目复盘</a><a href="#shelf">全部作品</a></nav></details>
+ <a href="#shelf" class="catalog">全部作品</a><a href="about-zh.html" class="about">关于我</a>
+ <a id="lang" href="case-sway.html">EN</a></div><div class="progress"></div></header>
+ <main><section id="cover">
+ <div class="intro"><a class="location" href="index-zh.html?intro=0&amp;room=sway">APT. SUN <span> / </span> 客厅 · 唱机 ↗</a>
+ <h1>SWAY</h1><p>让手掌代替旋钮。横扫改变音色，抬手改变音高，向前推一下，敲出一声鼓点。</p><dl><div><dt>项目类型</dt><dd>浏览器乐器 · 摄像头手势</dd></div><div><dt>我的职责</dt><dd>手势映射、视觉反馈与网页开发</dd></div><div><dt>项目阶段</dt><dd>个人项目 · 可演奏的网页</dd></div></dl>
+ <div class="actions"><a class="primary" href="#leaf-2">阅读案例 ↓</a><a class="out" href="https://aurorasun1008.github.io/SWAY/">体验作品 <span aria-hidden="true">↗</span></a></div></div>
+ <div id="case-stage" class="stage "><div class="apt-view"><img src="assets/apartment-rooms/sway.jpg" alt="" fetchpriority="high"></div><div class="apt-work"><video style="aspect-ratio:auto 960 / 540" controls playsinline muted preload="none" poster="./assets/sway/ribbon.jpg" src="./assets/sway/prism.mp4" aria-label="Prism Rush 演奏画面预览，30 秒，纯音乐"></video></div><div class="apt-tools"><button id="room-toggle" aria-controls="case-stage" aria-pressed="false" data-alt="回到场景">查看界面</button><a class="visit" href="index-zh.html?intro=0&amp;room=sway">走进房间 ↗</a></div></div></section>
+ <div class="route"><a href="#leaf-2"><span>01</span>项目起点</a><a href="#leaf-3"><span>02</span>关键观察</a><a href="#leaf-4"><span>03</span>设计选择</a><a href="#leaf-5"><span>04</span>核心体验</a><a href="#leaf-6"><span>05</span>项目复盘</a></div>
+ <section class="spread" id="leaf-2" data-part="0">
+   <div class="words">
+    <div class="kicker"><span>01</span>项目起点</div>
+    <h2>抬起手指，手掌也动了</h2>
+    <p>最初有 14 个控制。手机上一次小动作有时漏掉，有时会误触。我把它们收成四组，横扫控制滤波，升降改变音高，前推打鼓，双手开合改变空间感。</p>
 
-    <header class="site-header">
-      <a class="header-back-link" href="./playground-zh.html#sway">返回</a>
-      <a class="brand" href="./index-zh.html">aurora sun</a>
-      <nav class="page-nav" aria-label="主导航">
-        <a href="./index-zh.html">首页</a>
-        <a href="./work-zh.html">作品</a>
-        <a href="./playground-zh.html" aria-current="page">我的桌面</a>
-        <a href="./about-zh.html">关于</a>
-      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="overview sway-title gestures gestures-title testing testing-title visuals visuals-title library library-title sway-live reflection reflection-title">
-    <a href="./case-sway.html" lang="en" hreflang="en" aria-label="English">EN</a>
-    <a href="./case-sway-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
-  </span></nav>
-    </header>
+    <div class="links"><a class="out" href="study-sway-zh.html?leaf=2#gestures">试听四组手势 <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
 
-    <nav class="case-rail" aria-label="SWAY 项目导航">
-      <a href="#overview" data-case-link="overview" data-label="项目概览" aria-label="项目概览"><span></span></a>
-      <a href="#gestures" data-case-link="gestures" data-label="交互" aria-label="交互"><span></span></a>
-      <a href="#testing" data-case-link="testing" data-label="测试" aria-label="测试"><span></span></a>
-      <a href="#visuals" data-case-link="visuals" data-label="视觉" aria-label="视觉"><span></span></a>
-      <a href="#library" data-case-link="library" data-label="混音台" aria-label="混音台"><span></span></a>
-      <a href="#reflection" data-case-link="reflection" data-label="项目反思" aria-label="项目反思"><span></span></a>
-    </nav>
+   <figure id="item-0-0" ><div class="plate"><a class="enlarge" href="./assets/sway/hand.webp" aria-label="放大 · 手势示意"><img style="aspect-ratio:auto 432 / 432" loading="lazy" src="./assets/sway/hand.webp" alt="手势示意"></a></div><figcaption><b>FIG. 01</b> 手势示意</figcaption></figure>
+   </div><div class="case-value" id="contribution"><div><h3>让第一次尝试也能演奏</h3><p>我设计手势映射和视觉反馈，搭建网页原型，用可重复的动作模拟定位漏触与连击。</p></div><div><h3>商业判断</h3><p>摄像头权限可能挡住第一次体验。我保留可直接演奏的打击垫，让访客先听到效果，再决定要不要用手势。</p></div><div><h3>如何验证价值</h3><p>按设备和入口比较第一次成功打出节奏的时间，另外记录实机漏触。模拟通过率只描述测试输入。</p></div></div></section>
+<section class="spread" id="leaf-3" data-part="1">
+   <div class="words">
+    <div class="kicker"><span>02</span>关键观察</div>
+    <h2>推一次，只响一声</h2>
+    <p>我同时看掌宽和掌长，容许短暂丢帧，等手收回来才允许下一击。同样的 400 次模拟前推，正确侧只发出一次指令的次数从 371 增至 395。余下五次都遇到丢帧。</p>
 
-    <main class="sway-story">
-      <section class="sw-overview" id="overview" data-case-section="overview" aria-labelledby="sway-title">
-        <div class="sw-intro">
-          <p class="sw-label">我的桌面 / 手势打碟 / 2026</p>
-          <h1 id="sway-title">SWAY</h1>
-          <p>跟着音乐挥手，能不能让歌也跟着你变？我做了一件在浏览器里演奏的乐器，用双手就能控制声音和画面。</p>
-          <div class="sw-actions">
-            <a class="sw-action" href="#library">体验 SWAY</a>
-            <a class="sw-text" href="#gestures">试听手势效果</a>
-          </div>
-        </div>
-        <figure class="sw-film">
-          <video controls loop playsinline muted preload="metadata" width="960" height="540" poster="./assets/sway/ribbon.jpg" src="./assets/sway/prism.mp4" aria-label="Prism Rush 演奏画面预览，30 秒，纯音乐"></video>
-          <figcaption>Prism Rush · 前 23 秒由音乐驱动画面，结尾手指捏合时，画面收成一片色块，松手后再次展开。</figcaption>
-        </figure>
-        <dl class="sw-credits">
-          <div><dt>我的角色</dt><dd>独立设计与开发</dd></div>
-          <div><dt>平台</dt><dd>桌面端与移动端网页</dd></div>
-          <div><dt>技术</dt><dd>MediaPipe、Web Audio、Three.js</dd></div>
-          <div><dt>AI 编程协作</dt><dd>Codex</dd></div>
-        </dl>
-      </section>
+    <div class="links"><a class="out" href="study-sway-zh.html?leaf=3#testing">查看项目档案 <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
 
-      <section class="sw-section" id="gestures" data-case-section="gestures" aria-labelledby="gestures-title">
-        <div class="sw-split">
-          <div><p class="sw-label">交互设计</p>
-          <h2 id="gestures-title">抬起一根手指，手掌也会跟着动。</h2></div>
-          <div class="sw-copy">
-            <p>第一版有 14 个控制项。用手机体验的人反馈说，做了动作却常常没反应。我发现，伸出手指时手掌也会移动，系统有时漏掉了动作，有时手还没到位，音效就先响了。</p>
-            <p>我把 Flow 改成四组动作，每组对应两种声音变化。手稍微抬起，音高就跟着上扬一点。抬得更多，最多可以升四个半音。手停下来，声音自然回落。</p>
-          </div>
-        </div>
-        <div class="sw-sampler" role="group" aria-label="手势音效试听">
-          <p>点手掌试听。先听一小节原声，接着听两个方向的效果。</p>
-          <div class="sw-moves">
-            <button class="sw-move sw-filter" type="button" data-sample="filter" aria-pressed="false">
-              <span class="sw-demo" aria-hidden="true">
-                <svg viewBox="0 0 220 150">
+   <figure id="item-1-0" ><div class="plate"><div class="scores"><div>调整前<strong>371 / 400</strong><meter max="400" value="371"></meter></div><div>调整后<strong>395 / 400</strong><meter max="400" value="395"></meter></div></div></div><figcaption><b>FIG. 02</b> 模拟指令，未测摄像头准确率</figcaption></figure>
+   </div></section>
+<section class="spread" id="leaf-4" data-part="2">
+   <div class="words">
+    <div class="kicker"><span>03</span>设计选择</div>
+    <h2>歌变了，轮廓却没变</h2>
+    <p>把同一秒的画面对齐，我才发现粒子一直围着一个球。改用 16 个频段控制形状后，轮廓也能跟着音乐展开、扭转。</p>
 
-                  <path class="motionArrow" d="M20 75h180M31 65 20 75l11 10m158-20 11 10-11 10"/>
-                </svg>
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-              </span>
-              <span class="sw-move-title"><i aria-hidden="true"></i>左右扫</span>
-              <span class="sw-map"><span>左扫</span><b>削高频</b></span>
-              <span class="sw-map"><span>右扫</span><b>削低频</b></span>
-            </button>
-            <button class="sw-move sw-pitch" type="button" data-sample="pitch" aria-pressed="false">
-              <span class="sw-demo" aria-hidden="true">
-                <svg viewBox="0 0 220 150">
+    <div class="links"><a class="out" href="study-sway-zh.html?leaf=4#visuals">查看项目档案 <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
+   <div class="steps" role="group" aria-label="切换画面"><button aria-pressed="true" aria-controls="item-2-0">原版</button><button aria-pressed="false" aria-controls="item-2-1">新版</button></div>
+   <figure id="item-2-0" ><div class="plate"><a class="enlarge" href="./assets/sway/baseline-02.webp" aria-label="放大 · 修改前的 Prism Rush 粒子球"><img style="aspect-ratio:auto 768 / 432" loading="lazy" src="./assets/sway/baseline-02.webp" alt="修改前的 Prism Rush 粒子球"></a></div><figcaption><b>FIG. 03 / 01</b> 原版</figcaption></figure><figure id="item-2-1" hidden><div class="plate"><a class="enlarge" href="./assets/sway/final-02.webp" aria-label="放大 · 修改后的 Prism Rush 粒子形态"><img style="aspect-ratio:auto 768 / 432" loading="lazy" src="./assets/sway/final-02.webp" alt="修改后的 Prism Rush 粒子形态"></a></div><figcaption><b>FIG. 03 / 02</b> 新版</figcaption></figure>
+   </div></section>
+<section class="spread" id="leaf-5" data-part="3">
+   <div class="words">
+    <div class="kicker"><span>04</span>核心体验</div>
+    <h2>换你来混一段</h2>
+    <p>打开现场体验，挑唱片或导入音乐，裁出一段。可以先用打击垫，想用手势时再允许摄像头访问。</p>
 
-                  <path class="motionArrow" d="M175 24v102m-10-91 10-11 10 11m-20 80 10 11 10-11"/>
-                </svg>
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-              </span>
-              <span class="sw-move-title"><i aria-hidden="true"></i>上下移</span>
-              <span class="sw-map"><span>上抬</span><b>升调</b></span>
-              <span class="sw-map"><span>下压</span><b>降调</b></span>
-            </button>
-            <button class="sw-move sw-drums" type="button" data-sample="drums" aria-pressed="false">
-              <span class="sw-demo" aria-hidden="true">
-                <svg viewBox="0 0 220 150">
-                  <path d="M110 18v114" stroke-width="1.3" opacity=".48" stroke-dasharray="3 6"/>
+    <div class="links"><a class="out" href="study-sway-zh.html?leaf=5#library">试用打击垫 <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
 
-                  <g class="motionArrow"><path d="M41 49 22 30m0 13V30h13m144 19 19-19m0 13V30h-13M41 101l-19 19m0-13v13h13m144-19 19 19m0-13v13h-13"/></g>
-                </svg>
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-              </span>
-              <span class="sw-move-title"><i aria-hidden="true"></i>向前推</span>
-              <span class="sw-map"><span>左侧</span><b>底鼓</b></span>
-              <span class="sw-map"><span>右侧</span><b>军鼓</b></span>
-            </button>
-            <button class="sw-move sw-space" type="button" data-sample="space" aria-pressed="false">
-              <span class="sw-demo" aria-hidden="true">
-                <svg viewBox="0 0 220 150">
+   <figure id="item-3-0" ><div class="plate"><video style="aspect-ratio:auto 960 / 540" controls playsinline muted preload="none" poster="./assets/sway/ribbon.jpg" src="./assets/sway/prism.mp4" aria-label="Prism Rush 演奏画面预览，30 秒，纯音乐"></video></div><figcaption><b>FIG. 04</b> 效果预览</figcaption></figure>
+   </div></section>
+<section class="spread" id="leaf-6" data-part="4">
+   <div class="words">
+    <div class="kicker"><span>05</span>项目复盘</div>
+    <h2>关掉画面，还听得出来吗？</h2>
+    <p>我用 MediaPipe 获取手部位置，和 Codex 一起做原型，再决定每个动作的幅度。下一轮我想藏起画面，听听大家还能分辨出多少变化。</p>
+    <aside><strong>下一次验证</strong><p>在真实摄像头下分别记录漏触和重复触发，再对照模拟指令结果，检查弱光和遮挡的影响。</p></aside>
+    <div class="links"><a class="out" href="study-sway-zh.html?leaf=6#reflection">查看项目档案 <span aria-hidden="true">↗</span></a></div>
+   </div>
+   <div class="gallery">
 
-                  <path class="motionArrow" d="M29 124h162M40 115l-11 9 11 9m140-18 11 9-11 9"/>
-                </svg>
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-                <img src="./assets/sway/hand.webp" alt="" draggable="false" />
-              </span>
-              <span class="sw-move-title"><i aria-hidden="true"></i>双手分合</span>
-              <span class="sw-map"><span>拉开</span><b>回声</b></span>
-              <span class="sw-map"><span>合拢</span><b>混响</b></span>
-            </button>
-          </div>
-          <audio preload="none"></audio>
-          <span role="status" class="sw-feedback"></span>
-        </div>
-      </section>
-
-      <section class="sw-section" id="testing" data-case-section="testing" aria-labelledby="testing-title">
-        <div class="sw-split sw-test">
-          <div class="sw-copy">
-            <p class="sw-label">模拟轨迹测试</p>
-          <h2 id="testing-title">推一次，只响一声。</h2>
-            <p>手机上，向前推的动作尤其容易漏掉。我改用手掌的宽度和长度是否同时增大来判断前推，允许追踪短暂中断。手收回来之后，下一推才会再次触发。</p>
-            <p>我把同样的 400 条模拟前推轨迹分别交给新旧版本。只有在正确的一侧发出一次鼓点指令才算成功。改完后还漏了 5 次，都发生在有丢帧的轨迹里。</p>
-          </div>
-          <figure class="sw-results">
-            <div class="sw-charts">
-              <div><span class="sw-label">调整前</span><strong>371 <small>/ 400</small></strong><div class="sw-plot" aria-hidden="true" data-scores="1110111101111111111111111111111111110110111111111111111111111110111111111011111111101111111111111111111111111111111101111110111111111111111111101111111111111111111011111111111101101111111111111111111011111111011111111111111011110111111111111110111111111111111011101111011111110110111011111111111111111111111111111111111111111111111111111110111011111111111111101111111111111111111111101111111111111110"></div></div>
-              <div><span class="sw-label">调整后</span><strong>395 <small>/ 400</small></strong><div class="sw-plot" aria-hidden="true" data-scores="1111111111111111111111111111111111111111111111111111111111111111111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111111111111111111111111110111111111111111111101111111111111111111111111111111111111111111111111111111111111111111111111111111011111111111111111111111111111111111111111111111111111111"></div></div>
-            </div>
-            <div class="sw-key"><span>准确触发</span><span>漏触</span></div>
-            <figcaption>每个点代表一次模拟前推。这里只测混音器收到的指令，不代表真机识别率或扬声器延迟。</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="sw-section" id="visuals" data-case-section="visuals" aria-labelledby="visuals-title">
-        <div class="sw-split">
-          <div><p class="sw-label">视觉迭代</p>
-          <h2 id="visuals-title">歌在变，画面却一直是个球。</h2></div>
-          <div class="sw-copy">
-            <p>我把 Prism Rush 在不同时间的画面排在一起，才发现粒子一直在动，轮廓却几乎没变。再添火花，也只是让这个球更亮。</p>
-            <p>我调整了画面对 16 个频段的响应方式，让同一批粒子跟着音乐重组成光带、旋涡、花瓣和起伏的海面。手指捏合时，画面收成一片带波纹的颜色。松开，粒子再次散出去。</p>
-          </div>
-        </div>
-        <figure class="sw-compare">
-          <div class="sw-pair">
-            <div><div class="sw-label">改版前</div><img src="./assets/sway/baseline-02.webp" alt="修改前的 Prism Rush 粒子球" width="768" height="432" loading="lazy"></div>
-            <div><div class="sw-label">改版后</div><img src="./assets/sway/final-02.webp" alt="修改后的 Prism Rush 粒子形态" width="768" height="432" loading="lazy"></div>
-          </div>
-          <figcaption>
-            <span>对比 Prism Rush 的同一时刻</span>
-            <span role="group" aria-label="选择时间点，单位为秒">
-              <button type="button" data-take="01" aria-pressed="false">3.85s</button>
-              <button type="button" data-take="02" aria-pressed="true">6.75s</button>
-              <button type="button" data-take="03" aria-pressed="false">9.43s</button>
-              <button type="button" data-take="06" aria-pressed="false">20.38s</button>
-            </span>
-          </figcaption>
-        </figure>
-      </section>
-
-      <section class="sw-section sw-library" aria-labelledby="library-title" data-case-section="library" id="library">
-        <div class="sw-split">
-          <div><p class="sw-label">现场体验</p>
-          <h2 id="library-title">试着混一首歌。</h2></div>
-          <div class="sw-copy"><p>翻一翻唱片，或导入自己的歌。剪出喜欢的片段，再用打击垫或手势改变声音。</p></div>
-        </div>
-        <div class="sw-live-box">
-          <div class="sw-live-tools">
-            <button type="button" data-live="camera" aria-pressed="false" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="6" width="13" height="12" rx="2"/><path d="M15 10l7-4v12l-7-4z"/></svg>
-              <span>开启摄像头</span>
-            </button>
-            <button type="button" data-live="edit" disabled>
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10v4m4-8v12M10 3v18m4-13v8m4-11v14m4-9v4"/></svg>
-              <span>编辑音频</span>
-            </button>
-            <button type="button" data-live="expand" aria-label="放大混音台" aria-pressed="false">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/><path d="M9 3v6H3m12-6v6h6M3 15h6v6m6 0v-6h6"/></svg>
-            </button>
-          </div>
-          <iframe id="sway-live" src="./assets/sway/live/#library" loading="lazy" title="SWAY 交互混音台" allow="camera 'self'; fullscreen 'self'"></iframe>
-          <div class="sw-live-note">
-            <span role="status">摄像头画面和音频仅在本机处理。</span>
-            <a href="https://aurorasun1008.github.io/SWAY/" target="_blank" rel="noopener noreferrer">打开 SWAY ↗</a>
-          </div>
-        </div>
-      </section>
-
-      <section class="sw-section" id="reflection" data-case-section="reflection" aria-labelledby="reflection-title">
-        <div class="sw-split">
-          <div><p class="sw-label">与 AI 协作</p>
-          <h2 id="reflection-title">把画面关掉，再听一次。</h2></div>
-          <div class="sw-copy">
-            <p>MediaPipe 负责追踪手部关键点。我用 Codex 把不同的动作和声音对应起来，写成能实际演奏的原型，再用相同的轨迹比较两个版本。我来决定保留哪些动作，以及每个动作该把声音改变到什么程度。</p>
-            <p>粒子突然炸开的瞬间，会让很轻微的滤波听起来也像是变化很大。下一轮手机测试，我想先隐藏画面，让体验者只凭听觉说出哪里变了，再重点观察丢帧时的反馈。</p>
-            <div class="sw-actions">
-              <a class="sw-action" href="https://aurorasun1008.github.io/SWAY/" target="_blank" rel="noopener noreferrer">体验 SWAY</a>
-              <a class="sw-text" href="./playground-zh.html#sway">回到我的桌面</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-
-    <script src="./script.js"></script>
-    <script src="./sway-project.js"></script>
-    <script src="./sway-live.js"></script>
-  </body>
-</html>
+   <figure id="item-4-0" ><div class="plate"><a class="enlarge" href="./assets/sway/final-02.webp" aria-label="放大 · 修改后的 Prism Rush 粒子形态"><img style="aspect-ratio:auto 768 / 432" loading="lazy" src="./assets/sway/final-02.webp" alt="修改后的 Prism Rush 粒子形态"></a></div><figcaption><b>FIG. 05</b> 视觉反馈</figcaption></figure>
+   </div></section></main>
+ <footer id="shelf"><a class="next" href="case-fleura-zh.html"><span>下一个作品</span><strong>Fleura ↗</strong></a>
+ <h2>全部作品</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="公寓户型图"><a href="case-plantpal-zh.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" ><i></i></a><a href="case-skillswap-zh.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift-zh.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler-zh.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect-zh.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton-zh.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway-zh.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" aria-current="page"><i></i></a><a href="case-fleura-zh.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" ><i></i></a><a href="case-cafe-zh.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="Sun Café" ><i></i></a><a href="case-museo-zh.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="MuseoVivo" ><i></i></a><a href="case-parfums-zh.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index-zh.html?intro=0">↖ 回到户型图</a></div><div class="shelves"><div><h3>日常产品</h3><a href="case-plantpal-zh.html">PlantPal <span aria-hidden="true">↗</span></a><a href="case-skillswap-zh.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift-zh.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>服务与系统</h3><a href="case-kohler-zh.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect-zh.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton-zh.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>互动实验</h3><a aria-current="page" href="case-sway-zh.html">SWAY <span aria-hidden="true">●</span></a><a href="case-fleura-zh.html">Fleura <span aria-hidden="true">↗</span></a><a href="case-cafe-zh.html">Sun Café <span aria-hidden="true">↗</span></a><a href="case-museo-zh.html">MuseoVivo <span aria-hidden="true">↗</span></a><a href="case-parfums-zh.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
+ <div class="end"><a href="index-zh.html?intro=0">↖ APT. SUN</a><a href="mailto:qiuqisun@gmail.com">Email</a><a href="https://www.linkedin.com/in/qiuqisun1008">LinkedIn</a><a href="#cover">↑ 顶部</a></div></footer>
+ <dialog aria-label="查看大图"><button aria-label="关闭">×</button><div class="viewer"><button class="zoom" aria-label="放大或缩小" aria-pressed="false"><img alt=""></button></div><a class="original" target="_blank" rel="noopener">打开原图 ↗</a></dialog>
+ </body></html>

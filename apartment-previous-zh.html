@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>
+      const visit = performance.getEntriesByType("navigation")[0]?.type;
+      const introMode = new URLSearchParams(location.search).get("intro");
+      const internalVisit = document.referrer && new URL(document.referrer).origin === location.origin;
+      const firstVisit = visit !== "back_forward" && !location.hash && introMode !== "done" &&
+        (!internalVisit || introMode === "play");
+      if ((visit === "reload" || firstVisit) && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (visit === "reload") {
+          // A refresh starts at the sun even after visiting the footer or a project.
+          history.scrollRestoration = "manual";
+          if (location.hash) history.replaceState(history.state, "", location.pathname + location.search);
+        }
+        document.documentElement.dataset.sunrise = "opening";
+        setTimeout(() => { delete document.documentElement.dataset.sunrise; }, 6500);
+      }
+    </script>
+    <link rel="preload" href="./assets/voyage/sky.webp" as="image"><title>Aurora Sun｜设计作品集</title>
+    <link rel="icon" href="./assets/voyage/home.webp" type="image/webp" />
+    <link rel="shortcut icon" href="./assets/voyage/home.webp" type="image/webp" />
+    <link rel="alternate" hreflang="en" href="./index.html" />
+    <link rel="alternate" hreflang="zh-CN" href="./index-zh.html" />
+    <link rel="stylesheet" href="./portfolio-language.css" />
+    <link rel="stylesheet" href="./assets/fonts/figtree/font.css" />
+    <link rel="stylesheet" href="./project-colors.css?v=574d2d878f" />
+    <link rel="stylesheet" href="./home.css?v=orbit9" />
+    <link rel="stylesheet" href="./site-header.css?v=08d00badf6" />
+    <script src="./portfolio-language.js?v=7a37cb5bfd" defer></script>
+    <link rel="stylesheet" href="./case-transition.css?v=74c016d299" />
+    <link rel="stylesheet" href="./passage.css?v=1" />
+    <script src="./case-transition.js?v=orbit9"></script>
+    <link rel="stylesheet" href="./sway-cover.css?v=7dc10d87b4" />
+  <link rel="stylesheet" href="./voyage.css">
+    <link rel="stylesheet" href="./storybook.css?v=2" />
+  </head>
+  <body class="home-page">
+    <header class="site-header">
+      <nav class="home-links" aria-label="主导航">
+        <a class="sun-mark" href="#home-title" aria-label="Aurora Sun · 首页"><img src="./assets/voyage/home.webp" width="34" height="34" alt="" /></a>
+        <a href="#projects">作品</a>
+        <a href="./about-zh.html">关于</a>
+      </nav>
+      <nav class="page-nav" aria-label="联系方式与语言">
+        <a href="https://www.linkedin.com/in/qiuqisun1008" target="_blank" rel="noreferrer">LinkedIn <svg class="north-east" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <a href="mailto:qiuqisun@gmail.com">邮件 <svg class="north-east" aria-hidden="true" viewBox="0 0 16 16"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+        <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="home-title projects connect connect-title">
+          <a href="./index.html?intro=done" lang="en" hreflang="en" aria-label="English">EN</a>
+          <a href="./index-zh.html?intro=done" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
+        </span>
+      </nav>
+    </header>
+
+    <main id="projects">
+  <section id="home-title" class="cosmos" aria-label="互动作品星图">
+    <canvas id="space" aria-hidden="true"></canvas>
+    <div id="scene">
+      <div class="identity">
+        <h1>Aurora Sun</h1>
+        <p>产品设计师与开发者</p>
+      </div>
+      <img id="hill" src="./assets/voyage/hill.webp" alt="">
+      <button id="cottage" aria-label="点亮小屋"></button>
+      <nav class="worlds" aria-label="作品"><a class="world" data-theme="plantpal" data-field="AI 植物养护" data-pitch="认出一株新植物，设好浇水提醒，用照片日记记录它的生长。" href="./case-plantpal-zh.html?pal=1" data-route="plantpal" aria-label="PlantPal"><img draggable="false" src="./assets/voyage/plantpal.webp" alt=""><span>PlantPal</span></a>
+<a class="world" data-theme="skillswap" data-field="校园技能互助" data-pitch="找一位擅长这项技能的同学，约个时间一起练习。" href="./case-skillswap-zh.html" data-route="skillswap" aria-label="SkillSwap"><img draggable="false" src="./assets/voyage/skillswap.webp" alt=""><span>SkillSwap</span></a>
+<a class="world" data-theme="kohler" data-field="SCADpro · 用户研究" data-pitch="作为 SCADpro 研究团队的一员，我调研了家庭成员共用智能浴室时的不同习惯。" href="./case-kohler-zh.html" data-route="kohler" aria-label="科勒"><img draggable="false" src="./assets/voyage/kohler.webp" alt=""><span>科勒</span></a>
+<a class="world" data-theme="nightshift" data-field="睡前规划" data-pitch="睡前记下明天的待办，搭配自己喜欢的助眠声。" href="./case-nightshift-zh.html" data-route="nightshift" aria-label="NightShift"><img draggable="false" src="./assets/voyage/nightshift.webp" alt=""><span>NightShift</span></a>
+<a class="world" data-theme="peloton" data-field="健身竞赛 · 学生概念项目" data-pitch="我们设想了一场健身联赛，让每周的训练都能为城市锦标赛积累成绩。" href="./case-peloton-zh.html" data-route="peloton" aria-label="Peloton Reimagined"><img draggable="false" src="./assets/voyage/peloton.webp" alt=""><span>Peloton</span></a>
+<a class="world" data-theme="deafconnect" data-field="无障碍医疗" data-pitch="为聋人患者设计的就医概念应用，支持预约就诊和医患共屏交流。" href="./case-deafconnect-zh.html" data-route="deafconnect" aria-label="Deaf Connect"><img draggable="false" src="./assets/voyage/deafconnect.webp" alt=""><span>Deaf Connect</span></a>
+<a class="world" data-theme="sway" data-field="手势打碟" data-pitch="在浏览器里挥动双手，改变音高、敲响鼓点、控制光影。" href="./case-sway-zh.html" data-route="sway" aria-label="SWAY"><img draggable="false" src="./assets/voyage/sway.webp" alt=""><span>SWAY</span></a>
+<a class="world" data-theme="fleura" data-field="线上插花室" data-pitch="走进虚拟花房，挑花、扎成花束，再寄出一张花束明信片。" href="./case-fleura-zh.html" data-route="fleura" aria-label="Fleura"><img draggable="false" src="./assets/voyage/fleura.webp" alt=""><span>Fleura</span></a>
+</nav>
+
+    </div>
+    <canvas id="story" aria-hidden="true"></canvas>
+    <div class="dock">
+      <button id="index" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M3 5H21M3 12H21M3 19H21"/></svg>作品目录</button>
+      <div id="guide">
+        <div class="rail"></div>
+        <div id="hint">拖动环顾四周 · 360°</div>
+      </div>
+      <div class="tools">
+        <button id="home" title="回到小屋"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M16 7l-2 7-7 3 3-7Z"/></svg></button>
+        <button id="pause"><svg viewBox="0 0 24 24"><path d="M8 5V19M16 5V19"/></svg></button>
+      </div>
+    </div>
+    <button id="skip">跳过开场 ↗</button>
+  </section>
+  <dialog id="book"><button autofocus aria-label="关闭">×</button><h2>作品目录</h2></dialog>
+  <section id="connect" class="home-connect" aria-labelledby="connect-title">
+        <div class="connect-copy">
+          <h2 id="connect-title" class="scramble-phrase">
+            <span>让复杂的想法，</span><span>用起来也简单。</span>
+          </h2>
+          <p>我关注 AI 产品、无障碍体验，以及人与技术之间的交互。</p>
+        </div>
+        <div class="connect-links" aria-label="联系方式与页面链接">
+          <div>
+            <h3>联系我</h3>
+            <a href="mailto:qiuqisun@gmail.com">邮箱</a>
+            <a href="https://www.linkedin.com/in/qiuqisun1008" target="_blank" rel="noreferrer">LinkedIn</a>
+          </div>
+          <div>
+            <h3>探索网站</h3>
+            <a href="#projects">作品</a>
+            <a href="./about-zh.html">关于</a>
+          </div>
+        </div>
+        <footer class="connect-footer">
+          <div class="footer-info" aria-label="Aurora 的所在地和电话">
+            <span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s7-6.2 7-12a7 7 0 0 0-14 0c0 5.8 7 12 7 12Z" />
+                <circle cx="12" cy="9" r="2.6" />
+              </svg>
+              美国佐治亚州萨凡纳
+            </span>
+            <a href="tel:+1912308972">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="7" y="2.8" width="10" height="18.4" rx="2.2" />
+                <path d="M10 5.4h4" />
+                <circle cx="12" cy="18.2" r=".7" />
+              </svg>
+              +1 912308972
+            </a>
+          </div>
+          <a href="#home-title" class="return-sun">回到太阳 <span aria-hidden="true">↑</span></a>
+          <div class="footer-pattern" aria-hidden="true"><span></span></div>
+        </footer>
+      </section>
+    </main>
+
+
+  <script type="module" src="./voyage.js"></script>
+  </body>
+</html>

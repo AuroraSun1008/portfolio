@@ -1,0 +1,16 @@
+@font-face{font-family:Paper;src:url(assets/cutpaper/display.ttf)}
+body.case-page .site-header .sun-mark img{object-fit:contain;transform:rotate(-9deg);transition:transform .4s}
+body.case-page .site-header .sun-mark:hover img{transform:rotate(20deg) scale(1.2)}
+body.case-page .paper-tag{
+ display:inline-flex!important;align-items:center;gap:8px;width:fit-content;max-width:100%;
+ padding:5px 15px 5px 10px!important;background:#ffe6a1 url(assets/cutpaper/grain.png);background-blend-mode:soft-light;
+ color:#182149!important;clip-path:polygon(0 5%,99% 0,98% 29%,100% 52%,98% 72%,99% 95%,1% 100%,2% 65%,0 44%,1% 26%);
+ rotate:-2.5deg;font:700 clamp(12px,1vw,16px)/1.25 Figtree,system-ui;letter-spacing:0;text-transform:none
+}
+.paper-tag img{width:2.5em!important;height:2.5em!important;object-fit:contain;flex:none}
+.paper-portal{position:fixed;inset:0;background:#112151;z-index:2147483646;pointer-events:none;display:grid;place-items:center}
+.paper-portal img{width:52vmin;transform:rotate(9deg)}
+body.case-page .paper-progress{position:absolute;bottom:-1px;left:0;height:3px;background:#ffbe21;pointer-events:none;transform-origin:left;width:100%;scale:0 1}
+.paper-progress:after{content:'✦';position:absolute;right:-5px;top:-8px;color:#ed5b31;font:20px/1 Georgia}
+html body.case-page main #overview .paper-tag,html body.case-page main .paper-tag.paper-tag{color:#16244a!important;-webkit-text-fill-color:#16244a!important}
+body.case-page .site-header .sun-mark img{filter:none!important}

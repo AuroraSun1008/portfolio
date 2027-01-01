@@ -1,0 +1,86 @@
+.kk{border-bottom:1px solid var(--line);padding:clamp(56px,6vw,104px) 0;--pine:#194e48}
+.kk-split,.kk-panel{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:clamp(24px,6vw,104px)}
+.kk-split>* , .kk-panel>*{min-width:0}
+.kk h3,.kk blockquote{font-size:clamp(1.55rem,2.3vw,2.35rem);line-height:1.28;letter-spacing:-.025em;text-wrap:balance;margin:0 0 18px;font-weight:650}
+.kk blockquote{color:var(--pine);margin-bottom:0}
+.kk small{display:block;font-size:1rem;line-height:1.5;margin:14px 0}
+.kk>p{max-width:70ch}
+.kk .links{margin-top:26px}
+.kk-dial,.kk-sim,.kk-widget,.kk-future{padding:clamp(24px,3.4vw,52px);border-radius:12px;background:#202321;color:white;line-height:1.5;font-size:1.1rem}
+.kk-dial,.kk-future{display:grid;text-align:center;justify-items:center;gap:20px}
+.kk-dial{background:linear-gradient(#12211e85,#102520db),url(assets/kohler/water-study.webp) center/cover}
+.kk-dial label,.kk-sim label{display:block;text-align:left;width:min(100%,340px)}
+.kk-dial output,.kk-sim label output{float:right;font-weight:700}
+.kk input{width:100%;margin:8px 0 0;accent-color:#ffc285;height:36px;cursor:pointer}
+.kk-dial small,.kk-future small{margin:0}
+@property --arc{syntax:'<percentage>';inherits:false;initial-value:0%}
+.kk-ring{position:relative;display:grid;align-content:center;width:min(200px,52vw);aspect-ratio:1;border-radius:100%;background:#162b2766}
+.kk-ring:before{content:'';position:absolute;inset:0;border-radius:inherit;--arc:var(--fill);background:conic-gradient(#ffe0ac var(--arc),#ffffff40 0);mask:radial-gradient(closest-side,transparent 91%,black 92%)}
+.kk-ring b{font-size:2.9rem;line-height:1.1;font-weight:540;letter-spacing:-.035em}
+.kk-ring span{font-size:1rem}
+.kk-choice{margin-top:40px}
+.kk-pick{display:flex;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+.kk-pick button{position:relative;display:flex;align-items:center;justify-content:center;gap:13px;padding:18px 14px;flex:1 1 0;min-width:0;color:#605f58;font-size:1.08rem;line-height:1.35}
+.kk-pick button:after{content:'';position:absolute;bottom:-1px;left:0;right:0;height:3px;transform:scaleX(0);background:var(--orange)}
+.kk-pick [aria-pressed=true]:after{transform:scaleX(1)}
+.kk-pick [aria-pressed=true],.kk-pick button:hover{color:var(--ink);background:#eeeae3}
+.kk-pick button:hover .face{transform:scale(1.09)}
+.kk-pick [aria-pressed=true]{font-weight:660}
+.kk-panel{padding:clamp(25px,4vw,66px) 0 8px;gap:6%}
+.kk-widget{display:grid;align-content:center;background:var(--pine);min-height:255px}
+.kk-widget span,.kk-widget small,.kk-sim small{color:#d9e5df}
+.kk-widget h3{margin-top:15px}
+.kk-meter{height:10px;background:#fff2;border-radius:8px;margin-bottom:16px}
+.kk-meter i{display:block;background:#faddb2;width:66.67%;height:100%;border-radius:8px;transform-origin:left}
+.architecture .kk-pick button{flex-direction:column;gap:4px}
+.architecture .kk-pick button span,.household .kk-pick small{font-size:.94rem;margin:0;font-weight:480}
+.architecture figure{display:grid;justify-items:center}
+.architecture figure img,.architecture video{width:auto;height:min(52vh,488px);max-width:100%;object-fit:contain;box-shadow:none}
+.architecture .kk-panel{background:#eeefea;padding:clamp(24px,4vw,66px)}
+.kk-panel small{font-size:.98rem}
+.kk-panel>div>small:last-child{margin-bottom:0}
+.face{display:inline-block;flex:none;width:54px;height:54px;border-radius:50%;background:url(assets/kohler/final-konnect-recap.webp) var(--face) 12.31%/1960% auto}
+.household .kk-pick button{text-align:left}
+.kk-sim{background:linear-gradient(120deg,#163129ec,#141915e8),url(assets/kohler/water-study.webp) center/cover}
+.kk-owner{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:1.15rem;border-bottom:1px solid #ffffff40;padding-bottom:18px}
+.kk-owner span{margin-left:auto;font-size:1rem}
+.kk-start,.kk-result{display:grid;align-content:center;min-height:190px;padding:20px 0}
+.kk-start img{width:205px;max-width:100%;border-radius:9px}
+.kk-sim h4{font-size:1.45rem;margin:0 0 12px;font-weight:570}
+.kk-sim button{background:#fff8ee;color:#171b19;border-radius:25px;font-weight:640;font-size:1rem;padding:13px 24px}
+.kk-sim button:hover{background:#ffce9c}
+.kk-sim strong{font-size:2.15rem}
+.tutorial{display:flex;gap:6px;margin-bottom:16px}
+.tutorial span{width:25%;height:4px;background:#ffffff44}
+.tutorial span:first-child{background:white}
+.kk-checks{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin:38px 0 54px;font-size:1.2rem;font-weight:610}
+.kk-checks span{border-top:1px solid var(--line);padding-top:16px}
+.kk-future{background:var(--pine)}
+.kk-future strong{font-size:1.5rem;color:#ffe0ac}
+.kk aside p{max-width:74ch}
+@media(max-width:940px){
+ .kk-pick button{flex-basis:50%;padding:15px 6px}
+ .kk-split,.kk-panel{grid-template-columns:1fr;gap:26px}
+ .kk p{max-width:100%}
+ .kk-checks{grid-template-columns:repeat(2,1fr)}
+ .household .kk-pick button{flex-direction:column;gap:6px;text-align:center}
+ .roadmap button{flex-basis:100%}
+ .kk figure .enlarge{margin:auto;width:fit-content}
+}
+@media(prefers-reduced-motion:no-preference){
+ .kk-pick button:after,.kk-pick button,.face{transition:transform .3s,background-color .3s}
+ .kk-visible .kk-ring:before{animation:sweep .9s ease-out}
+ .kk-visible .kk-meter i{animation:fill .9s ease-out}
+ @keyframes sweep{from{--arc:0%}}
+ @keyframes fill{from{transform:scaleX(0)}}
+}
+
+.kk .kk-observation{margin-top:28px;padding-left:20px;border-left:2px solid var(--orange)}
+.kk-evolution{margin-top:clamp(48px,6vw,94px)}
+.kk-evolution>p{max-width:72ch}
+.versions .kk-panel{background:#efede8;padding:clamp(20px,4vw,58px)}
+.versions figure{text-align:center}
+.versions figure .enlarge{display:block;position:relative;width:min(100%,250px);aspect-ratio:0.459;overflow:hidden;margin:auto}
+.versions figure .enlarge img{position:absolute;width:348%;max-width:none;height:auto;max-height:none;left:0;top:0;transform:translate(calc(-1 * var(--offset)), -9.4%);border-radius:0;box-shadow:none}
+@media(max-width:680px){.versions .kk-pick button{flex:1 1 0}}
+

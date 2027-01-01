@@ -4,15 +4,17 @@
 
  // The paper cover and the first heading share a baseline across navigation.
  if (root.classList.contains('arriving')) {
-  root.classList.remove('arriving')
   const title = document.getElementById('title')
+  // Match the apartment's title before it settles into the smaller byline.
+  const fullWidth = title.getBoundingClientRect().width
+  root.classList.remove('arriving')
   const rect = title.getBoundingClientRect()
   const x = (innerWidth-rect.width)/2-rect.left
   const y = (innerHeight-rect.height)/2-rect.top
   if (!reduced.matches && title.animate) {
    const timing = {duration:510,easing:'cubic-bezier(.19,.76,.25,1)'}
-   const animations = [title.animate([{transform:`translate(${x}px,${y}px)`},{transform:'none'}],timing)]
-   for (const node of document.querySelectorAll('.mast,.opening > :not(h1),.brief .fields,.figures,.contents,.chapter,footer')) {
+   const animations = [title.animate([{transform:`translate(${x}px,${y}px) scale(${fullWidth/rect.width})`},{transform:'none'}],timing)]
+   for (const node of document.querySelectorAll('body > header,.opening > :not(h1),.companions,#cover .fields,.figures,.contents,.chapter,footer')) {
     animations.push(node.animate([{opacity:0},{opacity:1}],{...timing,delay:110,fill:'backwards'}))
    }
    const stop = new AbortController()
@@ -26,6 +28,15 @@
    animations.at(-1).onfinish=end
   }
  }
+ // Use the same four studies as chapter ten, even when a reader enters
+ // from the cover instead of progressing through the chapter menu.
+ document.querySelector('.try-pearl').addEventListener('click',event=>{
+  if(event.ctrlKey||event.metaKey||event.altKey||event.shiftKey)return
+  const task=document.querySelector('.guides [aria-pressed=true]').dataset.study
+  const control=document.querySelector('#pearl-study [data-index="'+task+'"]')
+  control.click()
+  control.focus({preventScroll:true})
+ })
  const index=document.querySelector('#artist-index')
  function selectArtist(){
   for(const row of document.querySelectorAll('[data-record]')) row.hidden=row.dataset.record!==index.value

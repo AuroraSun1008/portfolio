@@ -41,7 +41,13 @@
 
   frame.addEventListener('swaystate', ({ detail }) => {
     desk = frame.contentWindow.swayDesk;
-    if (detail.playing || detail.editing) media.forEach(item => item.pause());
+    if (detail.playing || detail.editing) {
+      // The visualizer is also the page background. Only yield its audio.
+      for (const item of media) {
+        if (item.tagName === 'VIDEO') item.muted = true;
+        else item.pause();
+      }
+    }
     const state = detail.camera;
     camera.disabled = edit.disabled = detail.editing;
     camera.setAttribute('aria-pressed', String(state !== 'off'));
@@ -49,7 +55,11 @@
       state === 'wait' ? (zh ? '取消开启' : 'Cancel') : (zh ? '关闭摄像头' : 'Turn off camera');
     status.textContent = normal;
   });
-  for (const item of media) item.addEventListener('play', () => desk?.pause());
+  for (const item of media) {
+    const takeAudio = () => { if (!item.muted && !item.paused) desk?.pause(); };
+    item.addEventListener('play', takeAudio);
+    item.addEventListener('volumechange', takeAudio);
+  }
   function activate(action) {
     if (!desk) return;
     if (!root.classList.contains('sw-expanded') && !(action === 'camera' && camera.getAttribute('aria-pressed') === 'true')) {

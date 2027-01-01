@@ -1,131 +1,86 @@
 <!doctype html>
 <html lang="zh-CN">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>关于｜Aurora Sun</title>
-    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css" />
-  <link rel="alternate" hreflang="en" href="./about.html" />
-    <link rel="alternate" hreflang="zh-CN" href="./about-zh.html" />
-    <link rel="stylesheet" href="./portfolio-language.css" />
-    <script src="./portfolio-language.js" defer></script>
-  </head>
-  <body class="content-page about-page">
-    <div class="grain" aria-hidden="true"></div>
-
-    <header class="site-header">
-      <nav class="socials" aria-label="联系方式">
-        <a href="https://www.linkedin.com/in/qiuqisun1008" target="_blank" rel="noreferrer" aria-label="LinkedIn">in</a>
-        <a href="mailto:qiuqisun@gmail.com" aria-label="电子邮箱">@</a>
-      </nav>
-      <a class="brand" href="./index-zh.html">aurora sun</a>
-      <nav class="page-nav" aria-label="主导航">
-        <a href="./index-zh.html">首页</a>
-        <a href="./work-zh.html">作品</a>
-        <a href="./playground-zh.html">我的桌面</a>
-        <a href="./about-zh.html" aria-current="page">关于</a>
-      <span class="portfolio-language" role="group" aria-label="页面语言" data-other-landmarks="about-title">
-    <a href="./about.html" lang="en" hreflang="en" aria-label="English">EN</a>
-    <a href="./about-zh.html" lang="zh-CN" hreflang="zh-CN" aria-current="true" aria-label="简体中文">中文</a>
-  </span></nav>
-    </header>
-
-    <main class="about-onepage">
-      <section class="about-board" aria-labelledby="about-title">
-        <div class="about-profile reveal">
-          <p class="kicker">关于我</p>
-          <h1 id="about-title">你好，我是 Aurora！</h1>
-          <p>
-            我是一名用户体验与交互设计师，目前在萨凡纳艺术与设计学院（SCAD）攻读交互技术与游戏设计硕士。我关注 AI 产品和无障碍医疗体验，也喜欢把研究中的想法做成可以上手的原型，看看它们在真实情境中是否好用。
-          </p>
-          <div class="about-actions">
-            <a class="button-link" href="mailto:qiuqisun@gmail.com" data-cursor="发送邮件">邮箱</a>
-            <a class="button-link secondary" href="https://www.linkedin.com/in/qiuqisun1008" target="_blank" rel="noreferrer" data-cursor="打开 LinkedIn">LinkedIn</a>
-            <a class="button-link secondary" href="./assets/Qiuqi_Sun_Resume.pdf" target="_blank" rel="noreferrer" data-cursor="开放式简历">简历</a>
-          </div>
-        </div>
-
-        <div class="about-photo-stack" data-life-stack aria-label="奥罗拉阳光生活照片堆叠">
-          <button class="photo-nav prev" type="button" data-life-prev aria-label="上一张照片" data-cursor="之前的照片">上一张</button>
-          <figure class="life-polaroid active" data-life-card>
-            <img src="./assets/aurora-photo-web.jpg" alt="奥罗拉·孙肖像" />
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>关于 · APT. SUN · 孙秋祺</title>
+<link rel="icon" href="assets/voyage/home.webp">
+<link rel="alternate" hreflang="en" href="about.html"><link rel="alternate" hreflang="zh-CN" href="about-zh.html">
+<link rel="preload" as="image" href="apartment/street-cafe.webp">
+<link rel="preload" as="image" href="apartment/counter.webp">
+<link rel="stylesheet" href="assets/fonts/figtree/font.css">
+<link rel="stylesheet" href="apartment/elevator.css?v=75"><script src="apartment/elevator.js?v=75"></script>
+<link rel="stylesheet" href="apartment/terrace.css?v=75"><script type="module" src="apartment/terrace.js?v=75"></script></head><body>
+<main>
+<section id="studio" aria-labelledby="signature">
+<header><a id="logo" href="index-zh.html?intro=0"><small>PRODUCT &amp; INTERACTION DESIGNER</small>APT. SUN</a><nav aria-label="公寓导航"><a href="index-zh.html?intro=0">首页</a><a href="index-zh.html?intro=0#projects">作品</a><a href="#studio" aria-current="page">关于</a><a href="mailto:qiuqisun@gmail.com">联系</a><a id="lang" href="about.html">中 / EN</a></nav></header>
+<div class="view"><img class="street" src="apartment/street-cafe.webp" alt="" fetchpriority="high" draggable="false"><div class="tableau"></div></div>
+<div class="welcome"><h1 id="signature">你好，我是 孙秋祺。</h1><p>点开吧台上的物品，看看我的工作和生活。</p></div>
+<dialog aria-label="孙秋祺"><button class="dismiss" aria-label="关闭">×</button><div class="detail"></div></dialog>
+</section>
+<template id="profile"><p>我是一名用户体验与交互设计师，目前在萨凡纳艺术与设计学院（SCAD）攻读交互技术与游戏设计硕士。我关注 AI 产品和无障碍医疗体验，也喜欢把研究中的想法做成可以上手的原型，看看它们在真实情境中是否好用。</p></template>
+<template id="tools"><h2 tabindex="-1">项目中使用的工具</h2><dl class="toolkit"><div><dt>设计与原型</dt><dd>Figma, Framer</dd></div><div><dt>视觉与动效</dt><dd>Photoshop, Illustrator, After Effects</dd></div><div><dt>三维与交互</dt><dd>Blender, Autodesk Maya, Unity, Three.js</dd></div><div><dt>网页开发</dt><dd>HTML, CSS, JavaScript, Supabase</dd></div><div><dt>AI 辅助创作</dt><dd>ChatGPT, Codex, Gemini API</dd></div><div><dt>测试与协作</dt><dd>Playwright, Git, GitHub</dd></div></dl></template>
+<template id="education">
+          <h2 tabindex="-1">教育经历</h2>
+          <dl>
+            <dt>SCAD</dt>
+            <dd>交互技术与游戏设计文学硕士<br>预计 2027 年毕业</dd>
+            <dt>Troy University</dt>
+            <dd>平面设计理学学士<br>2021–2025</dd>
+          </dl>
+        </template>
+<template id="life">
+          <h2 tabindex="-1">生活相册</h2>
+          <div class="album" aria-live="polite" aria-atomic="true">
+          <figure style="--focal: 49% 34%">
+            <img src="./assets/aurora-photo-web.jpg" alt="孙秋祺肖像" loading="lazy" decoding="async" />
             <figcaption>傍晚的自拍</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-simon.jpg" alt="休息中的猫：西蒙" />
+          <figure style="--focal: 40% 46%" hidden>
+            <img src="./assets/life-simon.jpg" alt="休息中的猫：西蒙" loading="lazy" decoding="async" />
             <figcaption>抢镜的 Simon</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-piercing.jpg" alt="奥罗拉展示着舌刺" />
+          <figure style="--focal: 53% 27%" hidden>
+            <img src="./assets/life-piercing.jpg" alt="孙秋祺展示着舌刺" loading="lazy" decoding="async" />
             <figcaption>一点小闪光</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-soup.jpg" alt="自制汤面" />
+          <figure style="--focal: 50% 45%" hidden>
+            <img src="./assets/life-soup.jpg" alt="自制汤面" loading="lazy" decoding="async" />
             <figcaption>煮面实验</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-beach.jpg" alt="海滩上的奥罗拉" />
+          <figure style="--focal: 45% 40%" hidden>
+            <img src="./assets/life-beach.jpg" alt="海滩上的孙秋祺" loading="lazy" decoding="async" />
             <figcaption>去海边充充电</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-misa.jpg" alt="米莎的奥罗拉角色扮演" />
+          <figure style="--focal: 51% 37%" hidden>
+            <img src="./assets/life-misa.jpg" alt="米莎的孙秋祺角色扮演" loading="lazy" decoding="async" />
             <figcaption>今晚是弥海砂</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-fishing.jpg" alt="新鲜鱼捕捞" />
+          <figure style="--focal: 50% 47%" hidden>
+            <img src="./assets/life-fishing.jpg" alt="新鲜鱼捕捞" loading="lazy" decoding="async" />
             <figcaption>夜钓</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-cakes.jpg" alt="自制红茶饼" />
+          <figure style="--focal: 50% 50%" hidden>
+            <img src="./assets/life-cakes.jpg" alt="自制红茶饼" loading="lazy" decoding="async" />
             <figcaption>自制红茶蛋糕</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-cover.jpg" alt="书籍封面设计" />
+          <figure style="--focal: 50% 49%" hidden>
+            <img src="./assets/life-cover.jpg" alt="书籍封面设计" loading="lazy" decoding="async" />
             <figcaption>我的第一个书封</figcaption>
           </figure>
-          <figure class="life-polaroid" data-life-card>
-            <img src="./assets/life-snowman.jpg" alt="手工制作的雪人" />
+          <figure style="--focal: 47% 33%" hidden>
+            <img src="./assets/life-snowman.jpg" alt="手工制作的雪人" loading="lazy" decoding="async" />
             <figcaption>手作雪人</figcaption>
           </figure>
-          <button class="photo-nav next" type="button" data-life-next aria-label="下一张照片" data-cursor="下一张照片">下一张</button>
-        </div>
-
-        <div class="about-lists reveal">
-          <article>
-            <h2>设计方向</h2>
-            <p><strong>AI 产品设计</strong></p>
-            <p><strong>无障碍医疗体验</strong></p>
-            <p><strong>交互原型</strong></p>
-            <p><strong>动效与视觉系统</strong></p>
-          </article>
-          <article>
-            <h2>教育经历</h2>
-            <p><strong>SCAD</strong> ／交互技术与游戏设计文学硕士／预计 2027 年毕业</p>
-            <p><strong>Troy University</strong> ／平面设计理学学士／2021–2025</p>
-          </article>
-        </div>
-
-        <div class="about-skills reveal">
-          <article>
-            <h2>常用工具</h2>
-            <div>
-              <span>Figma</span>
-              <span>法典</span>
-              <span>Framer</span>
-              <span>Unity 游戏开发工具</span>
-              <span>Supabase</span>
-              <span>双子座API</span>
-              <span>Adobe Ps / Ai / Ae</span>
-              <span>Autodesk Maya</span>
-            </div>
-          </article>
-        </div>
-      </section>
-    </main>
-
-    <div class="cursor-hint" aria-hidden="true"></div>
-    <script src="./script.js"></script>
-  </body>
-</html>
+          </div>
+          </template>
+<template id="focus">
+          <h2 tabindex="-1">设计方向</h2>
+          <div class="examples">
+            <a href="./case-plantpal-zh.html"><strong>AI 产品设计</strong> <span>PlantPal ↗</span></a>
+            <a href="./case-museo-zh.html"><strong>AI 艺术导览</strong> <span>画外 · Museo Vivo ↗</span></a>
+            <a href="./case-deafconnect-zh.html"><strong>无障碍医疗体验</strong> <span>Deaf Connect ↗</span></a>
+            <a href="./case-sway-zh.html"><strong>交互原型</strong> <span>SWAY ↗</span></a>
+            <a href="./case-fleura-zh.html"><strong>动效与视觉系统</strong> <span>Fleura ↗</span></a>
+          </div>
+        </template>
+</main></body></html>

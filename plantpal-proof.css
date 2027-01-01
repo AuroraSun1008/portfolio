@@ -1,0 +1,78 @@
+/* The project files panel shares the article's margins and can grow with larger text. */
+#paper-content #impact:has(.proof-browser) {
+ --proof-muted:#605f5b;
+ --proof-page:var(--page,calc(100svh - var(--bar)));
+ --proof-body:clamp(14px,1.15vw,16px);
+ color:#171715;
+ width:min(100%,980px);
+ justify-self:center
+}
+#impact .proof-browser{padding:0;border:none}
+#impact .proof-overview{
+ display:grid;grid-template-columns:minmax(0,43fr) minmax(0,49fr);
+ column-gap:8%;align-items:center;align-content:center;
+ min-height:var(--proof-page);padding-block:clamp(28px,5svh,64px);
+ scroll-margin-top:var(--bar)
+}
+#paper-content #impact #workbench.proof-browser h3{
+ margin:14px 0 16px;font:400 clamp(27px,2.45vw,35px)/1.18 var(--display);
+ letter-spacing:-.032em;text-wrap:balance
+}
+#paper-content #impact #workbench.proof-browser h3:lang(zh){
+ font-weight:500;line-height:1.3;letter-spacing:-.024em
+}
+#paper-content #impact #workbench p{
+ font:400 var(--proof-body)/1.65 var(--text);margin:0;color:var(--proof-muted);text-wrap:pretty
+}
+.proof-detail{margin:0 0 clamp(20px,4svh,42px);display:grid}
+.proof-detail p{grid-area:1/1}
+.proof-detail p[hidden]{display:block!important;visibility:hidden}
+.proof-row{
+ border-top:1px solid #dad9d3;display:grid;grid-template-columns:30% 70%;
+ align-items:start;padding:clamp(8px,1.55svh,18px) 0
+}
+.proof-tasks{display:flex;flex-wrap:wrap;column-gap:clamp(14px,1.4vw,24px)}
+#paper-content #impact .proof-overview button{
+ text-align:left;padding:5px 0;background:none;color:var(--proof-muted);
+ border:none;font:400 clamp(13px,1.05vw,15px)/1.45 var(--text);transition:color .18s
+}
+#paper-content #impact .proof-overview button[data-proof]{
+ color:#292822;font:400 clamp(17px,1.45vw,21px)/1.23 var(--display);letter-spacing:-.02em
+}
+#paper-content #impact .proof-overview button:is(:hover,:focus-visible,[aria-pressed=true]){
+ color:#1c4734;text-decoration:underline;text-underline-offset:.25em;text-decoration-thickness:1px
+}
+#impact :is(button,a):focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.proof-overview .proofs a{
+ display:flex;flex-direction:column;align-items:center;justify-content:center;
+ color:#22211e;cursor:zoom-in;text-decoration:none
+}
+.proof-overview .proof-window{display:block;position:relative;overflow:hidden;width:100%}
+#paper-content #impact .proofs .proof-window img{
+ display:block;width:100%;height:auto;max-width:none;aspect-ratio:auto;object-fit:contain;margin:0;background:none
+}
+#proof-file-0 .proof-window img{position:absolute}
+#proof-file-0 .proof-window.proof-map{width:min(95%,var(--proof-page) * .73)}
+.proof-open{
+ display:block;margin-top:18px;color:inherit;font:400 13px/1.5 var(--text);
+ text-decoration:underline;text-underline-offset:.22em
+}
+.proof-overview a:hover .proof-open{color:var(--proof-muted)}
+
+@media(max-height:760px) and (min-width:801px){
+ #impact .proof-overview{padding-block:24px}
+ #paper-content #impact #workbench.proof-browser h3{font-size:26px}
+ #paper-content #impact:has(.proof-browser){--proof-body:14px}
+}
+@media(max-width:800px){
+ #paper-content #impact:has(.proof-browser){width:min(100%,540px);--proof-body:15px}
+ #impact .proof-overview{grid-template-columns:minmax(0,1fr);row-gap:34px;padding-block:46px}
+ #paper-content #impact .proof-overview button{min-height:38px}
+ #paper-content #impact .proof-tasks button{font-size:14px}
+ .proof-row{grid-template-columns:28% 72%;padding:8px 0}
+ .proof-open{margin-top:12px}
+}
+@media(max-width:420px){
+ .proof-row{grid-template-columns:33% 67%}
+ #paper-content #impact .proof-overview button[data-proof]{font-size:16px}
+}

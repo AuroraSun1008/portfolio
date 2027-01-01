@@ -1,0 +1,47 @@
+/* Both documents meet on the same frame at the end of the approach. */
+:root[data-passage]::after {
+  content:""; position:fixed; inset:0; z-index:9999; pointer-events:none;
+  background:
+    radial-gradient(ellipse 22% .18% at center,#fff, #69f8ff70 20%,transparent),
+    radial-gradient(circle closest-side,#fff 0%,#bbffff 1%,#3fdbff 2%,#1176ce96 6%,#05508a40 18%,transparent 48%),
+    url("./assets/plantpal-current/signal.svg") center / max(110vw,105vh) auto no-repeat,
+    radial-gradient(ellipse at center,#063457,#041324 45%,#020712 80%);
+}
+:root[data-passage=dive]::after {opacity:var(--crossing,0);transform:scale(calc(1.48 - .48 * var(--crossing,0))) rotate(calc(22deg - 22deg * var(--crossing,0)))}
+[data-passage=dive] .home-hero.approaching::after {content:none}
+[data-passage=dive] body.home-page > header.site-header {background:transparent;opacity:0;transition:opacity .28s}
+:root[data-passage=land]::after {animation:refract 1s .12s cubic-bezier(.52,.01,.28,1) both}
+:root[data-passage=lift]::after {animation:refract .65s ease-in-out reverse both}
+@keyframes refract {
+  0% {opacity:1;transform:none}
+  100% {opacity:0;transform:translate(19vw,-4vh) rotate(-18deg) scale(2.25)}
+}
+@media(prefers-reduced-motion:reduce){:root[data-passage]::after{content:none}}
+.home-page .satellite.plantpal .orbit-card {
+  color:#edffff;background:linear-gradient(105deg,#041729fa,#041323db);
+  border-radius:0;box-shadow:none;border-top:1px solid #82daff99;
+}
+.home-page .satellite.plantpal .orbit-card .orbit-copy {color:#e2ffff}
+
+/* A projection off the limb, leaving the middle of the sky clear. */
+:root[data-theme=plantpal] body.home-page > header.site-header:not(.in-work){
+  background:linear-gradient(#040d1ad9,transparent);border-color:transparent
+}
+:root[data-theme=plantpal] .site-header:not(.in-work) .sun-mark img {
+  filter:brightness(0) invert(85%) sepia(97%) saturate(1178%) hue-rotate(324deg) brightness(105%);
+}
+.home-page .satellite.plantpal .orbit-card {
+  display:block;width:min(252px,100cqw - 32px);
+  background:linear-gradient(115deg,#021122f5,#031022a1 77%,transparent);
+  border-color:#83e7ffe0;text-shadow:0 1px 4px #000;
+}
+.home-page .satellite.plantpal .orbit-card .miniature {display:none}
+.home-page .satellite.plantpal .orbit-copy span:first-child {
+  font:500 11px/1.3 ui-monospace,monospace;letter-spacing:.1em;color:#bdfaff;text-transform:uppercase
+}
+.home-page .satellite.plantpal .orbit-card::after {
+  content:"";position:absolute;left:var(--lx);top:var(--ly);height:1px;
+  width:var(--reach);background:linear-gradient(90deg,#94edff,#ccffff);
+  transform:rotate(var(--tilt));transform-origin:left;
+  box-shadow:0 0 5px #6ee2ff;pointer-events:none;
+}

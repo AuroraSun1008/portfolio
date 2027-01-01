@@ -1,5 +1,5 @@
 if ("scrollRestoration" in history) {
-  history.scrollRestoration = "manual";
+  history.scrollRestoration = document.body.classList.contains("home-page") ? "auto" : "manual";
 }
 
 document.body.classList.add("is-loaded");
@@ -7,67 +7,64 @@ document.body.classList.add("is-loaded");
 const autoplayVideos = [...document.querySelectorAll("video[autoplay], video[data-autoplay]")];
 
 if (autoplayVideos.length) {
-  const primeAutoplayVideo = (video) => {
-    video.muted = true;
-    video.defaultMuted = true;
-    video.loop = true;
-    video.playsInline = true;
-    video.setAttribute("muted", "");
-    video.setAttribute("loop", "");
-    video.setAttribute("playsinline", "");
-    video.setAttribute("webkit-playsinline", "");
-    video.play().catch(() => {});
-  };
-
-  const playAutoplayVideos = () => {
-    autoplayVideos.forEach(primeAutoplayVideo);
-  };
-
-  playAutoplayVideos();
-  window.addEventListener("load", playAutoplayVideos, { once: true });
-  ["pointerdown", "pointermove", "scroll", "visibilitychange"].forEach((eventName) => {
-    document.addEventListener(eventName, playAutoplayVideos, { passive: true });
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const shown = new Set(), stopped = new WeakSet(), blocked = new Set();
+  function sync(video) {
+    if (!shown.has(video) || document.hidden || reduced.matches) {
+      blocked.delete(video);
+      if (!video.paused) video.pause();
+    } else if (video.paused && !stopped.has(video)) {
+      video.play().catch(err => { if (err.name === "NotAllowedError") blocked.add(video); });
+    }
+  }
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting) shown.add(entry.target);
+      else shown.delete(entry.target);
+      sync(entry.target);
+    }
   });
-
-  const videoObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) primeAutoplayVideo(entry.target);
-      });
-    },
-    { threshold: 0.12 },
-  );
-
-  autoplayVideos.forEach((video) => videoObserver.observe(video));
+  for (const video of autoplayVideos) {
+    video.autoplay = false;
+    video.defaultMuted = video.muted = video.loop = video.playsInline = true;
+    video.addEventListener("play", () => { stopped.delete(video); blocked.delete(video); });
+    video.addEventListener("pause", () => {
+      if (shown.has(video) && !document.hidden && !reduced.matches && video.paused) stopped.add(video);
+    });
+    observer.observe(video);
+  }
+  document.addEventListener("visibilitychange", () => autoplayVideos.forEach(sync));
+  reduced.addEventListener("change", () => autoplayVideos.forEach(sync));
+  document.addEventListener("pointerdown", e => {
+    for (const video of blocked) if (!video.contains(e.target)) sync(video);
+  }, {passive:true});
 }
 
 const homeIntro = document.querySelector("[data-home-intro]");
+const historyVisit = performance.getEntriesByType("navigation")[0]?.type === "back_forward";
 
 if (homeIntro) {
-  const params = new URLSearchParams(window.location.search);
-  const cameFromSplash = params.get("intro") === "done";
-  let homeIntroTimer;
-  const closeHomeIntro = () => {
-    homeIntro.classList.add("is-hidden");
-    window.clearTimeout(homeIntroTimer);
-  };
+  const params = new URLSearchParams(location.search);
+  const skip = params.get("intro") === "done" || location.hash ||
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches || historyVisit;
+  const closeIntro = () => homeIntro.classList.remove("is-playing");
 
-  if (cameFromSplash) {
-    closeHomeIntro();
+  if (params.get("intro") === "done" && location.protocol !== "file:") {
     params.delete("intro");
-    const query = params.size ? `?${params}` : "";
-    window.history.replaceState({}, "", window.location.pathname + query + window.location.hash);
-  } else {
-    homeIntroTimer = window.setTimeout(closeHomeIntro, 3000);
-    homeIntro.addEventListener("pointerdown", closeHomeIntro);
+    history.replaceState(history.state, "", location.pathname + (params.size ? "?" + params : "") + location.hash);
+  }
+  if (!skip) {
+    homeIntro.classList.add("is-playing");
+    window.setTimeout(closeIntro, 1050);
+    for (const event of ["pointerdown", "pointermove", "keydown", "scroll"]) {
+      window.addEventListener(event, closeIntro, { once: true, passive: true });
+    }
   }
 }
 
 const filters = document.querySelectorAll(".filter");
 const cards = document.querySelectorAll(".project-card");
-const heroWords = document.querySelectorAll("[data-nav-word]");
 const homeBlooms = document.querySelector(".home-blooms");
-const homeHero = document.querySelector(".home-hero");
 const landscape = document.querySelector(".landscape");
 const cursorHint = document.querySelector(".cursor-hint");
 const cursorTargets = document.querySelectorAll("[data-cursor]");
@@ -85,82 +82,68 @@ filters.forEach((filter) => {
   });
 });
 
-heroWords.forEach((word) => {
-  const showHomeWord = () => {
-    document.body.classList.add("home-word-hover");
-    heroWords.forEach((item) => item.classList.toggle("is-home-hover", item === word));
-  };
-  const hideHomeWord = () => {
-    document.body.classList.remove("home-word-hover");
-    heroWords.forEach((item) => item.classList.remove("is-home-hover"));
-  };
+if (homeBlooms) {
+  const header = document.querySelector(".site-header");
+  const updateHeader = () => header.classList.toggle("is-scrolled", window.scrollY > 30);
+  updateHeader();
+  window.addEventListener("scroll", updateHeader, { passive: true });
 
-  word.addEventListener("pointerenter", showHomeWord);
-  word.addEventListener("mouseenter", showHomeWord);
-  word.addEventListener("pointerleave", hideHomeWord);
-  word.addEventListener("mouseleave", hideHomeWord);
-});
+  // On keyboard return, restore the exact link (the header and hero share URLs).
+  document.addEventListener("click", (event) => {
+    const link = event.target.closest('a[href^="./"]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const homeLink = event.detail === 0 ? Array.from(document.links).indexOf(link) : null;
+    const homeScroll = link.matches(".case-link") ? { y: scrollY } : null;
+    history.replaceState({ ...history.state, homeLink, homeScroll }, "");
+  });
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted && !historyVisit) return;
+    const { homeScroll, homeLink } = history.state ?? {};
+    const link = document.links[homeLink];
+    requestAnimationFrame(() => {
+      if (homeScroll) window.scrollTo({ top: homeScroll.y, behavior: "instant" });
+      if (!link) return;
+      link.focus({ preventScroll: true });
+      // The camera also depends on scrollY. Its bounds settle after the next frame.
+      if (homeScroll && link.matches(".case-link")) return;
+      if (link.getBoundingClientRect().top < header.offsetHeight || link.getBoundingClientRect().bottom > innerHeight) {
+        link.scrollIntoView({ block: "center", behavior: "instant" });
+      }
+    });
+  });
 
-if (heroWords.length) {
-  let activeHomeWord = null;
-
-  const setActiveHomeWord = (word) => {
-    if (activeHomeWord === word) return;
-    activeHomeWord = word;
-    document.body.classList.toggle("home-word-hover", Boolean(word));
-    heroWords.forEach((item) => item.classList.toggle("is-home-hover", item === word));
-  };
-
-  window.addEventListener(
-    "pointermove",
-    (event) => {
-      const hitWord = Array.from(heroWords).find((word) => {
-        const bounds = word.getBoundingClientRect();
-        const inset = 10;
-
-        return (
-          event.clientX >= bounds.left - inset &&
-          event.clientX <= bounds.right + inset &&
-          event.clientY >= bounds.top - inset &&
-          event.clientY <= bounds.bottom + inset
-        );
-      });
-
-      setActiveHomeWord(hitWord || null);
-    },
-    { passive: true },
-  );
-}
-
-if (homeHero && homeBlooms) {
-  let pointer = null;
-
-  const positionFlowerMask = () => {
-    if (!pointer) return;
-    const bounds = homeBlooms.getBoundingClientRect();
-    homeBlooms.style.setProperty("--flower-x", `${pointer.x - bounds.left}px`);
-    homeBlooms.style.setProperty("--flower-y", `${pointer.y - bounds.top}px`);
-  };
-
-  const hideFlowers = () => {
-    pointer = null;
-    homeBlooms.classList.remove("flower-hover");
-  };
-
-  const revealFlowers = (event) => {
-    if (event.pointerType === "touch") return hideFlowers();
-    pointer = { x: event.clientX, y: event.clientY };
-    positionFlowerMask();
+  // The artwork stays registered to the viewport, even over the fixed header.
+  let frame = 0;
+  let x = 0, y = 0;
+  const paintFlowerMask = () => {
+    frame = 0;
+    homeBlooms.style.setProperty("--flower-x", x + "px");
+    homeBlooms.style.setProperty("--flower-y", y + "px");
     homeBlooms.classList.add("flower-hover");
   };
-
-  homeHero.addEventListener("pointerenter", revealFlowers);
-  homeHero.addEventListener("pointermove", revealFlowers, { passive: true });
-  homeHero.addEventListener("pointerleave", hideFlowers);
-  homeHero.addEventListener("pointercancel", hideFlowers);
+  const hideFlowers = () => {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    homeBlooms.classList.remove("flower-hover");
+  };
+  const followPointer = (event) => {
+    if (event.pointerType === "touch") return hideFlowers();
+    x = event.clientX;
+    y = event.clientY;
+    if (!frame) frame = requestAnimationFrame(paintFlowerMask);
+  };
+  window.addEventListener("pointermove", followPointer, { passive: true });
+  document.addEventListener("pointerenter", followPointer);
+  document.addEventListener("pointerleave", hideFlowers);
+  document.addEventListener("pointercancel", hideFlowers);
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Tab") {
+      hideFlowers();
+      document.body.classList.remove("cursor-ready");
+    }
+  });
   window.addEventListener("blur", hideFlowers);
-  window.addEventListener("scroll", positionFlowerMask, { passive: true });
-  window.addEventListener("resize", positionFlowerMask);
+  window.addEventListener("pagehide", hideFlowers);
 }
 
 if (canUseCustomCursor) {
@@ -324,68 +307,6 @@ window.addEventListener(
   },
   { passive: true },
 );
-
-const projectLinks = document.querySelectorAll("[data-project-link]");
-const projectStories = document.querySelectorAll("[data-project]");
-
-if (projectLinks.length && projectStories.length) {
-  const setActiveProject = (projectName) => {
-    projectLinks.forEach((link) => {
-      link.classList.toggle("active", link.dataset.projectLink === projectName);
-    });
-  };
-
-  const projectObserver = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          setActiveProject(entry.target.dataset.project);
-        }
-      });
-    },
-    { rootMargin: "-36% 0px -36% 0px", threshold: 0.18 },
-  );
-
-  projectStories.forEach((story) => projectObserver.observe(story));
-
-  projectLinks.forEach((link) => {
-    link.addEventListener("click", (event) => {
-      const target = document.querySelector(link.getAttribute("href"));
-      if (!target) return;
-      event.preventDefault();
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      setActiveProject(link.dataset.projectLink);
-    });
-  });
-
-  let snapLock = false;
-  window.addEventListener(
-    "wheel",
-    (event) => {
-      if (!document.body.classList.contains("work-page")) return;
-      if (Math.abs(event.deltaY) < 20 || Math.abs(event.deltaX) > Math.abs(event.deltaY) || snapLock) return;
-
-      const viewportCenter = window.innerHeight / 2;
-      const currentIndex = [...projectStories].reduce((closest, story, index) => {
-        const rect = story.getBoundingClientRect();
-        const distance = Math.abs(rect.top + rect.height / 2 - viewportCenter);
-        return distance < closest.distance ? { index, distance } : closest;
-      }, { index: 0, distance: Number.POSITIVE_INFINITY }).index;
-
-      const nextIndex = Math.max(0, Math.min(projectStories.length - 1, currentIndex + Math.sign(event.deltaY)));
-      if (nextIndex === currentIndex) return;
-
-      event.preventDefault();
-      snapLock = true;
-      projectStories[nextIndex].scrollIntoView({ behavior: "smooth", block: "center" });
-      setActiveProject(projectStories[nextIndex].dataset.project);
-      window.setTimeout(() => {
-        snapLock = false;
-      }, 760);
-    },
-    { passive: false },
-  );
-}
 
 const caseLinks = document.querySelectorAll("[data-case-link]");
 const caseSections = document.querySelectorAll("[data-case-section]");
@@ -718,7 +639,7 @@ featureSwitchers.forEach((switcher) => {
         video.playsInline = true;
         video.play().catch(() => {});
       } else {
-        video.play().catch(() => {});
+        video.pause();
       }
     });
   };
@@ -804,44 +725,95 @@ if (personaButtons.length && personaCards.length && personaJourneys.length) {
 const lifeStack = document.querySelector("[data-life-stack]");
 
 if (lifeStack) {
-  const lifeCards = [...lifeStack.querySelectorAll("[data-life-card]")];
-  const previousButton = lifeStack.querySelector("[data-life-prev]");
-  const nextButton = lifeStack.querySelector("[data-life-next]");
-  let activeLifeIndex = Math.max(0, lifeCards.findIndex((card) => card.classList.contains("active")));
+  const cards = Array.from(lifeStack.querySelectorAll("[data-life-card]"));
+  const count = cards.length;
+  const number = i => String(i).padStart(2,"0");
+  const position = document.createElement("span");
+  const total = document.createElement("span");
+  const track = document.createElement("div");
+  track.className = "photo-track";
+  position.setAttribute("aria-live","polite");
+  total.textContent = number(count);
+  const stops = cards.map((card,index) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.setAttribute("aria-label", number(index + 1) + " · " + card.querySelector("figcaption").textContent);
+    button.addEventListener("click", () => show(index));
+    return button;
+  });
+  track.append(position, ...stops, total);
+  lifeStack.append(track);
 
-  const setLifeCard = (nextIndex) => {
-    activeLifeIndex = (nextIndex + lifeCards.length) % lifeCards.length;
-
-    lifeCards.forEach((card, index) => {
-      const isActive = index === activeLifeIndex;
-      const isNext = index === (activeLifeIndex + 1) % lifeCards.length;
-      const isPrevious = index === (activeLifeIndex - 1 + lifeCards.length) % lifeCards.length;
-
-      card.classList.toggle("active", isActive);
-      card.classList.toggle("is-next", isNext);
-      card.classList.toggle("is-prev", isPrevious);
-      card.style.zIndex = isActive ? "12" : isNext ? "9" : isPrevious ? "8" : "1";
+  let active = 0, drag, swiped = false;
+  function peek(dx) {
+    lifeStack.dispatchEvent(new CustomEvent("photopeek", { detail: dx }));
+  }
+  function show(index) {
+    const direction = Math.sign(index - active);
+    active = (index + count) % count;
+    position.textContent = number(active+1);
+    cards.forEach((card,i) => {
+      card.classList.toggle("active", i === active);
+      card.setAttribute("aria-hidden", String(i !== active));
+      if (i === active) stops[i].setAttribute("aria-current","true");
+      else stops[i].removeAttribute("aria-current");
     });
-  };
-
-  previousButton?.addEventListener("click", () => setLifeCard(activeLifeIndex - 1));
-  nextButton?.addEventListener("click", () => setLifeCard(activeLifeIndex + 1));
-
-  lifeCards.forEach((card) => {
-    card.addEventListener("click", () => setLifeCard(activeLifeIndex + 1));
+    lifeStack.dispatchEvent(new CustomEvent("photochange", { detail: { index: active, direction } }));
+  }
+  lifeStack.querySelector("[data-life-prev]").addEventListener("click", () => show(active-1));
+  lifeStack.querySelector("[data-life-next]").addEventListener("click", () => show(active+1));
+  lifeStack.addEventListener("pointerdown", event => {
+    swiped = false;
+    if (!event.isPrimary || event.button || event.target.closest("button,.photo-track")) return;
+    drag = event.clientX;
+    lifeStack.setPointerCapture(event.pointerId);
+  });
+  lifeStack.addEventListener("pointermove", event => {
+    if (drag != null && event.isPrimary) peek(drag - event.clientX);
+  });
+  lifeStack.addEventListener("pointerup", event => {
+    if (drag == null) return;
+    const dx = event.clientX - drag;
+    drag = null;
+    swiped = Math.abs(dx) > 6;
+    if (Math.abs(dx) > 32) show(active - Math.sign(dx));
+    else peek(0);
+  });
+  lifeStack.addEventListener("pointercancel", () => { drag = null; peek(0); });
+  lifeStack.addEventListener("click", event => {
+    if (!swiped && !event.target.closest("button,.photo-track")) show(active+1);
+  });
+  document.addEventListener("keydown", event => {
+    if (event.metaKey || event.altKey || event.ctrlKey || event.defaultPrevented) return;
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    if (event.target.closest("a,input,textarea,[contenteditable]")) return;
+    event.preventDefault();
+    show(active + (event.key === "ArrowLeft" ? -1 : 1));
+    if (track.contains(event.target)) stops[active].focus({preventScroll:true});
   });
 
-  lifeStack.addEventListener(
-    "wheel",
-    (event) => {
-      if (Math.abs(event.deltaY) < 16 && Math.abs(event.deltaX) < 16) return;
-      event.preventDefault();
-      setLifeCard(activeLifeIndex + Math.sign(event.deltaY || event.deltaX));
-    },
-    { passive: false },
-  );
-
-  setLifeCard(activeLifeIndex);
+  // One move per trackpad gesture. Long pages keep their native vertical scroll.
+  let lastWheel = -Infinity, distance = 0, moved = false;
+  document.addEventListener("wheel", event => {
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    const vertical = Math.abs(event.deltaY) > Math.abs(event.deltaX);
+    if (vertical && document.documentElement.scrollHeight > innerHeight + 2 &&
+        (!lifeStack.contains(event.target) || matchMedia("(max-width:880px)").matches)) return;
+    if (!vertical && !lifeStack.contains(event.target)) return;
+    if (event.cancelable) event.preventDefault();
+    const delta = (vertical ? event.deltaY : event.deltaX) * (event.deltaMode ? 30 : 1);
+    if (event.timeStamp - lastWheel > 165) {
+      distance = 0;
+      moved = false;
+    }
+    lastWheel = event.timeStamp;
+    distance += delta;
+    if (!moved && Math.abs(distance) >= 30) {
+      moved = true;
+      show(active + Math.sign(distance));
+    }
+  }, {passive:false});
+  show(0);
 }
 
 const scramblePhrase = document.querySelector(".scramble-phrase");

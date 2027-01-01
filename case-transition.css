@@ -1,0 +1,80 @@
+/* The fixed header stays in place while the chosen project unfolds. */
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-case-turn] { overflow-anchor: none; scroll-behavior: auto; }
+  :root[data-case-turn]::after {
+    content: "";
+    position: fixed;
+    z-index: 100;
+    pointer-events: none;
+    inset: var(--header) 0 0;
+    background: var(--paint);
+  }
+  :root[data-case-turn="open"]::after {
+    animation: tour-tint 480ms ease-in-out both;
+    pointer-events: auto;
+  }
+  :root[data-case-turn="depart"]::after {
+    animation: tour-fade 200ms ease-out reverse both;
+    pointer-events: auto;
+  }
+  :root[data-case-turn="close"]::after { animation: tour-fade 230ms ease-in both; }
+  :root[data-case-turn] .run-sheet { z-index: 5; }
+  .chapter.turning { z-index: 1; }
+  .turning :is(.project-art, .chapter-copy) {
+    animation: tour-fade 330ms ease-in both;
+  }
+  [data-case-turn="close"] .turning :is(.project-art, .chapter-copy) {
+    animation-direction: reverse;
+    animation-delay: 60ms;
+  }
+  :root[data-case-turn="arrive"]::after {
+    animation: tour-cover 390ms cubic-bezier(.24,.68,.26,1) both;
+  }
+  [data-case-turn="arrive"] #overview > :is(.chapter-copy, .project-art, dl) {
+    animation: tour-reveal 400ms cubic-bezier(.24,.68,.26,1) 70ms both;
+  }
+  [data-case-turn="arrive"] #overview > .project-art { animation-delay: 20ms; }
+  [data-case-turn="arrive"] #overview > dl { animation-delay: 140ms; }
+}
+
+@keyframes tour-tint {
+  0%, 42% { opacity: 0; }
+  100% { opacity: 1; }
+}
+@keyframes tour-fade {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+@keyframes tour-cover {
+  from { opacity: 1; height: calc(100dvh - var(--header)); }
+  to { opacity: 0; height: var(--turn-height, calc(100dvh - var(--header))); }
+}
+@keyframes tour-reveal {
+  from { opacity: 0; translate: 0 24px; }
+}
+
+@view-transition { navigation: auto; }
+@media (prefers-reduced-motion: no-preference) {
+  :root[data-carry]::after { content: none; }
+  [data-carry="out"] .turning .project-art,
+  :root[data-carry="in"] #overview > .project-art {
+    animation: none;
+  }
+  /* Keep individual screens sharp as the fan of phones settles. The two
+     interactive films replace their entire poster composition as one unit. */
+  [data-carry] :is(.turning, #overview) .project-art:is(.film,.record,.bouquet) {
+    view-transition-name: portfolio-art;
+  }
+  [data-carry] :is(.turning, #overview) .project-art:is(.phones,.photo) > img:nth-child(1) { view-transition-name: still-one; }
+  [data-carry] :is(.turning, #overview) .project-art:is(.phones,.photo) > img:nth-child(2) { view-transition-name: still-two; }
+  [data-carry] :is(.turning, #overview) .project-art.phones > img:nth-child(3) { view-transition-name: still-three; }
+  [data-carry] .site-header { view-transition-name: portfolio-nav; }
+  :root[data-carry]::view-transition-group(portfolio-art),
+  :root[data-carry]::view-transition-group(still-one),
+  :root[data-carry]::view-transition-group(still-two),
+  :root[data-carry]::view-transition-group(still-three) {
+    animation-duration: 430ms;
+    animation-timing-function: cubic-bezier(.22,.73,.18,1);
+  }
+  :root[data-carry]::view-transition-group(portfolio-nav) { z-index: 1; }
+}

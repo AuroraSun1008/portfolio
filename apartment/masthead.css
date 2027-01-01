@@ -1,0 +1,30 @@
+/* The apartment and project pages share the same corner positions and type. */
+:root{
+ --mast-y:3.5vh;--mast-x:3vw;
+ --signature-size:clamp(26px,3.2vw,58px);--role-size:clamp(10px,1.03vw,17px)
+}
+body>header{
+ display:flex;align-items:flex-start;justify-content:space-between;
+ position:fixed;left:0;right:0;top:0;padding:var(--mast-y) var(--mast-x);
+ pointer-events:none
+}
+body>header>*{pointer-events:auto}
+#logo{font:600 var(--signature-size)/1 Arial;letter-spacing:-.048em}
+#logo small{display:block;font:500 var(--role-size)/1.15 Arial;letter-spacing:.015em;margin:0 0 .7em}
+header nav{
+ display:flex;flex-direction:column;align-items:flex-end;text-transform:uppercase;
+ font:500 clamp(12px,1.08vw,17px)/1.2 Arial,'PingFang SC',sans-serif
+}
+header nav>*{padding:.38em 0;opacity:.64;text-transform:uppercase;white-space:nowrap}
+header nav [aria-current]{font-weight:bold;opacity:1}
+header nav :is(:hover,:focus-visible){opacity:1}
+header :is(#logo,nav a,nav button):hover{color:#ed591d;background:none}
+#lang{font-size:.85em;margin-top:.36em}
+#home-sound{display:grid;place-items:center;min-width:42px;min-height:42px;margin-right:-10px;border-radius:50%}
+@media(max-width:900px),(max-height:560px){
+ :root{--signature-size:26px}
+}
+@media(max-width:760px),(max-height:520px){
+ :root{--mast-x:16px;--mast-y:16px;--role-size:11px;--signature-size:23px}
+}
+@media(orientation:portrait){:root{--mast-y:28px}}

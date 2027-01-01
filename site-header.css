@@ -1,0 +1,77 @@
+/* The homepage, case covers and Playground share a single navigation bar.
+   Theme colours come from project-colors.css. */
+:root { --header: clamp(58px, 7.5svh, 78px); }
+
+body:is(.home-page, .content-page) > header.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 12;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0;
+  min-height: 0;
+  height: var(--header);
+  padding: 0 clamp(22px, 2.35vw, 54px);
+  background: var(--paint);
+  color: var(--type);
+  border-bottom: 1px solid color-mix(in srgb, currentColor 30%, transparent);
+  transition: color .24s, background-color .32s, border-color .32s;
+  font: 570 clamp(16px, 1.2vw, 20px)/normal "Figtree", "975 Yuan SC", "PingFang SC", system-ui, sans-serif;
+  letter-spacing: normal;
+}
+body.content-page > header.site-header { z-index: 20; }
+header.site-header::before,
+header.site-header .page-nav a::after { content: none; }
+body:is(.home-page, .content-page) > header.site-header > :is(.home-links, .page-nav) {
+  display: flex;
+  align-items: center;
+  gap: clamp(20px, 2.4vw, 52px);
+  width: auto;
+  padding: 0;
+  overflow: visible;
+  font: inherit;
+  text-transform: none;
+  white-space: nowrap;
+}
+body:is(.home-page, .content-page) > header.site-header > :is(.home-links, .page-nav) > a {
+  color: inherit;
+  font: inherit;
+  padding: 0;
+  text-decoration: none;
+}
+.site-header .sun-mark img { display: block; transition: transform .5s; }
+.site-header .sun-mark:hover img { transform: rotate(90deg); }
+body:is(.home-page, .content-page) > header.site-header > :is(.home-links, .page-nav) > a:hover { text-decoration: underline; text-underline-offset: .28em; }
+.site-header .north-east {
+  width: .84em;
+  vertical-align: -.03em;
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-width: 1.7;
+}
+.site-header .page-nav .portfolio-language { background: transparent; border-color: color-mix(in srgb, currentColor 45%, transparent); }
+.site-header .page-nav .portfolio-language a { color: currentColor; min-width: 32px; font-size: 12px; min-height: 27px; }
+.site-header .page-nav .portfolio-language a[aria-current] { color: var(--paint); background: var(--type); transition: color .32s, background-color .24s; }
+.site-header .page-nav .portfolio-language a:focus-visible,
+.site-header nav > a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+
+@media (max-width: 680px) {
+  :root { --header: 55px; }
+  body:is(.home-page, .content-page) > header.site-header { padding: 0 14px; font-size: 14px; }
+  body:is(.home-page, .content-page) > header.site-header > nav.home-links { gap: clamp(12px,4vw,25px); }
+  .site-header .sun-mark img { width: 27px; height: 27px; }
+  .site-header .page-nav > a { display: none; }
+}
+@media (max-width: 370px) {
+  body:is(.home-page, .content-page) > header.site-header > nav.home-links { gap: 11px; }
+  body:is(.home-page, .content-page) > header.site-header { padding-inline: 9px; font-size: 13px; }
+  .site-header .page-nav .portfolio-language a { min-width: 24px; padding-inline: 3px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body:is(.home-page, .content-page) > header.site-header, .site-header .sun-mark img,
+  .site-header .page-nav .portfolio-language a[aria-current] { transition: none; }
+  .site-header .sun-mark:hover img { transform: none; }
+}

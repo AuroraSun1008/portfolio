@@ -1,0 +1,18 @@
+/* One palette for the solar map, the tour and each case study.
+   The star field needs a lighter signal even for night-coloured projects. */
+:root { --paint: #ffce38; --type: #151512; --signal: #ffce38; }
+[data-theme="plantpal"], .chapter.plantpal { --paint: #1a6046; --type: #f3f5d4; --signal: #a4e4ae; }
+[data-theme="skillswap"], .chapter.skillswap { --paint: #c3b2fc; --type: #1e1941; --signal: #c3b2fc; }
+[data-theme="kohler"], .chapter.kohler { --paint: #b6d8d9; --type: #142e31; --signal: #b6d8d9; }
+[data-theme="nightshift"], .chapter.nightshift { --paint: #202d57; --type: #edf3ff; --signal: #a9c6ff; }
+[data-theme="peloton"], .chapter.peloton { --paint: #ff5938; --type: #251812; --signal: #ff896d; }
+[data-theme="deafconnect"], .chapter.deafconnect { --paint: #96e5d1; --type: #0e3b3c; --signal: #96e5d1; }
+[data-theme="sway"], .chapter.sway { --paint: #2736ad; --type: #f7faff; --signal: #a6aaff; }
+[data-theme="fleura"], .chapter.fleura { --paint: #f8bdc5; --type: #741727; --signal: #f8bdc5; }
+
+/* The cover uses the project palette, keeping the screenshots in the foreground. */
+.vista { background: var(--paint); }
+.chapter .project-art.phones img {
+  outline: 1px solid color-mix(in srgb, var(--type) 24%, transparent);
+  box-shadow: 0 1.4cqi 3.5cqi #060b1829, 0 .24cqi .7cqi #060b1817;
+}

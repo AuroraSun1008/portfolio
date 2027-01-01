@@ -1,170 +1,199 @@
 <!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Fleura · Floral Atelier | Aurora Sun</title>
-    <link rel="icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="shortcut icon" href="./assets/sun-icon.svg?v=12" type="image/svg+xml" />
-    <link rel="stylesheet" href="./styles.css" />
-    <link rel="stylesheet" href="./sway-project.css" />
-    <link rel="stylesheet" href="./fleura-project.css" />
-    <meta name="description" content="An interactive floral atelier by Aurora Sun. Pick flowers, trace the stems and send a bouquet as a postcard." />
-    <meta property="og:title" content="Fleura · Aurora Sun" />
-    <meta property="og:image" content="https://aurorasunportfolio.com/assets/fleura/cover.webp" />
-  <link rel="alternate" hreflang="en" href="./case-fleura.html" />
-    <link rel="alternate" hreflang="zh-CN" href="./case-fleura-zh.html" />
-    <link rel="stylesheet" href="./portfolio-language.css" />
-    <script src="./portfolio-language.js" defer></script>
-  </head>
-  <body class="content-page case-page sway-case fleura-case">
-    <div class="grain" aria-hidden="true"></div>
+<html lang="en" data-theme="fleura" style="--tint:#eee6db" data-study="study-fleura.html">
+<head>
+ <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Fleura | Aurora Sun</title><meta name="description" content="I designed a digital flower studio for people who know the feeling they want to send but can’t name the flowers. Start with a bouquet or an AI draft from a photo, edit individual stems, then send a postcard.">
+ <link rel="icon" href="assets/voyage/home.webp"><link rel="alternate" hreflang="en" href="case-fleura.html"><link rel="alternate" hreflang="zh-CN" href="case-fleura-zh.html">
+ <link rel="stylesheet" href="assets/fonts/figtree/font.css"><link rel="stylesheet" href="case-book.css?v=17">
+ <script src="case-book.js?v=20" defer></script>
+ <link rel="stylesheet" href="case-evidence.css?v=19"><link rel="stylesheet" href="fleura-story.css?v=4"><script defer src="fleura-demo.js?v=2"></script>
+ <link rel="stylesheet" href="case-rooms.css?v=18"><script src="case-rooms.js?v=19" defer></script>
+ <link rel="stylesheet" href="./apartment/elevator.css?v=75"><script src="./apartment/elevator.js?v=75"></script></head><body>
+ <header><div class="bar"><a class="brand" href="index.html?intro=0" aria-label="Back to apartment"><svg class="apt-sun" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32"><g stroke="#ed671f" stroke-width="2.2" stroke-linecap="round"><path transform="rotate(0 20 20)" d="M20 2v4"/><path transform="rotate(36 20 20)" d="M20 2v4"/><path transform="rotate(72 20 20)" d="M20 2v4"/><path transform="rotate(108 20 20)" d="M20 2v4"/><path transform="rotate(144 20 20)" d="M20 2v4"/><path transform="rotate(180 20 20)" d="M20 2v4"/><path transform="rotate(216 20 20)" d="M20 2v4"/><path transform="rotate(252 20 20)" d="M20 2v4"/><path transform="rotate(288 20 20)" d="M20 2v4"/><path transform="rotate(324 20 20)" d="M20 2v4"/></g><circle cx="20" cy="20" r="11.5" fill="#ff9138"/><g fill="#492313"><circle cx="16.5" cy="18" r="1.4"/><circle cx="23.5" cy="18" r="1.4"/></g><path d="M16.8 22q3.2 4 6.4 0" fill="none" stroke="#492313" stroke-linecap="round" stroke-width="1.6"/></svg> AURORA SUN</a>
+ <details><summary>Chapters</summary><nav><a href="#cover">Fleura</a><a href="#contribution">My contribution & business rationale</a><a href="#leaf-2"><span>01</span>Walkthrough</a><a href="#challenge"><span>02</span>Opportunity</a><a href="#inspiration"><span>03</span>Human–AI collaboration</a><a href="#leaf-3"><span>04</span>3D interaction</a><a href="#structure"><span>05</span>User flow</a><a href="#leaf-4"><span>06</span>Art direction & gifting</a><a href="#launch"><span>07</span>Launch & validation</a><a href="#shelf">All projects</a></nav></details>
+ <a href="#shelf" class="catalog">All work</a><a href="about.html" class="about">About</a>
+ <a id="lang" href="case-fleura-zh.html">中文</a></div><div class="progress"></div></header>
+ <main><section id="cover">
+ <div class="fl-intro">
+   <span class="overline">Interaction design  /  AI product design</span>
+   <h1><img src="assets/fleura/story/signature.svg" alt="Fleura" width="2003" height="1006"></h1>
+   <p>Turn a photo into a 3D bouquet with AI.<br>Arrange each stem and send a personal note.</p>
+   <div class="hero-links"><a href="#film" data-watch><span aria-hidden="true">▶</span> Watch demo · 0:18</a>
+   <a href="https://aurorasun1008.github.io/fleura-atelier/" target="_blank" rel="noopener noreferrer">Try Fleura ↗</a></div>
+  </div>
+  <figure class="fl-hero-art"><img src="assets/fleura/story/cinder.webp" fetchpriority="high" width="1024" height="1536" alt="Ember Waltz, the scarlet arrangement from Fleura’s home page"></figure>
+  <div class="fl-credit"><span>Solo project　/　Two weeks</span><span>Design & development　/　Assisted by Codex</span><span>Web　/　Desktop & mobile</span><i>Ember Waltz</i></div></section>
+ <div class="route"><a href="#leaf-2"><span>01</span>Walkthrough</a><a href="#challenge"><span>02</span>Opportunity</a><a href="#inspiration"><span>03</span>Human–AI collaboration</a><a href="#leaf-3"><span>04</span>3D interaction</a><a href="#structure"><span>05</span>User flow</a><a href="#leaf-4"><span>06</span>Art direction & gifting</a><a href="#launch"><span>07</span>Launch & validation</a></div>
 
-    <header class="site-header">
-      <a class="header-back-link" href="./playground.html#fleura">Back</a>
-      <a class="brand" href="./index.html">aurora sun</a>
-      <nav class="page-nav" aria-label="Main navigation">
-        <a href="./index.html">home</a>
-        <a href="./work.html">work</a>
-        <a href="./playground.html" aria-current="page">my desk</a>
-        <a href="./about.html">about</a>
-      <span class="portfolio-language" role="group" aria-label="Page language" data-other-landmarks="overview fleura-title glasshouse glasshouse-title fl-frame stems stems-title print print-title postcard postcard-title">
-    <a href="./case-fleura.html" lang="en" hreflang="en" aria-current="true" aria-label="English">EN</a>
-    <a href="./case-fleura-zh.html" lang="zh-CN" hreflang="zh-CN" aria-label="简体中文">中文</a>
-  </span></nav>
-    </header>
+  <section class="chapter walkthrough" id="leaf-2" data-part="0" aria-labelledby="leaf-2-title">
+   <div class="eyeline"><b>01</b>Walkthrough</div><h2 id="leaf-2-title">From a photograph to a gift</h2>
+  <figure class="fl-film" id="film">
+   <video playsinline muted controls preload="none" width="1440" height="900" poster="assets/fleura/story/shop-en.webp" src="assets/fleura/story/walk-en.mp4" aria-label="18-second silent walkthrough, from the shop to the postcard"></video>
+   <div class="cues" role="group" aria-label="Play a chapter"><button type="button" data-sec="0"><small>00:00</small>Shop</button><button type="button" data-sec="2"><small>00:02</small>Browse</button><button type="button" data-sec="4"><small>00:04</small>Interpret</button><button type="button" data-sec="8"><small>00:08</small>Arrange</button><button type="button" data-sec="14"><small>00:14</small>Write</button></div>
+   <figcaption>Recorded in Fleura. Browse, upload a reference, rotate the bouquet, recolor one hydrangea and write a note. The AI steps replay the saved Blue Silk result.</figcaption>
+  </figure>
+ </section>
 
-    <nav class="case-rail" aria-label="Fleura sections">
-      <a href="#overview" data-case-link="overview" data-label="Overview" aria-label="Overview"><span></span></a>
-      <a href="#glasshouse" data-case-link="glasshouse" data-label="Glasshouse" aria-label="Glasshouse"><span></span></a>
-      <a href="#stems" data-case-link="stems" data-label="Stems" aria-label="Stems"><span></span></a>
-      <a href="#print" data-case-link="print" data-label="Finish" aria-label="Finish"><span></span></a>
-      <a href="#postcard" data-case-link="postcard" data-label="Postcard" aria-label="Postcard"><span></span></a>
-    </nav>
+ <section class="chapter problem" id="challenge" data-part="1" aria-labelledby="challenge-title">
+   <div class="eyeline"><b>02</b>Opportunity</div><h2 id="challenge-title">I know the blue.<br>I can’t name the flower.</h2>
+  <div class="problem-art"><figure><a class="enlarge" href="assets/fleura/story/girl.webp" aria-label="Enlarge · Girl with a Pearl Earring by Johannes Vermeer"><img style="aspect-ratio:auto 1152 / 1364" loading="lazy" src="assets/fleura/story/girl.webp" alt="Girl with a Pearl Earring by Johannes Vermeer"></a><figcaption>Design scenario · Vermeer, Girl with a Pearl Earring</figcaption></figure></div>
+  <div class="premise">
+   <p>Imagine making a gift for a friend who loves this painting. I want the blue of the turban and the shimmer of the pearl. A catalog of stems leaves me wondering where to begin.</p>
+   <p>I compared the public workflows of a gift maker, a florist tool and an image generator. Each offered a useful starting point. Together they suggested a hypothesis.</p>
+   <strong>Could a first-time sender make a gift feel personal by changing just one bloom in a suggested arrangement?</strong>
+  </div>
+  <div id="comparison" class="research">
+   <h3>Three products, three trade-offs</h3><div class="fl-research"><article>
+   <h3><a href="https://digibouquet.net/faq" target="_blank" rel="noopener noreferrer">DigiBouquet ↗</a></h3>
+   <p>Choose at least three flower types, add greenery, write a note and get a link. A short path if you know what to pick. With only a photo in mind, you still have to translate it into flowers.</p><p><strong>In Fleura</strong> Keep link sharing. Let a photo or a complete arrangement be the first choice.</p>
+  </article><article>
+   <h3><a href="https://bloomypro.com/" target="_blank" rel="noopener noreferrer">BloomyPro ↗</a></h3>
+   <p>Florists can reuse recipes, adjust arrangements, calculate costs and present designs. A reusable recipe saves setup. Inventory and quotes matter to a florist but add little to a personal card.</p><p><strong>In Fleura</strong> Open a book entry as an editable draft. Show stem controls when a flower is selected.</p>
+  </article><article>
+   <h3><a href="https://helpx.adobe.com/firefly/mobile/generate-images-with-text-to-image/generate-images-using-text-prompts/create-images-from-text-prompts.html" target="_blank" rel="noopener noreferrer">Adobe Firefly ↗</a></h3>
+   <p>Composition and style can use separate reference images. Separate references guide layout and style. How can a sender change just one stem after generation?</p><p><strong>In Fleura</strong> Store position and color per stem. Keep the editable draft alongside its finished image.</p>
+  </article></div>
+  </div>
+ </section>
 
-    <main class="sway-story fleura-story">
-      <section class="sw-overview" id="overview" data-case-section="overview" aria-labelledby="fleura-title">
-        <div class="sw-intro">
-          <p class="sw-label">Floral atelier / 2026</p>
-          <h1 id="fleura-title">Fleura</h1>
-          <p>Pick flowers in a glasshouse, arrange them stem by stem, then send a postcard.</p>
-          <div class="sw-actions">
-            <a class="sw-action" href="https://aurorasun1008.github.io/fleura-atelier/" target="_blank" rel="noopener noreferrer">Try Fleura</a>
-            <a class="sw-text" href="#postcard">See the postcard</a>
-          </div>
-        </div>
-        <figure class="sw-film">
-          <video controls muted autoplay loop playsinline preload="metadata" width="1440" height="900" poster="./assets/fleura/cover.webp" src="./assets/fleura/letters.mp4" aria-label="Petals drift between bouquets on the Fleura homepage"></video>
-          <figcaption>Swipe a bouquet for petals. Scrub the bar to browse quickly.</figcaption>
-        </figure>
-        <dl class="sw-credits">
-          <div><dt>My role</dt><dd>Interaction design &amp; development</dd></div>
-          <div><dt>Platform</dt><dd>Desktop &amp; mobile web</dd></div>
-          <div><dt>Built with</dt><dd>Three.js, WebGL, Canvas</dd></div>
-          <div><dt>AI coding partner</dt><dd>Codex</dd></div>
-        </dl>
-      </section>
+ <section class="chapter ai-study" id="inspiration" data-part="2" aria-labelledby="inspiration-title">
+   <div class="eyeline"><b>03</b>Human–AI collaboration</div><h2 id="inspiration-title">AI reads the picture.<br>You choose what stays.</h2>
+  <p class="standfirst">I designed the AI response as an editable recipe drawn from 95 floral materials and 17 wraps. Blue Silk has eight stems, each with its own position, color and orientation.</p>
+  <div class="translation">
+   <figure><img src="assets/fleura/story/girl.webp" width="1152" height="1364" loading="lazy" alt="The blue turban and pearl"><figcaption>01　Reference</figcaption></figure>
+   <figure><div class="extract"><span>Blue silk</span><span>Pearl</span><span>Gold glint</span></div><figcaption>02　Visual cues</figcaption></figure>
+   <figure><a class="enlarge" href="assets/fleura/story/model.webp" aria-label="Enlarge · Blue Silk 3D draft"><img style="aspect-ratio:auto 1536 / 1536" loading="lazy" src="assets/fleura/story/model.webp" alt="Blue Silk 3D draft"></a><figcaption>03　Editable draft</figcaption></figure>
+   <figure><a class="enlarge" href="assets/fleura/story/pearl.webp" aria-label="Enlarge · Refined Blue Silk"><img style="aspect-ratio:auto 1536 / 1536" loading="lazy" src="assets/fleura/story/pearl.webp" alt="Refined Blue Silk"></a><figcaption>04　Finished image</figcaption></figure>
+  </div>
+  <div class="callouts">
+   <div class="pin-art"><figure><a class="enlarge" href="assets/fleura/story/analysis-en.webp" aria-label="Enlarge · The reference, bouquet, rationale and color controls in Inspiration"><img style="aspect-ratio:auto 1338 / 1089" loading="lazy" src="assets/fleura/story/analysis-en.webp" alt="The reference, bouquet, rationale and color controls in Inspiration"></a><figcaption>Blue Silk · Select a number to inspect a decision. English replay of the saved result.</figcaption></figure>
+    <button type="button" data-pin="0" style="left:35%;top:24%" aria-label="Start with an image" aria-pressed="true">1</button><button type="button" data-pin="1" style="left:93%;top:78%" aria-label="Explain the choices" aria-pressed="false">2</button><button type="button" data-pin="2" style="left:42%;top:67%" aria-label="Hand back control" aria-pressed="false">3</button>
+   </div><div class="notes"><div><button type="button" data-pin="0" aria-pressed="true"><small>01</small>Start with an image</button><p>The old color sampler kept suggesting pink roses from an earlier dress preset. Changing the image now clears that preset and keeps the sender’s own instructions.</p></div><div><button type="button" data-pin="1" aria-pressed="false"><small>02</small>Explain the choices</button><p>Indigo hydrangeas echo the curve of the turban. White roses and lily of the valley pick up the pearl’s glint. The reasoning sits beside the preview for comparison.</p></div><div><button type="button" data-pin="2" aria-pressed="false"><small>03</small>Hand back control</button><p>Try a new color or another arrangement in the preview. The chosen stems, dyes and wrapping travel together into the 3D studio.</p></div></div>
+  </div>
+  <p class="boundary">The image stays local until the sender confirms analysis. Only a resized copy is sent. Canceling or changing images discards stale responses. Manual editing remains available after a timeout.</p>
+ </section>
 
-      <section class="sw-section" id="glasshouse" data-case-section="glasshouse" aria-labelledby="glasshouse-title">
-        <div class="sw-split">
-          <div>
-            <h2 id="glasshouse-title">Through the arch</h2>
-          </div>
-          <div class="sw-copy">
-            <p>The sunlit doorway used to lead nowhere. I joined two panoramic rooms so you can walk in, pick a flower and bring it back to the atelier.</p>
-          </div>
-        </div>
-        <figure class="fl-walk">
-          <div class="fl-steps" role="group" aria-label="Visit each stop">
-            <button type="button" data-stop="passage" aria-pressed="true" aria-controls="fl-frame">The arch</button>
-            <button type="button" data-stop="glasshouse" aria-pressed="false" aria-controls="fl-frame">Glasshouse</button>
-            <button type="button" data-stop="tulip" aria-pressed="false" aria-controls="fl-frame">Pick</button>
-            <button type="button" data-stop="basket" aria-pressed="false" aria-controls="fl-frame">Basket</button>
-            <button type="button" data-stop="studio3" aria-pressed="false" aria-controls="fl-frame">Atelier</button>
-          </div>
-          <div id="fl-frame" aria-live="polite">
-            <img data-view="passage" src="./assets/fleura/passage.jpg" width="1440" height="900" alt="A glasshouse beyond an arch in the flower shop" loading="lazy" />
-            <img data-view="glasshouse" src="./assets/fleura/glasshouse.jpg" width="1440" height="900" alt="A glass ceiling above beds of flowers on both sides of a path" loading="lazy" hidden />
-            <img data-view="tulip" src="./assets/fleura/tulip.jpg" width="1440" height="900" alt="A tulip and its flower note in the glasshouse" loading="lazy" hidden />
-            <img data-view="basket" src="./assets/fleura/basket.jpg" width="1440" height="900" alt="Two tulips and one daisy saved in the basket" loading="lazy" hidden />
-            <img data-view="studio3" src="./assets/fleura/studio3.jpg" width="1440" height="900" alt="The same three stems in a round white vase in the atelier" loading="lazy" hidden />
-          </div>
-          <figcaption>Two tulips and a daisy, from picking to arranging. <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#glasshouse" target="_blank" rel="noopener noreferrer">Enter the glasshouse</a></figcaption>
-        </figure>
-      </section>
+ <section class="chapter studio-story" id="leaf-3" data-part="3" aria-labelledby="leaf-3-title">
+   <div class="eyeline"><b>04</b>3D interaction</div><h2 id="leaf-3-title">Two hydrangeas.<br>Change just one.</h2>
+  <div class="studio-text">
+   <p>The library groups flowers by variety. Arranging requires individual stems. I separated adding a flower from editing one and revealed properties on selection.</p>
+   <p class="task">Try it. Recolor hydrangea 8, then turn the bouquet to check on stem 6.</p>
+   <p>Drag a bloom to move it or empty space to rotate the view. Select hidden stems from the list. Resetting the dye affects only the selected stem.</p>
+  </div>
+  <figure class="fl-live">
+  <div class="fl-stage">
+   <img loading="lazy" src="assets/fleura/story/pearl.webp" alt="Blue Silk with white roses and blue hydrangeas">
+   <canvas width="900" height="900" hidden tabindex="0" aria-label="3D bouquet, left and right rotate, Shift and arrows move a selected stem"></canvas>
+  </div>
+  <div class="fl-tools" hidden>
+   <div class="fl-dyes">
+    <select aria-label="Select a stem"></select>
+    <button type="button" data-dye="#efb4c7" style="--color:#efb4c7" aria-label="Blush" title="Blush" aria-pressed="false"></button><button type="button" data-dye="#9b79bb" style="--color:#9b79bb" aria-label="Lilac" title="Lilac" aria-pressed="false"></button><button type="button" data-dye="#211e24" style="--color:#211e24" aria-label="Ink" title="Ink" aria-pressed="false"></button><button type="button" data-dye="#f8f1db" style="--color:#f8f1db" aria-label="Ivory" title="Ivory" aria-pressed="false"></button>
+    <button type="button" data-clear>Undo dye</button>
+   </div>
+   <div class="fl-orbit"><label>Orbit <input type="range" min="0" max="359" value="0"></label><output>0°</output><button type="button" data-reset>Reset all</button></div>
+  </div>
+  <figcaption data-hint hidden>Drag empty space to orbit, or a flower to move it. Recolor one bloom and watch its neighbor.</figcaption>
+  <figcaption data-fallback>Blue Silk · <a href="#studio-demo">Watch the 3D demo ↓</a></figcaption>
+ </figure>
+  <div id="studio-demo" class="gallery">
+   <div><h3>Add on the left. Edit one stem on the right.</h3>
+   <p>On desktop, the canvas stays between the tools so the whole bouquet is visible during adjustments. On mobile, controls sit below the canvas so a finger adjusting a value leaves the bloom visible.</p>
+   <p>A black dye trial exposed another issue. Warm inner rose petals had been treated like pollen. A species-specific rule now dyes them with the rose while preserving the golden center of a daisy.</p></div>
+   <div><div class="steps" role="group" aria-label="Editing a single stem"><button type="button" aria-pressed="true" aria-controls="edit-dye">Recolor one stem</button><button type="button" aria-pressed="false" aria-controls="edit-demo">Demo</button><button type="button" aria-pressed="false" aria-controls="edit-turn">Rotate</button><button type="button" aria-pressed="false" aria-controls="edit-reset">Reset</button></div>
+  <div id="edit-dye"><figure><a class="enlarge" href="assets/fleura/story/dye-en.webp" aria-label="Enlarge · Stem eight is pink and stem six remains blue"><img style="aspect-ratio:auto 2100 / 1350" loading="lazy" src="assets/fleura/story/dye-en.webp" alt="Stem eight is pink and stem six remains blue"></a><figcaption>Stem 8 turns pink. Stem 6, another hydrangea, stays indigo.</figcaption></figure></div><div id="edit-demo" hidden><figure class="fl-demo"><video playsinline muted controls preload="none" width="720" height="720" poster="assets/fleura/story/rotation.webp" aria-label="Rotate, recolor the front hydrangea pink and restore blue" src="assets/fleura/story/rotation.mp4"></video><button type="button" data-play hidden></button>
+   <figcaption>Six seconds from the 3D canvas, without sound. A side view reveals depth. The front hydrangea turns pink, then returns to blue.</figcaption></figure></div><div id="edit-turn" hidden><figure><a class="enlarge" href="assets/fleura/story/turn-en.webp" aria-label="Enlarge · View rotated to 57 degrees"><img style="aspect-ratio:auto 1960 / 1316" loading="lazy" src="assets/fleura/story/turn-en.webp" alt="View rotated to 57 degrees"></a><figcaption>Drag empty space to orbit. At 57°, the space between overlapping stems becomes visible.</figcaption></figure></div><div id="edit-reset" hidden><figure><a class="enlarge" href="assets/fleura/story/restore-en.webp" aria-label="Enlarge · Original color restored on stem eight"><img style="aspect-ratio:auto 1960 / 1316" loading="lazy" src="assets/fleura/story/restore-en.webp" alt="Original color restored on stem eight"></a><figcaption>Reset affects the selected color alone. Position and wrapping stay intact.</figcaption></figure></div></div>
+  </div>
+ </section>
 
-      <section class="sw-section" id="stems" data-case-section="stems" aria-labelledby="stems-title">
-        <div class="sw-split">
-          <div>
-            <h2 id="stems-title">Inside the wrapping</h2>
-          </div>
-          <div class="sw-copy">
-            <p>Turning the bouquet exposed gaps under the blooms. I traced each stem through the tie, then tested all 20 stems at 25 angles each to check that the cut ends stayed put.</p>
-          </div>
-        </div>
-        <figure class="fl-study">
-          <div class="fl-reveal">
-            <img src="./assets/fleura/stems.jpg" width="1440" height="900" loading="lazy" alt="The stem paths and tie with the paper removed" />
-            <img class="fl-top" src="./assets/fleura/map.jpg" width="1440" height="900" loading="lazy" alt="The same bouquet wrapped with a red ribbon" />
-            <span aria-hidden="true"></span>
-            <input type="range" min="0" max="100" value="48" aria-label="Reveal or cover the stems" />
-          </div>
-          <figcaption>Drag to unwrap. <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#crimson" target="_blank" rel="noopener noreferrer">Inspect a stem</a></figcaption>
-        </figure>
-      </section>
+ <section class="chapter routes" id="structure" data-part="4" aria-labelledby="structure-title">
+   <div class="eyeline"><b>05</b>User flow</div><h2 id="structure-title">Four starting points, one studio.</h2>
+  <p class="standfirst">Some visitors want to browse. Others arrive with a picture. Every route leads to the same editor, and the recipient needs only a link to read the note.</p>
+  <div class="flow-map">
+  <div><p>Looking for ideas<strong>Shop & book</strong></p><p>Starting with a photo<strong>Inspiration</strong></p><p>Starting from scratch<strong>Empty vessel</strong></p><p>Returning to a draft<strong>My Flowers</strong></p></div>
+  <svg viewBox="0 0 140 400" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50 C85 50 45 200 140 200 M0 150 C85 150 45 200 140 200 M0 250 C85 250 45 200 140 200 M0 350 C85 350 45 200 140 200"/></svg>
+  <ol><li><strong>3D studio</strong>Edit stems</li><li><strong>Preview & save</strong>Keep the draft</li><li><strong>Postcard</strong>Write & share</li><li><strong>Recipient view</strong>Save or reply</li></ol>
+ </div>
+  <div id="leaf-5" class="study-row gallery">
+   <div><h3>One bouquet at home.<br>63 in the book.</h3>
+   <p>Home shows one of up to five favorites at a time. The book uses facing pages for comparison and a single page on phones. Filtering the tail of a trackpad gesture helps prevent extra page turns.</p>
+   <p>I prioritized editing, saving and sharing. AI and the book help people start. Spray color, pearls and crystals add optional detail. The shop and personal home display offer a reason to return.</p></div>
+   <div><div class="steps" role="group" aria-label="Explore the process"><button type="button" aria-pressed="true" aria-controls="tour-book">Book</button><button type="button" aria-pressed="false" aria-controls="tour-shop">Shop</button><button type="button" aria-pressed="false" aria-controls="tour-edit">Atelier</button><button type="button" aria-pressed="false" aria-controls="tour-send">Postcard</button></div>
+  <div id="tour-book"><figure class="fl-book">
+  <div class="fl-pages" tabindex="0" role="group" aria-label="Selected arrangements, use left and right arrows">
+   <div ><img draggable="false" loading="lazy" alt="Orchids in Brocade" src="assets/fleura/story/anna-1.webp"><i>Orchids in Brocade</i></div><div ><img draggable="false" loading="lazy" alt="Berry Waltz" src="assets/fleura/story/anna-3.webp"><i>Berry Waltz</i></div><div hidden><img draggable="false" loading="lazy" alt="Orchids in Tulle" src="assets/fleura/story/anna-4.webp"><i>Orchids in Tulle</i></div><div hidden><img draggable="false" loading="lazy" alt="Dew on the Bough" src="assets/fleura/story/anna-5.webp"><i>Dew on the Bough</i></div><div hidden><img draggable="false" loading="lazy" alt="Pearls in Pink Snow" src="assets/fleura/story/anna-6.webp"><i>Pearls in Pink Snow</i></div><div hidden><img draggable="false" loading="lazy" alt="Petal Stardust" src="assets/fleura/story/anna-7.webp"><i>Petal Stardust</i></div>
+  </div>
+  <div class="fl-pager"><button type="button" aria-label="Previous page" disabled>←</button><output aria-live="polite"></output><button type="button" aria-label="Next page">→</button></div>
+  <figcaption>Six selections. Swipe horizontally or use the arrows. <a href="https://v.douyin.com/W5mOn7YhNXU/" target="_blank" rel="noopener noreferrer">Inspired by AnnaKarenina · Flowers & Literature ↗</a></figcaption>
+ </figure></div><div id="tour-shop" hidden><figure><a class="enlarge" href="assets/fleura/story/shop-en.webp" aria-label="Enlarge · Arrangements and a book in the flower shop"><img style="aspect-ratio:auto 1960 / 1316" loading="lazy" src="assets/fleura/story/shop-en.webp" alt="Arrangements and a book in the flower shop"></a><figcaption>Choose a piece in the shop to explore at leisure, or open the book to browse faster.</figcaption></figure></div><div id="tour-edit" hidden><figure><a class="enlarge" href="assets/fleura/story/studio-en.webp" aria-label="Enlarge · A 3D bouquet with individual stem controls"><img style="aspect-ratio:auto 2100 / 1350" loading="lazy" src="assets/fleura/story/studio-en.webp" alt="A 3D bouquet with individual stem controls"></a><figcaption>Choose a material to add a stem. Select an existing one to adjust height, direction, position and color.</figcaption></figure></div><div id="tour-send" hidden><figure><a class="enlarge" href="assets/fleura/story/write-en.webp" aria-label="Enlarge · A note, paper choices and sharing controls"><img style="aspect-ratio:auto 1960 / 1316" loading="lazy" src="assets/fleura/story/write-en.webp" alt="A note, paper choices and sharing controls"></a><figcaption>After saving, write a note, choose a paper color or upload a background and copy the link. The recipient can read, download or send a card back.</figcaption></figure></div></div>
+  </div>
+ </section>
 
-      <section class="sw-section" id="print" data-case-section="print" aria-labelledby="print-title">
-        <div class="sw-split">
-          <div>
-            <h2 id="print-title">Why did the flowers float?</h2>
-          </div>
-          <div class="sw-copy">
-            <p>A separate shadow under every flower made the bouquet look pasted together. I kept the same flowers and vase, gathered the stems at the neck and shaded just the overlapping petals.</p>
-          </div>
-        </div>
-        <div class="fl-prints">
-          <figure>
-            <img src="./assets/fleura/early.webp" loading="lazy" width="1000" height="1000" alt="Pink flowers with individual shadows in the early render" />
-            <figcaption>Before · Individual shadows</figcaption>
-          </figure>
-          <figure>
-            <img src="./assets/fleura/revised.webp" loading="lazy" width="1000" height="1000" alt="The same flowers gathered into a softer botanical print" />
-            <figcaption>After · Shared shadows and paper grain</figcaption>
-          </figure>
-        </div>
-      </section>
-
-      <section class="sw-section" id="postcard" data-case-section="postcard" aria-labelledby="postcard-title">
-        <div class="sw-split">
-          <div>
-            <h2 id="postcard-title">A postcard for someone</h2>
-          </div>
-          <div class="sw-copy">
-            <p>Save your arrangement, add a note and share the link. The recipient can open the card without a Fleura account.</p>
-          </div>
-        </div>
-        <figure class="fl-letter">
-          <a href="https://aurorasun1008.github.io/fleura-atelier/card.html#sample" target="_blank" rel="noopener noreferrer">
-            <img src="./assets/fleura/postcard.jpg" width="1050" height="614" loading="lazy" alt="Open the sample postcard with the pink bouquet and a handwritten note" />
-          </a>
-        </figure>
-        <div class="sw-split fl-reflection">
-          <div>
-            <h2>On the receiving end</h2>
-          </div>
-          <div class="sw-copy">
-            <p>My saved copy could hide a broken link. I opened the card in a fresh browser, checked the bouquet and message, and downloaded the image.</p>
-            <p>Next I’d like to see when people think of a message. Would they start writing while they pick the flowers?</p>
-            <div class="sw-actions">
-              <a class="sw-action" href="https://aurorasun1008.github.io/fleura-atelier/card.html#sample" target="_blank" rel="noopener noreferrer">Open a postcard</a>
-              <a class="sw-text" href="https://aurorasun1008.github.io/fleura-atelier/#atelier" target="_blank" rel="noopener noreferrer">Arrange flowers</a>
-              <a class="sw-text" href="./playground.html#fleura">Back to My Desk</a>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
-    <script src="./script.js"></script>
-    <script src="./fleura-project.js"></script>
-  </body>
-</html>
+ <section class="chapter art-gift" id="leaf-4" data-part="5" aria-labelledby="leaf-4-title">
+   <div class="eyeline"><b>06</b>Art direction & gifting</div><h2 id="leaf-4-title">Clarity while editing.<br>Warmth on delivery.</h2>
+  <div class="art-lead">
+   <figure><a class="enlarge" href="assets/fleura/story/home-en.webp" aria-label="Enlarge · Ember Waltz on the home page, flanked by actions and notes"><img style="aspect-ratio:auto 2100 / 1350" loading="lazy" src="assets/fleura/story/home-en.webp" alt="Ember Waltz on the home page, flanked by actions and notes"></a><figcaption>The home backdrop changes with the composition. A constant warm white in the editor makes color changes comparable.</figcaption></figure>
+   <div><h3>Side light separates neighboring reds</h3>
+   <p>At postcard size the early red petals merged. I chose a side-lit botanical illustration style, with translucent edges and shadows at the overlaps so each petal reads at a smaller scale.</p>
+   <figure><a class="enlarge" href="assets/fleura/story/petals.webp" aria-label="Enlarge · Four flower models before and after changes to petals, light and material"><img style="aspect-ratio:auto 1920 / 960" loading="lazy" src="assets/fleura/story/petals.webp" alt="Four flower models before and after changes to petals, light and material"></a><figcaption>Early models above, revisions below.</figcaption></figure></div>
+  </div>
+  <div id="system" class="study-row">
+   <div><h3>A steady interface for changing colors</h3>
+   <p>Cormorant Garamond and Songti name the pieces. DM Sans and PingFang label controls. Dark brown marks primary actions. A ring identifies the selected color, and reset stays disabled until a dye is applied.</p></div>
+   <figure class="fl-specimen">
+  <div class="fl-sheet">
+   <div class="fl-type"><i>fleura<span>.</span></i><span>Cormorant Garamond<br>DM Sans · 01 / 63</span></div>
+   <ul><li><span style="background:#FAF8F3"></span>Paper<br>#FAF8F3</li><li><span style="background:#251D1A"></span>Text<br>#251D1A</li><li><span style="background:#B72D37"></span>Accent<br>#B72D37</li><li><span style="background:#482A29"></span>Action<br>#482A29</li></ul>
+   <div class="fl-controls"><span>Petal dye</span><span class="fl-color" aria-hidden="true"></span><span class="fl-color selected" aria-hidden="true"></span><span class="fl-color" aria-hidden="true"></span><b>Reset color</b></div>
+  </div>
+  <figcaption>A specimen of site typography, colors and selection. A ring marks the active swatch, with reset alongside.</figcaption>
+ </figure>
+  </div>
+  <div class="finish-line">
+   <div><h3>If AI refines the texture, who owns the composition?</h3>
+   <p>Early renders flattened the blooms. The 3D view now supplies shape and depth, while two covers guide light and material. The smaller hydrangea stayed in front, but the larger one changed shape. I kept the editable draft separate.</p></div>
+   <figure><a class="enlarge" href="assets/fleura/story/model.webp" aria-label="Enlarge · Blue Silk in the editor"><img style="aspect-ratio:auto 1536 / 1536" loading="lazy" src="assets/fleura/story/model.webp" alt="Blue Silk in the editor"></a><figcaption>3D draft</figcaption></figure>
+   <figure><a class="enlarge" href="assets/fleura/story/pearl.webp" aria-label="Enlarge · Refined Blue Silk"><img style="aspect-ratio:auto 1536 / 1536" loading="lazy" src="assets/fleura/story/pearl.webp" alt="Refined Blue Silk"></a><figcaption>AI finish</figcaption></figure>
+  </div>
+  <div id="iterations" class="delivery study-row">
+   <div><h3>See the gift before saving it.</h3>
+   <p>The old preview showed only flowers, hiding the note until after saving. I brought the chosen background and a sample message into the preview so the sender can judge them together.</p>
+   <p>Try another paper, write a note and download Blue Silk here. The full site also supports uploading a background and sharing a link.</p></div>
+   <figure class="fl-card">
+  <a class="enlarge" href="assets/fleura/story/write-en.webp"><img loading="lazy" src="assets/fleura/story/write-en.webp" alt="Postcard editor"></a>
+  <canvas hidden role="img" aria-label="Floral postcard preview"></canvas>
+  <div class="fl-letter" hidden>
+   <div class="fl-stock"><button type="button" data-stock="4" style="--color:#e9e0d2" aria-label="Linen" title="Linen" aria-pressed="false"></button><button type="button" data-stock="0" style="--color:#285150" aria-label="Pine" title="Pine" aria-pressed="false"></button><button type="button" data-stock="1" style="--color:#984959" aria-label="Burgundy" title="Burgundy" aria-pressed="false"></button><button type="button" data-stock="3" style="--color:#a2b29b" aria-label="Sage" title="Sage" aria-pressed="false"></button><button type="button" data-stock="7" style="--color:#c1d1e6" aria-label="Sky" title="Sky" aria-pressed="false"></button><button type="button" data-save>Save PNG ↓</button></div>
+   <label>Note<input maxlength="44" value="I saved that shade of blue for you."></label>
+  </div>
+  <figcaption>Try a paper color and write a line. Edits stay on this page.</figcaption>
+ </figure>
+  </div>
+  <div class="mobile-tour"><h3>On a phone, from browsing to opening the card</h3><div class="fl-phones">
+  <figure><a class="enlarge" href="assets/fleura/story/mobile-home-en.webp" aria-label="Enlarge · Mobile home and navigation"><img style="aspect-ratio:auto 780 / 1688" loading="lazy" src="assets/fleura/story/mobile-home-en.webp" alt="Mobile home and navigation"></a><figcaption>Home · One piece</figcaption></figure>
+  <figure><a class="enlarge" href="assets/fleura/story/mobile-book-en.webp" aria-label="Enlarge · Single page in portrait"><img style="aspect-ratio:auto 780 / 1688" loading="lazy" src="assets/fleura/story/mobile-book-en.webp" alt="Single page in portrait"></a><figcaption>Book · One page</figcaption></figure>
+  <figure><a class="enlarge" href="assets/fleura/story/mobile-studio-en.webp" aria-label="Enlarge · Canvas above stem controls and library"><img style="aspect-ratio:auto 780 / 1688" loading="lazy" src="assets/fleura/story/mobile-studio-en.webp" alt="Canvas above stem controls and library"></a><figcaption>Atelier · Controls below</figcaption></figure>
+  <figure><a class="enlarge" href="assets/fleura/story/receive-en.webp" aria-label="Enlarge · Blue Silk opened by the recipient on a phone"><img style="aspect-ratio:auto 780 / 1688" loading="lazy" src="assets/fleura/story/receive-en.webp" alt="Blue Silk opened by the recipient on a phone"></a><figcaption>Card · Read and reply</figcaption></figure>
+ </div></div>
+ </section>
+ <section class="chapter outcome" id="launch" data-part="6" aria-labelledby="launch-title">
+   <div class="eyeline"><b>07</b>Launch & validation</div><h2 id="launch-title">Two weeks, one designer,<br>a gift you can send.</h2>
+  <div id="contribution" class="case-value">
+   <div><h3>My role</h3><p>I owned product strategy, information architecture, UI, 3D interaction, development, testing and release. The bilingual site runs on desktop and mobile. Recipients need no account.</p></div>
+   <div><h3>Working with Codex</h3><p>I set acceptance criteria, used Codex to help build the Three.js and WebGL prototype, then checked it in Playwright. Dye stem 8 pink, verify 6 stays blue and check that a reset moves neither stem.</p></div>
+   <div><h3>Where model calls matter</h3><p>I reserved OpenAI API calls for interpreting images and refining a composition. Selecting, moving and recoloring stems run in the browser without repeated generation costs.</p></div>
+  </div>
+  <div id="leaf-6" class="validation">
+   <h3>The workflow runs.<br>Can a beginner use it?</h3>
+   <div><strong>Completed · Functional checks</strong>
+   <p>I checked book navigation, dye reset and 500 rotations across 20 stems. Simulated responses covered cancellation, timeouts and image switches. Fresh browser sessions opened both postcard types, verified the note and downloaded the PNG.</p>
+   <strong>Planned · Participant sessions</strong>
+   <p>Give first-time visitors a reference image. Ask them to change the color of just one flower and send a card to a friend. Observe whether they find the stem controls, accidentally change the whole bouquet, and whether their friend can open the card unaided. If overlaps cause selection errors, I’ll test linked highlighting between the list and the canvas.</p>
+   <a href="https://aurorasun1008.github.io/fleura-atelier/" target="_blank" rel="noopener noreferrer">Open Fleura and arrange a bouquet ↗</a></div>
+  </div>
+ </section></main>
+ <footer id="shelf"><a class="next" href="case-cafe.html"><span>Next project</span><strong>Sun Café ↗</strong></a>
+ <h2>All projects</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="Apartment floor plan"><a href="case-plantpal.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" ><i></i></a><a href="case-skillswap.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" ><i></i></a><a href="case-fleura.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" aria-current="page"><i></i></a><a href="case-cafe.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="Sun Café" ><i></i></a><a href="case-museo.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="Museo Vivo" ><i></i></a><a href="case-parfums.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index.html?intro=0">↖ Back to floor plan</a></div><div class="shelves"><div><h3>Everyday products</h3><a href="case-plantpal.html">PlantPal <span aria-hidden="true">↗</span></a><a href="case-skillswap.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>Services & systems</h3><a href="case-kohler.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>Interactive experiments</h3><a href="case-sway.html">SWAY <span aria-hidden="true">↗</span></a><a aria-current="page" href="case-fleura.html">Fleura <span aria-hidden="true">●</span></a><a href="case-cafe.html">Sun Café <span aria-hidden="true">↗</span></a><a href="case-museo.html">Museo Vivo <span aria-hidden="true">↗</span></a><a href="case-parfums.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
+ <div class="end"><a href="index.html?intro=0">↖ APT. SUN</a><a href="mailto:qiuqisun@gmail.com">Email</a><a href="https://www.linkedin.com/in/qiuqisun1008">LinkedIn</a><a href="#cover">↑ Top</a></div></footer>
+ <dialog aria-label="Image viewer"><button aria-label="Close">×</button><div class="viewer"><button class="zoom" aria-label="Toggle zoom" aria-pressed="false"><img alt=""></button></div><a class="original" target="_blank" rel="noopener">Open original ↗</a></dialog>
+ </body></html>

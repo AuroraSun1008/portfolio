@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1040" height="910" viewBox="0 0 1040 910">
+  <title>Sunflowers</title>
+  <defs>
+    <!-- Finely veined petals and the two ranks of rays. -->
+    <g id="ray">
+      <path d="M-3-34C-14-48-11-63-6-77Q-1-88-2-100C2-96 9-86 10-75C12-57 6-51 4-35Z"/>
+      <path class="vein" d="M0-37C-5-59 3-73 0-89M-4-45Q-8-57-3-72M3-48C3-55 9-69 4-82M-7-49Q-11-61-6-71"/>
+    </g>
+    <g id="fold">
+      <path d="M-4-36C-10-49-14-60-7-75C-3-83 5-86 6-99Q9-94 8-90C14-79 9-63 5-55Q1-45 3-36Z"/>
+      <path class="vein" d="M-2-40C-7-71 5-72 7-93M1-45Q0-60 5-66M-6-50C-10-67-5-72 0-80M6-62Q11-74 7-82"/>
+    </g>
+    <g id="curl">
+      <path d="M-5-34Q-12-51-10-63C-7-77-2-80-7-98Q-1-95 2-90C17-75 6-57 4-34Z"/>
+      <path class="vein" d="M-1-43C-5-56 7-69-3-92M-4-48Q-7-58-3-73M3-55Q10-71 3-83M-8-53Q-10-62-6-72"/>
+    </g>
+    <style>
+      .vein {fill:none;stroke-width:.46;stroke-opacity:.85}
+    </style>
+    <g id="rays" stroke="#5d4f38" stroke-width=".76" fill="#fff9e7" stroke-linecap="round" stroke-linejoin="round">
+      <use xlink:href="#ray" transform="rotate(6.56) scale(1.08 0.95)"/>
+      <use xlink:href="#curl" transform="rotate(21.02) scale(-1.11 0.9)"/>
+      <use xlink:href="#curl" transform="rotate(37.32) scale(1.13 0.96)"/>
+      <use xlink:href="#ray" transform="rotate(52.58) scale(-1.2 0.89)"/>
+      <use xlink:href="#curl" transform="rotate(68.37) scale(-0.93 0.88)"/>
+      <use xlink:href="#curl" transform="rotate(82.18) scale(-1.28 0.91)"/>
+      <use xlink:href="#fold" transform="rotate(98.37) scale(1.08 0.91)"/>
+      <use xlink:href="#curl" transform="rotate(111.13) scale(1.29 0.9)"/>
+      <use xlink:href="#fold" transform="rotate(127.45) scale(-1.26 0.88)"/>
+      <use xlink:href="#fold" transform="rotate(143.42) scale(0.95 0.85)"/>
+      <use xlink:href="#ray" transform="rotate(156.13) scale(-1.3 0.96)"/>
+      <use xlink:href="#ray" transform="rotate(173.63) scale(0.85 0.92)"/>
+      <use xlink:href="#fold" transform="rotate(186.23) scale(1 0.91)"/>
+      <use xlink:href="#ray" transform="rotate(201.47) scale(1.12 0.96)"/>
+      <use xlink:href="#fold" transform="rotate(217.94) scale(1.19 0.86)"/>
+      <use xlink:href="#fold" transform="rotate(231.68) scale(1.29 0.92)"/>
+      <use xlink:href="#curl" transform="rotate(247.73) scale(1.25 0.91)"/>
+      <use xlink:href="#ray" transform="rotate(263.29) scale(-0.99 0.92)"/>
+      <use xlink:href="#fold" transform="rotate(278.08) scale(1.25 0.95)"/>
+      <use xlink:href="#ray" transform="rotate(291.29) scale(0.85 0.86)"/>
+      <use xlink:href="#fold" transform="rotate(308.83) scale(-1.26 0.91)"/>
+      <use xlink:href="#curl" transform="rotate(322.1) scale(1.31 0.92)"/>
+      <use xlink:href="#curl" transform="rotate(337.93) scale(0.96 0.89)"/>
+      <use xlink:href="#ray" transform="rotate(353.98) scale(-0.94 0.94)"/>
+      <use xlink:href="#ray" transform="rotate(0.2) scale(1.23 0.93)"/>
+      <use xlink:href="#ray" transform="rotate(15.43) scale(0.84 0.98)"/>
+      <use xlink:href="#fold" transform="rotate(32.77) scale(-0.87 1.01)"/>
+      <use xlink:href="#ray" transform="rotate(46) scale(0.82 0.99)"/>
+      <use xlink:href="#fold" transform="rotate(61.17) scale(1.16 0.97)"/>
+      <use xlink:href="#ray" transform="rotate(79.35) scale(1.26 0.96)"/>
+      <use xlink:href="#ray" transform="rotate(92.5) scale(-0.97 1)"/>
+      <use xlink:href="#curl" transform="rotate(108.77) scale(1.06 0.94)"/>
+      <use xlink:href="#fold" transform="rotate(125.04) scale(-1.12 1.05)"/>
+      <use xlink:href="#curl" transform="rotate(141.98) scale(-0.95 1.04)"/>
+      <use xlink:href="#curl" transform="rotate(155.04) scale(1.32 1)"/>
+      <use xlink:href="#fold" transform="rotate(170.73) scale(1.13 0.97)"/>
+      <use xlink:href="#curl" transform="rotate(188.38) scale(-1.2 0.98)"/>
+      <use xlink:href="#fold" transform="rotate(204.79) scale(1.02 0.97)"/>
+      <use xlink:href="#ray" transform="rotate(220.16) scale(-0.85 1.04)"/>
+      <use xlink:href="#curl" transform="rotate(233.39) scale(-1.17 1.03)"/>
+      <use xlink:href="#fold" transform="rotate(251.4) scale(-1.22 1)"/>
+      <use xlink:href="#curl" transform="rotate(266.52) scale(-1.09 0.98)"/>
+      <use xlink:href="#ray" transform="rotate(282.66) scale(1.21 1.02)"/>
+      <use xlink:href="#fold" transform="rotate(296.76) scale(-1.09 0.99)"/>
+      <use xlink:href="#fold" transform="rotate(312.47) scale(-1.01 1)"/>
+      <use xlink:href="#curl" transform="rotate(327.94) scale(0.85 0.94)"/>
+      <use xlink:href="#fold" transform="rotate(344.03) scale(1.13 0.95)"/>
+    </g>
+    <!-- A spiral of individual florets repeats around the seed head. -->
+    <path id="spiral" stroke="#554229" fill="#d9aa4a" stroke-width=".53" d="M4.62 0a1.62 1.34 0 1 0 3.24 0a1.62 1.34 0 1 0 -3.24 0ZM9.41 2.06a1.59 1.32 10.59 1 0 3.18 0a1.59 1.32 10.59 1 0 -3.18 0ZM11.93 5.26a1.64 1.36 21.19 1 0 3.28 0a1.64 1.36 21.19 1 0 -3.28 0ZM13.21 9.09a1.47 1.22 31.78 1 0 2.94 0a1.47 1.22 31.78 1 0 -2.94 0ZM12.94 13.22a1.54 1.28 42.38 1 0 3.08 0a1.54 1.28 42.38 1 0 -3.08 0ZM11.45 17.32a1.62 1.34 52.97 1 0 3.24 0a1.62 1.34 52.97 1 0 -3.24 0ZM9.07 21.14a1.44 1.2 63.57 1 0 2.88 0a1.44 1.2 63.57 1 0 -2.88 0ZM5.41 24.41a1.51 1.25 74.16 1 0 3.02 0a1.51 1.25 74.16 1 0 -3.02 0ZM0.92 26.91a1.55 1.29 84.76 1 0 3.1 0a1.55 1.29 84.76 1 0 -3.1 0ZM-4.12 28.45a1.45 1.2 95.35 1 0 2.9 0a1.45 1.2 95.35 1 0 -2.9 0ZM-9.86 28.89a1.6 1.33 105.95 1 0 3.2 0a1.6 1.33 105.95 1 0 -3.2 0ZM-15.69 28.14a1.63 1.35 116.54 1 0 3.26 0a1.63 1.35 116.54 1 0 -3.26 0ZM-21.29 26.15a1.49 1.24 127.14 1 0 2.98 0a1.49 1.24 127.14 1 0 -2.98 0ZM-26.72 22.93a1.49 1.24 137.73 1 0 2.98 0a1.49 1.24 137.73 1 0 -2.98 0ZM-31.71 18.55a1.64 1.36 148.33 1 0 3.28 0a1.64 1.36 148.33 1 0 -3.28 0Z"/>
+    <g id="disc">
+      <circle r="39.6" fill="#f6ce73" stroke="#5e4523" stroke-width="2.8" stroke-dasharray="1.1 1.7"/>
+      <circle r="36.6" fill="#ffefbd" stroke="#876328" stroke-width="3.8" stroke-dasharray=".9 1.4"/>
+      <use xlink:href="#spiral" transform="rotate(0)"/>
+      <use xlink:href="#spiral" transform="rotate(17.14)"/>
+      <use xlink:href="#spiral" transform="rotate(34.29)"/>
+      <use xlink:href="#spiral" transform="rotate(51.43)"/>
+      <use xlink:href="#spiral" transform="rotate(68.57)"/>
+      <use xlink:href="#spiral" transform="rotate(85.71)"/>
+      <use xlink:href="#spiral" transform="rotate(102.86)"/>
+      <use xlink:href="#spiral" transform="rotate(120)"/>
+      <use xlink:href="#spiral" transform="rotate(137.14)"/>
+      <use xlink:href="#spiral" transform="rotate(154.29)"/>
+      <use xlink:href="#spiral" transform="rotate(171.43)"/>
+      <use xlink:href="#spiral" transform="rotate(188.57)"/>
+      <use xlink:href="#spiral" transform="rotate(205.71)"/>
+      <use xlink:href="#spiral" transform="rotate(222.86)"/>
+      <use xlink:href="#spiral" transform="rotate(240)"/>
+      <use xlink:href="#spiral" transform="rotate(257.14)"/>
+      <use xlink:href="#spiral" transform="rotate(274.29)"/>
+      <use xlink:href="#spiral" transform="rotate(291.43)"/>
+      <use xlink:href="#spiral" transform="rotate(308.57)"/>
+      <use xlink:href="#spiral" transform="rotate(325.71)"/>
+      <use xlink:href="#spiral" transform="rotate(342.86)"/>
+      <circle r="10.4" fill="#f9d77f" stroke="#8a6427" stroke-width="2" stroke-dasharray=".7 1.1"/>
+      <circle r="7" fill="#c89434" stroke="#725929" stroke-width="3" stroke-dasharray=".8 1.2"/>
+      <circle r="3" fill="none" stroke="#795121" stroke-width="3.4" stroke-dasharray=".7 .9"/>
+    </g>
+    <g id="head">
+      <use xlink:href="#rays"/>
+      <use xlink:href="#disc"/>
+    </g>
+    <g id="loose" fill="#fff9e7" stroke="#695a3c" stroke-linecap="round" stroke-width="1.05">
+      <path d="M0 0C-16-22-11-40-5-56C-1-64 1-72 2-77C23-58 18-33 6-14Z"/>
+      <path d="M-1-6C-4-26 6-46 3-70M-5-20Q-8-32-3-45M4-20C6-28 13-39 9-60" fill="none" stroke-width=".65"/>
+    </g>
+  </defs>
+  <!-- The same blooms cross opposite tile boundaries. -->
+  <use xlink:href="#head" transform="translate(218 210) rotate(-22) scale(2.13 2.06)"/>
+  <use xlink:href="#head" transform="translate(218 1120) rotate(-22) scale(2.13 2.06)"/>
+  <use xlink:href="#head" transform="translate(1258 210) rotate(-22) scale(2.13 2.06)"/>
+  <use xlink:href="#head" transform="translate(1258 1120) rotate(-22) scale(2.13 2.06)"/>
+  <use xlink:href="#head" transform="translate(659 111) rotate(32) scale(-1.55 1.42)"/>
+  <use xlink:href="#head" transform="translate(659 1021) rotate(32) scale(-1.55 1.42)"/>
+  <use xlink:href="#head" transform="translate(-90 233) rotate(91) scale(1.1 1.04)"/>
+  <use xlink:href="#head" transform="translate(950 233) rotate(91) scale(1.1 1.04)"/>
+  <use xlink:href="#head" transform="translate(514 470) rotate(57) scale(1.85 1.75)"/>
+  <use xlink:href="#head" transform="translate(-156 529) rotate(18) scale(-1.72 1.65)"/>
+  <use xlink:href="#head" transform="translate(884 529) rotate(18) scale(-1.72 1.65)"/>
+  <use xlink:href="#head" transform="translate(156 667) rotate(127) scale(1.61 1.49)"/>
+  <use xlink:href="#head" transform="translate(1196 667) rotate(127) scale(1.61 1.49)"/>
+  <use xlink:href="#head" transform="translate(443 -91) rotate(69) scale(-1.07 1)"/>
+  <use xlink:href="#head" transform="translate(443 819) rotate(69) scale(-1.07 1)"/>
+  <use xlink:href="#head" transform="translate(746 -73) rotate(11) scale(0.84 0.79)"/>
+  <use xlink:href="#head" transform="translate(746 837) rotate(11) scale(0.84 0.79)"/>
+  <use xlink:href="#head" transform="translate(-79 -85) rotate(151) scale(1.23 1.14)"/>
+  <use xlink:href="#head" transform="translate(-79 825) rotate(151) scale(1.23 1.14)"/>
+  <use xlink:href="#head" transform="translate(961 -85) rotate(151) scale(1.23 1.14)"/>
+  <use xlink:href="#head" transform="translate(961 825) rotate(151) scale(1.23 1.14)"/>
+  <use xlink:href="#head" transform="translate(461 107) rotate(10) scale(-0.61 0.58)"/>
+  <use xlink:href="#loose" transform="translate(847 105) rotate(31) scale(1 0.92)"/>
+  <use xlink:href="#loose" transform="translate(392 673) rotate(33) scale(0.96 0.9)"/>
+  <use xlink:href="#loose" transform="translate(405 685) rotate(99) scale(0.82 0.6)"/>
+  <use xlink:href="#loose" transform="translate(84 419) rotate(207) scale(0.9 0.81)"/>
+  <use xlink:href="#loose" transform="translate(1124 419) rotate(207) scale(0.9 0.81)"/>
+  <use xlink:href="#loose" transform="translate(304 483) rotate(308) scale(0.83 0.7)"/>
+  <use xlink:href="#loose" transform="translate(683 319) rotate(76) scale(0.85 0.82)"/>
+  <use xlink:href="#loose" transform="translate(514 182) rotate(209) scale(1.12 1.1)"/>
+  <use xlink:href="#loose" transform="translate(629 791) rotate(-36) scale(1.1 0.95)"/>
+  <use xlink:href="#loose" transform="translate(286 -30) rotate(63) scale(0.88 0.8)"/>
+  <use xlink:href="#loose" transform="translate(286 880) rotate(63) scale(0.88 0.8)"/>
+</svg>
