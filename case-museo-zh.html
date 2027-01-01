@@ -1,0 +1,760 @@
+<!doctype html>
+<html data-theme="museo" lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>画外 · Museo Vivo | Aurora Sun</title>
+<meta name="description" content="我设计了一座双语线上美术馆，让第一次看展的人跟着艺术家的分歧，找到自己愿意多看一眼的细节。">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="assets/voyage/home.webp">
+<link rel="alternate" hreflang="zh-CN" href="case-museo-zh.html">
+<link rel="alternate" hreflang="en" href="case-museo.html">
+<link rel="stylesheet" href="apartment/museo-title.css?v=1">
+<link rel="stylesheet" href="assets/fonts/figtree/font.css">
+<link rel="stylesheet" href="museo-story.css?v=18">
+<link rel="stylesheet" href="museo-system.css?v=1">
+<script>
+try{
+ const age=Date.now()-Number(sessionStorage.getItem('apt-museo-entry'))
+ sessionStorage.removeItem('apt-museo-entry')
+ if(age>=0&&age<5500&&!location.hash&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+  document.documentElement.classList.add('arriving')
+  setTimeout(()=>document.documentElement.classList.remove('arriving'),3000)
+ }
+}catch{}
+</script>
+<link rel="stylesheet" href="museo-moments.css?v=3">
+<link rel="stylesheet" href="museo-hands.css?v=1">
+<script src="museo-story.js?v=17" defer></script>
+<script src="museo-moments.js?v=3" defer></script>
+<script src="museo-hands.js?v=1" defer></script>
+</head>
+<body>
+<header class="mast">
+ <a class="brand" href="index-zh.html">AURORA SUN</a>
+ <a class="room" href="work-zh.html#museo">↖ &nbsp; 全部作品</a>
+ <nav><a href="work-zh.html#museo">全部作品</a><a href="about-zh.html">关于我</a><a id="lang" href="case-museo.html">EN</a></nav>
+</header>
+<main>
+ <section id="cover" aria-labelledby="title">
+  <div class="brief">
+   <div class="opening">
+    <p class="folio"><span><b>01</b>项目概览</span><small lang="en">Project Overview</small></p>
+    <h1 class="mv-title" id="title">画外 <i lang="en">Museo Vivo</i></h1>
+    <p class="pitch">第一次看展，不知道该问什么？我让两位 AI 艺术家先聊起画里的一个细节。观众可以放大画面，自己判断谁说得更有道理。</p>
+    <div class="actions"><a href="#leaf-2">看设计过程 ↓</a><a class="out" href="https://aurorasun1008.github.io/MuseoVivo/" target="_blank" rel="noopener noreferrer">体验上线作品 ↗</a></div>
+   </div>
+   <dl class="fields"><div><dt>目标用户</dt><dd>第一次看展、想学会独立欣赏作品的观众</dd></div><div><dt>我的职责</dt><dd>产品与交互设计、视觉设计、艺术资料整理、AI 对话设计与前端开发</dd></div><div><dt>交付成果</dt><dd>已上线的中英文网站，适配电脑与手机</dd></div></dl>
+  </div>
+  <div class="figures"><a href="#leaf-2"><strong>1,484</strong><span>幅馆藏图像参与取色 ↘</span></a><a href="#archive"><strong>129</strong><span>条艺术家研究来源 ↘</span></a><a href="#archive"><strong>112</strong><span>个艺术家鉴赏角度 ↘</span></a><a href="#checks"><strong>4,946</strong><span>段中英文配音 ↘</span></a></div>
+ </section>
+ <div class="contents-slot"><nav class="contents" aria-label="案例目录">
+  <a class="home" href="#cover">画外 ↑</a>
+  <details class="chapter-picker">
+   <summary><span class="menu-label">本篇目录</span><b data-position>01 / 12</b><span data-name>项目概览</span><svg aria-hidden="true" width="16" height="10" viewBox="0 0 16 10"><path d="M1 1.5 8 8l7-6.5" stroke="currentColor" stroke-width="1.8" fill="none"/></svg></summary>
+   <div class="chapter-links"><a href="#cover"><b>01</b><span>项目概览</span></a><a href="#leaf-2"><b>02</b><span>设计挑战</span></a><a href="#sources"><b>03</b><span>研究与洞察</span></a><a href="#strategy"><b>04</b><span>产品策略</span></a><a href="#architecture"><b>05</b><span>信息架构</span></a><a href="#visual"><b>06</b><span>视觉方向</span></a><a href="#system"><b>07</b><span>设计系统</span></a><a href="#experience"><b>08</b><span>核心体验</span></a><a href="#interaction"><b>09</b><span>交互设计</span></a><a href="#leaf-3"><b>10</b><span>人机协作</span></a><a href="#iterations"><b>11</b><span>设计迭代</span></a><a href="#checks"><b>12</b><span>验证与反思</span></a></div>
+  </details>
+  <a class="step-back" aria-label="上一章" href="#cover">←</a>
+  <a class="step-next" aria-label="下一章" href="#leaf-2">→</a>
+  <a class="return" href="work-zh.html#museo">↖ 全部作品</a>
+ </nav></div>
+ <section id="leaf-2" class="chapter start">
+  <div class="spread">
+   <div class="copy"><p class="folio"><span><b>02</b>设计挑战</span><small lang="en">The Challenge</small></p>
+    <h2>找到了画，然后呢？</h2>
+    <p>我常常先记住画里的一种颜色，过后才想起画名。比如《杏花》，最先浮现的是花枝背后那片青绿。我做的第一个原型是一只色轮，点一下青绿，就能从馆藏中找到它。</p>
+    <p>但找到画以后，页面把下一步留给了观众。如果连第一眼该看哪里都不确定，又怎么知道该问 AI 什么？</p>
+    <p class="decision">我把设计目标从「帮我找到这幅画」改成「帮我在画里发现一个问题」。</p>
+   </div>
+   <figure class="proof"><img src="assets/apartment-cases/Color-almond-zh.jpg" width="1440" height="900" loading="lazy" alt="早期色轮原型从青色系找到梵高的杏花"><figcaption>从六张浮动色签到连续色轮，观众可以直接找出《杏花》里的青绿。</figcaption></figure>
+  </div>
+ </section>
+ <section class="chapter" id="sources">
+  <div class="lead"><div><p class="folio"><span><b>03</b>研究与洞察</span><small lang="en">Research & Insights</small></p><h2>从找到作品，到看出门道</h2></div><p>试用时，一换局部就要找箭头，到了会客厅又找不到看过的作品。我把这些中断放回看展的过程里，再对照三个公开产品，看看哪一步可以少让观众费心。</p></div>
+  <table class="bench">
+   <thead><tr><th>观众的任务</th><th>同类产品的做法</th><th>我在画外的选择</th></tr></thead>
+   <tbody><tr>
+    <th scope="row">想得起颜色，叫不出画名</th><td><a href="https://blog.google/company-news/outreach-and-initiatives/arts-culture/explore-art-and-culture-through-new-lens/" class="citation" target="_blank" rel="noopener noreferrer">Google Arts &amp; Culture ↗</a>Color Palette 能用一张照片的配色寻找馆藏中的作品。</td>
+    <td><b>画外的选择</b>如果手边连照片都没有呢？我让人从色轮上的一抹青绿开始，选中作品后再标出相似颜色的位置。</td>
+   </tr><tr>
+    <th scope="row">听到了解说，找不到位置</th><td><a href="https://www.moma.org/audio/playlist/3/4289" class="citation" target="_blank" rel="noopener noreferrer">MoMA ↗</a>《星月夜》的口述影像先交代天空和村庄的关系，再把注意力引向笔触。</td>
+    <td><b>画外的选择</b>我把观看顺序交给镜头。讲到珍珠时，观众可以停在那一笔，自己决定何时继续。</td>
+   </tr><tr>
+    <th scope="row">想留住上次的疑问</th><td><a href="https://www.rijksmuseum.nl/en/collection/art-explorer/set" class="citation" target="_blank" rel="noopener noreferrer">Rijksmuseum ↗</a>线上馆藏可以把喜欢的作品、局部或主题收进个人合集。</td>
+    <td><b>画外的选择</b>我把作品细节做成可递给同行者的线索。即使暂时不想收藏，也能再找到刚才没看懂的地方。</td>
+   </tr></tbody>
+  </table>
+  <div class="archive" id="archive">
+   <h3>研究索引</h3>
+   <p>我为 28 位艺术家各整理了 4 个鉴赏角度，每个角度配两段双语创作经验，共 224 段。资料表按完整网址去重后有 129 条来源。下方可按人物查阅，角色对白均为虚构演绎。</p>
+   <label>查看艺术家 <select id="artist-index"><option value="0">梵高</option><option value="1">莫奈</option><option value="2">卡萨特</option><option value="3">达·芬奇</option><option value="4">维米尔</option><option value="5">葛饰北斋</option><option value="6">草间弥生</option><option value="7">克里姆特</option><option value="8">弗里达</option><option value="9">蒙德里安</option><option value="10">蒙克</option><option value="11">马蒂斯</option><option value="12">罗丹</option><option value="13">克洛岱尔</option><option value="14">摩尔</option><option value="15">沈周</option><option value="16">石涛</option><option value="17">八大山人</option><option value="18">董其昌</option><option value="19">滨田庄司</option><option value="20">杜尚</option><option value="21">沃霍尔</option><option value="22">赫希</option><option value="23">曼·雷</option><option value="24">克利</option><option value="25">欧姬芙</option><option value="26">索特萨斯</option><option value="27">克鲁格</option></select></label>
+   <div class="record" data-record="0" >
+   <div>
+    <h4>四个观察角度</h4>
+    <p>劳作的分量、省去的深度、情绪与比例、重看同一题材</p>
+    <p class="caption">录音　/　中文 174 段，英文 174 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.vangoghmuseum.nl/en/art-and-stories/vincents-life-1853-1890/peasant-painter" target="_blank" rel="noopener noreferrer">Van Gogh Museum · Peasant Painter ↗</a></li><li><a class="citation" href="https://www.vangoghmuseum.nl/en/art-and-stories/stories/nature-and-the-artist" target="_blank" rel="noopener noreferrer">Van Gogh Museum · Nature and the Artist ↗</a></li><li><a class="citation" href="https://www.vangoghmuseum.nl/en/collection/s0047V1962" target="_blank" rel="noopener noreferrer">Van Gogh Museum · The Bedroom ↗</a></li><li><a class="citation" href="https://www.vangoghmuseum.nl/en/japanese-prints/collection/s0029V1962" target="_blank" rel="noopener noreferrer">Van Gogh Museum · The Sower ↗</a></li></ul></div>
+  </div><div class="record" data-record="1" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>固定与瞬变、上下两层、经营自然、余光与尺度</p>
+    <p class="caption">录音　/　中文 161 段，英文 161 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.metmuseum.org/es/essays/claude-monet-1840-1926" target="_blank" rel="noopener noreferrer">The Met · Claude Monet ↗</a></li><li><a class="citation" href="https://www.musee-orangerie.fr/en/whats-on/exhibitions/presentation/monet-painting-time" target="_blank" rel="noopener noreferrer">Musée de l’Orangerie · Monet, painting time ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/437127" target="_blank" rel="noopener noreferrer">The Met · Bridge over a Pond of Water Lilies ↗</a></li><li><a class="citation" href="https://publications.artic.edu/node/135598" target="_blank" rel="noopener noreferrer">Art Institute of Chicago · Stacks of Wheat ↗</a></li></ul></div>
+  </div><div class="record" data-record="2" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>谁在看谁、俯视与照料、专注的瞬间、留与印</p>
+    <p class="caption">录音　/　中文 161 段，英文 161 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://collections.mfa.org/objects/31365/in-the-loge" target="_blank" rel="noopener noreferrer">MFA Boston · In the Loge ↗</a></li><li><a class="citation" href="https://www.nga.gov/stories/articles/mary-cassatt-daring-printmaker" target="_blank" rel="noopener noreferrer">National Gallery of Art · Mary Cassatt, the Daring Printmaker ↗</a></li><li><a class="citation" href="https://www.nga.gov/artworks/5938-letter" target="_blank" rel="noopener noreferrer">National Gallery of Art · The Letter ↗</a></li><li><a class="citation" href="https://archive.artic.edu/homer_exhb/assets/Rsrc_001087.pdf#page=40" target="_blank" rel="noopener noreferrer">Art Institute of Chicago · The Child’s Bath ↗</a></li></ul></div>
+  </div><div class="record" data-record="3" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>动作接力、空气的厚度、截面推想、运动遇阻</p>
+    <p class="caption">录音　/　中文 161 段，英文 161 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.metmuseum.org/essays/leonardo-da-vinci-1452-1519" target="_blank" rel="noopener noreferrer">The Met · Leonardo da Vinci ↗</a></li><li><a class="citation" href="https://www.nationalgallery.org.uk/exhibitions/past/leonardo-experience-a-masterpiece/leonardo-and-the-virgin-of-the-rocks" target="_blank" rel="noopener noreferrer">National Gallery, London · Leonardo and the Virgin of the Rocks ↗</a></li><li><a class="citation" href="https://www.rct.uk/collection/exhibitions/ten-drawings-by-leonardo-da-vinci/manchester-city-art-gallery-manchester/recto-the-cranium-sectioned-verso-the-skull-sectioned" target="_blank" rel="noopener noreferrer">Royal Collection Trust · The cranium sectioned ↗</a></li><li><a class="citation" href="https://www.rct.uk/collection/912662/studies-of-water" target="_blank" rel="noopener noreferrer">Royal Collection Trust · Studies of water ↗</a></li></ul></div>
+  </div><div class="record" data-record="4" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>补出的轮廓、静中计时、悬而未决、微调位置</p>
+    <p class="caption">录音　/　中文 146 段，英文 146 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.nga.gov/stories/articles/who-vermeer" target="_blank" rel="noopener noreferrer">National Gallery of Art · Who Is Vermeer? ↗</a></li><li><a class="citation" href="https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl" target="_blank" rel="noopener noreferrer">Mauritshuis · Girl in the Spotlight ↗</a></li><li><a class="citation" href="https://www.rijksmuseum.nl/nl/story/milkmaid-high-resolution" target="_blank" rel="noopener noreferrer">Rijksmuseum · The Milkmaid ↗</a></li><li><a class="citation" href="https://www.nga.gov/research/publications/online-editions/dutch-paintings-seventeenth-century-woman-holding-balance-c" target="_blank" rel="noopener noreferrer">National Gallery of Art · Woman Holding a Balance ↗</a></li></ul></div>
+  </div><div class="record" data-record="5" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>尺度倒置、顺势取幅、动作前后、分工叠成</p>
+    <p class="caption">录音　/　中文 146 段，英文 146 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.suntory.com/sma/exhibition/2022_2/display.html" target="_blank" rel="noopener noreferrer">三得利美术馆 · Hokusai from the British Museum ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/45434" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · Under the wave off Kanagawa ↗</a></li><li><a class="citation" href="https://www.ngv.vic.gov.au/exhibition/hokusai/" target="_blank" rel="noopener noreferrer">维多利亚州国立美术馆 · Hokusai ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/essays/hokusai-great-wave" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · Hokusai’s Great Wave，Anatomy of an Icon ↗</a></li></ul></div>
+  </div><div class="record" data-record="6" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>身体的迟疑、读与看、方向感、拥有的边界</p>
+    <p class="caption">录音　/　中文 72 段，英文 72 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://yayoi-kusama.jp/en/biography/" target="_blank" rel="noopener noreferrer">草间弥生官方网站 · Biography ↗</a></li><li><a class="citation" href="https://www.mplus.org.hk/en/magazine/repetition-and-the-artwork-of-yayoi-kusama/" target="_blank" rel="noopener noreferrer">M+ · Repetition and Replication in Yayoi Kusama’s Artwork ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/163826" target="_blank" rel="noopener noreferrer">纽约现代艺术博物馆 · Accumulation No. 1 ↗</a></li><li><a class="citation" href="https://www.modernamuseet.se/en/stockholm/exhibitions/yayoi-kusama/about-the-artworks/" target="_blank" rel="noopener noreferrer">瑞典现代美术馆 · Yayoi Kusama，About the artworks ↗</a></li></ul></div>
+  </div><div class="record" data-record="7" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>裁取一角、相连的表面、移步展开、植物的姿态</p>
+    <p class="caption">录音　/　中文 66 段，英文 66 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.belvedere.at/en/stories/who-was-gustav-klimt" target="_blank" rel="noopener noreferrer">Belvedere · Who Was Gustav Klimt? ↗</a></li><li><a class="citation" href="https://www.klimt-database.com/en/the-biography/" target="_blank" rel="noopener noreferrer">Klimt Foundation · Letter to Maria Zimmermann, 1902 ↗</a></li><li><a class="citation" href="https://www.klimt-database.com/en/klimts-artworks/1898-1900/cradle-of-modernism/" target="_blank" rel="noopener noreferrer">Klimt Foundation · Cradle of Modernism ↗</a></li><li><a class="citation" href="https://www.belvedere.at/en/stories/why-did-gustav-klimt-use-gold" target="_blank" rel="noopener noreferrer">Belvedere · Why Did Gustav Klimt Use Gold? ↗</a></li><li><a class="citation" href="https://secession.at/en/beethovenfrieze" target="_blank" rel="noopener noreferrer">Secession · Beethoven Frieze ↗</a></li><li><a class="citation" href="https://www.klimt-database.com/en/klimts-artworks/1907-1909/gustav-klimt-at-his-zenith/" target="_blank" rel="noopener noreferrer">Klimt Foundation · Gustav Klimt at His Zenith ↗</a></li></ul></div>
+  </div><div class="record" data-record="8" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>衣着与角色、动作的余迹、亲缘的路线、几种时间</p>
+    <p class="caption">录音　/　中文 66 段，英文 66 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.moma.org/artists/2963-frida-kahlo" target="_blank" rel="noopener noreferrer">MoMA · Frida Kahlo ↗</a></li><li><a class="citation" href="https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/frida-kahlo-self-portrait-with-cropped-hair-1940/" target="_blank" rel="noopener noreferrer">MoMA · Self-Portrait with Cropped Hair ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/78784" target="_blank" rel="noopener noreferrer">MoMA · My Grandparents, My Parents, and I ↗</a></li><li><a class="citation" href="https://artsandculture.google.com/asset/letter-from-frida-kahlo-to-alejandro-g%C3%B3mez-arias-july-15-1927/lwERLOnlNepPaA" target="_blank" rel="noopener noreferrer">Carta a Alejandro Gómez Arias · 15 July 1927 ↗</a></li><li><a class="citation" href="https://www.museofridakahlo.org.mx/museo/" target="_blank" rel="noopener noreferrer">Museo Frida Kahlo · Casa Azul ↗</a></li></ul></div>
+  </div><div class="record" data-record="9" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>提取方向、越过边界、切分节奏、移动与试错</p>
+    <p class="caption">录音　/　中文 66 段，英文 66 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.moma.org/artists/4057-piet-mondrian" target="_blank" rel="noopener noreferrer">MoMA · Piet Mondrian ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/33419" target="_blank" rel="noopener noreferrer">MoMA · Pier and Ocean 5 (Sea and Starry Sky) ↗</a></li><li><a class="citation" href="https://www.guggenheim.org/artwork/3052" target="_blank" rel="noopener noreferrer">Guggenheim · Composition No. 1, Lozenge with Four Lines ↗</a></li><li><a class="citation" href="https://www.moma.org/calendar/exhibitions/5916" target="_blank" rel="noopener noreferrer">MoMA · Mondrian Boogie Woogie ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/78682" target="_blank" rel="noopener noreferrer">MoMA · Broadway Boogie Woogie ↗</a></li><li><a class="citation" href="https://www.kunstmuseum.nl/en/collection/victory-boogie-woogie" target="_blank" rel="noopener noreferrer">Kunstmuseum Den Haag · Victory Boogie Woogie ↗</a></li></ul></div>
+  </div><div class="record" data-record="10" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>重现与删减、步调错开、名字的暗示、向外辐射</p>
+    <p class="caption">录音　/　中文 66 段，英文 66 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.munch.no/en/edvard-munch/edvard-munch-timeline/" target="_blank" rel="noopener noreferrer">MUNCH · Edvard Munch Timeline ↗</a></li><li><a class="citation" href="https://www.munch.no/en/our-collection/the-sick-child/" target="_blank" rel="noopener noreferrer">MUNCH · The Sick Child ↗</a></li><li><a class="citation" href="https://www.munch.no/en/The-Scream/video-munchs-text-about-the-scream/" target="_blank" rel="noopener noreferrer">MUNCH · Munch’s Text About The Scream ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/75912" target="_blank" rel="noopener noreferrer">MoMA · The Sick Child I ↗</a></li><li><a class="citation" href="https://www.munch.no/en/our-collection/vampire-in-disgrace/" target="_blank" rel="noopener noreferrer">MUNCH · Vampire in Disgrace ↗</a></li><li><a class="citation" href="https://www.munch.no/en/our-collection/between-us-and-the-sun/" target="_blank" rel="noopener noreferrer">MUNCH · Between Us and the Sun ↗</a></li></ul></div>
+  </div><div class="record" data-record="11" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>一边两形、试摆间距、反复塑形、动作与边界</p>
+    <p class="caption">录音　/　中文 66 段，英文 66 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.moma.org/interactives/exhibitions/2014/matisse/about-matisse.html" target="_blank" rel="noopener noreferrer">MoMA · About Matisse ↗</a></li><li><a class="citation" href="https://www.moma.org/interactives/exhibitions/2014/matisse/the-cut-outs.html" target="_blank" rel="noopener noreferrer">MoMA · The Cut-Outs ↗</a></li><li><a class="citation" href="https://www.moma.org/explore/inside_out/2014/11/11/matisse-the-same-thing-different-means/" target="_blank" rel="noopener noreferrer">MoMA · The Same Thing, Different Means ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/80762/" target="_blank" rel="noopener noreferrer">MoMA · The Back (I) ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/492859" target="_blank" rel="noopener noreferrer">The Met · Dance, after the Barnes mural ↗</a></li></ul></div>
+  </div><div class="record" data-record="12" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>截取动作、围出的空气、重用与转向、尺度与位置</p>
+    <p class="caption">录音　/　中文 67 段，英文 67 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.musee-rodin.fr/en/resources/rodin-life/1840-2015" target="_blank" rel="noopener noreferrer">Musée Rodin · Auguste Rodin, 1840–2015 ↗</a></li><li><a class="citation" href="https://www.musee-rodin.fr/en/resources/creative-process/human-body-rodins-sculpture-nature-and-ideal-movement-and-expression" target="_blank" rel="noopener noreferrer">Musée Rodin · The Human Body in Rodin’s Sculpture / Paul Gsell ↗</a></li><li><a class="citation" href="https://www.musee-rodin.fr/en/musee/collections/oeuvres/cathedral" target="_blank" rel="noopener noreferrer">Musée Rodin · The Cathedral ↗</a></li><li><a class="citation" href="https://www.musee-rodin.fr/en/resources/creative-process/multiples-fragments-assemblages" target="_blank" rel="noopener noreferrer">Musée Rodin · Multiples, Fragments, Assemblages ↗</a></li><li><a class="citation" href="https://www.musee-rodin.fr/en/musee/collections/oeuvres/thinker" target="_blank" rel="noopener noreferrer">Musée Rodin · The Thinker ↗</a></li></ul></div>
+  </div><div class="record" data-record="13" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>倾斜与牵引、将触未触、旁观者的位置、材料与预感</p>
+    <p class="caption">录音　/　中文 67 段，英文 67 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.museecamilleclaudel.fr/en/node/1152" target="_blank" rel="noopener noreferrer">Musée Camille Claudel · Camille Claudel ↗</a></li><li><a class="citation" href="https://museecamilleclaudel.fr/en/collections/camille-claudel-biography/1893-1908-period-solitary-creation" target="_blank" rel="noopener noreferrer">Musée Camille Claudel · 1893–1908 / Letter to Paul Claudel ↗</a></li><li><a class="citation" href="https://www.musee-rodin.fr/en/musee/collections/oeuvres/waltz-or-waltzers" target="_blank" rel="noopener noreferrer">Musée Rodin · The Waltz ↗</a></li><li><a class="citation" href="https://www.musee-rodin.fr/en/musee/collections/oeuvres/age-maturity-or-destiny-or-path-life-or-fatality" target="_blank" rel="noopener noreferrer">Musée Rodin · The Age of Maturity ↗</a></li><li><a class="citation" href="https://www.musee-rodin.fr/en/musee/collections/oeuvres/gossips-or-women-chatting" target="_blank" rel="noopener noreferrer">Musée Rodin · The Gossips ↗</a></li><li><a class="citation" href="https://www.musee-rodin.fr/en/musee/collections/oeuvres/wave-or-bathers" target="_blank" rel="noopener noreferrer">Musée Rodin · The Wave ↗</a></li></ul></div>
+  </div><div class="record" data-record="14" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>从骨到山、容纳与遮护、相互支撑、作品与场地</p>
+    <p class="caption">录音　/　中文 67 段，英文 67 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://henry-moore.org/discover-and-research/discover-henry-moore/henry-moores-story/moores-early-life-schoolboy-soldier-student/" target="_blank" rel="noopener noreferrer">Henry Moore Foundation · Schoolboy, Soldier, Student ↗</a></li><li><a class="citation" href="https://henry-moore.org/seasons/inspiration-sculpture-and-our-natural-world/" target="_blank" rel="noopener noreferrer">Henry Moore Foundation · Inspiration, Sculpture and Our Natural World ↗</a></li><li><a class="citation" href="https://henry-moore.org/discover-and-research/discover-henry-moore/henry-moores-story/an-internationally-celebrated-sculptor/" target="_blank" rel="noopener noreferrer">Henry Moore Foundation · An Internationally Celebrated Sculptor ↗</a></li><li><a class="citation" href="https://henry-moore.org/discover-and-research/discover-henry-moore/henry-moores-story/the-war-years/" target="_blank" rel="noopener noreferrer">Henry Moore Foundation · The War Years ↗</a></li><li><a class="citation" href="https://henry-moore.org/audio-descriptions/henry-moore-family-group-1945/" target="_blank" rel="noopener noreferrer">Henry Moore Foundation · Family Group, 1945 ↗</a></li><li><a class="citation" href="https://henry-moore.org/discover-and-research/discover-henry-moore/henry-moores-story/" target="_blank" rel="noopener noreferrer">Henry Moore Foundation · Henry Moore’s Story ↗</a></li></ul></div>
+  </div><div class="record" data-record="15" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>赠答、省去一物、沿途换步、隔与近</p>
+    <p class="caption">录音　/　中文 67 段，英文 67 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://digitalarchive.npm.gov.tw/Collection/Detail/3593?dep=P" target="_blank" rel="noopener noreferrer">国立故宫博物院 · 明沈周画庐山高轴及题诗 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/45682" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · Silent fisherman in an autumn wood ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/45683" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · Autumn colors among streams and mountains ↗</a></li></ul></div>
+  </div><div class="record" data-record="16" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>一画贯通、可游可居、异形同韵、涩与利</p>
+    <p class="caption">录音　/　中文 67 段，英文 67 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.dpm.org.cn/lemmas/240879.html" target="_blank" rel="noopener noreferrer">故宫博物院 · 石涛 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/49175" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · 山水图扇页及题记 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/49179" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · 寻僊山水图册 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/49173" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · 归棹册 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/49171" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · 山水人物图册页 ↗</a></li></ul></div>
+  </div><div class="record" data-record="17" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>空处生境、虚实掂量、姿势的歧义、减到骨架</p>
+    <p class="caption">录音　/　中文 67 段，英文 67 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.dpm.org.cn/collection/handwriting/228311.html" target="_blank" rel="noopener noreferrer">故宫博物院 · 朱耷行草书手札册 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/41491" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · Fish and rocks ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/49143" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · Birds in a lotus pond ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/49145" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · 山水图册 ↗</a></li></ul></div>
+  </div><div class="record" data-record="18" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>拆法重组、接缝换景、材料定调、同中辨异</p>
+    <p class="caption">录音　/　中文 67 段，英文 67 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.dpm.org.cn/lemmas/240247.html" target="_blank" rel="noopener noreferrer">故宫博物院 · 董其昌 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/41479" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · Invitation to reclusion at Jingxi ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/48953" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · 仿倪瓒山水图 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/41480" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · 山水诗画册 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/48950" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · 山水图册 ↗</a></li></ul></div>
+  </div><div class="record" data-record="19" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>手势的熟度、顺势与偶然、随形而变、隐去署名</p>
+    <p class="caption">录音　/　中文 67 段，英文 67 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://artplatform.go.jp/artists/A1782" target="_blank" rel="noopener noreferrer">日本国立艺术研究中心 · Dictionary of Artists in Japan，滨田庄司及《无尽藏》 ↗</a></li><li><a class="citation" href="https://www.mashiko-museum.jp/en/exhibitions/ex200628/index.html" target="_blank" rel="noopener noreferrer">益子陶艺美术馆 · Hamada and Leach, in Two Ways ↗</a></li><li><a class="citation" href="https://mingeikan.or.jp/collection_series/hamada_shoji/?lang=en" target="_blank" rel="noopener noreferrer">日本民艺馆 · Shoji Hamada 藏品 ↗</a></li><li><a class="citation" href="https://mingeikan.or.jp/wp-content/uploads/2021/05/english_201406.pdf" target="_blank" rel="noopener noreferrer">日本民艺馆 · Shoji Hamada 展览资料 ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/44274" target="_blank" rel="noopener noreferrer">大都会艺术博物馆 · Bottle with sugarcane ↗</a></li></ul></div>
+  </div><div class="record" data-record="20" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>动作分解、用途与消遣、偶然与尺度、题名的时间</p>
+    <p class="caption">录音　/　中文 96 段，英文 96 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.moma.org/explore/inside_out/2016/01/15/marcel-duchamps-readymades-celebrating-the-centennial/" target="_blank" rel="noopener noreferrer">MoMA · Marcel Duchamp’s Readymades，附 1916 年致苏珊娜的信 ↗</a></li><li><a class="citation" href="https://www.philamuseum.org/objects/51449" target="_blank" rel="noopener noreferrer">Philadelphia Museum of Art · Nude Descending a Staircase (No. 2) ↗</a></li><li><a class="citation" href="https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/marcel-duchamp-3-standard-stoppages-1913-14/" target="_blank" rel="noopener noreferrer">MoMA · 3 Standard Stoppages ↗</a></li></ul></div>
+  </div><div class="record" data-record="21" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>转印的缺口、货架上的差异、谁值得上头条、凝视的时长</p>
+    <p class="caption">录音　/　中文 70 段，英文 70 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.warhol.org/andy-warhols-life/" target="_blank" rel="noopener noreferrer">The Andy Warhol Museum · Biography ↗</a></li><li><a class="citation" href="https://www.warhol.org/lessons/andy-warhols-blotted-line/" target="_blank" rel="noopener noreferrer">The Andy Warhol Museum · Andy Warhol’s Blotted Line ↗</a></li><li><a class="citation" href="https://www.moma.org/audio/playlist/3/4286" target="_blank" rel="noopener noreferrer">MoMA · Campbell’s Soup Cans，语音导览 ↗</a></li><li><a class="citation" href="https://www.warhol.org/lessons/screen-tests/" target="_blank" rel="noopener noreferrer">The Andy Warhol Museum · Screen Tests ↗</a></li></ul></div>
+  </div><div class="record" data-record="22" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>身份错位、谁能说话、意外邻居、暂缓命名</p>
+    <p class="caption">录音　/　中文 70 段，英文 70 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://nmwa.org/art/artists/hannah-hoch/" target="_blank" rel="noopener noreferrer">National Museum of Women in the Arts · Hannah Höch ↗</a></li><li><a class="citation" href="https://www.moma.org/audio/playlist/296/386" target="_blank" rel="noopener noreferrer">MoMA · Jodi Hauptman on Indian Dancer ↗</a></li><li><a class="citation" href="https://berlinischegalerie.de/en/collection/specialised-fields/prints-and-drawings/hannah-hoech/" target="_blank" rel="noopener noreferrer">Berlinische Galerie · Dada Review ↗</a></li><li><a class="citation" href="https://www.moma.org/documents/moma_catalogue_241_300015683.pdf#page=3" target="_blank" rel="noopener noreferrer">MoMA · The Photomontages of Hannah Höch (1997) ↗</a></li><li><a class="citation" href="https://www.moma.org/magazine/articles/1430" target="_blank" rel="noopener noreferrer">MoMA · Hannah Höch’s Fortuitous Beauty ↗</a></li></ul></div>
+  </div><div class="record" data-record="23" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>接触印迹、用处逆转、替身与时间、停与动</p>
+    <p class="caption">录音　/　中文 70 段，英文 70 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.moma.org/collection/works/46483" target="_blank" rel="noopener noreferrer">MoMA · Rayograph (1923) ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/81212" target="_blank" rel="noopener noreferrer">MoMA · Gift (replica of the 1921 original) ↗</a></li><li><a class="citation" href="https://www.moma.org/momaorg/shared/flattened_pages/moma_learning/man-ray-indestructible-object-1964-replica-of-1923-original/" target="_blank" rel="noopener noreferrer">MoMA · Indestructible Object ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/309346.3" target="_blank" rel="noopener noreferrer">MoMA · Le Retour à la raison (1923) ↗</a></li></ul></div>
+  </div><div class="record" data-record="24" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>一形两读、认出与拆开、听出两声部、减到哪一步</p>
+    <p class="caption">录音　/　中文 70 段，英文 70 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.moma.org/collection/works/37347" target="_blank" rel="noopener noreferrer">MoMA · Twittering Machine (1922) ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/483158" target="_blank" rel="noopener noreferrer">The Met · Hammamet with Its Mosque (1914) ↗</a></li><li><a class="citation" href="https://guide.zpk.org/en/fokus-Klee-musikalisch" target="_blank" rel="noopener noreferrer">Zentrum Paul Klee · Klee the Musical ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/fr/essays/paul-klee-1879-1940" target="_blank" rel="noopener noreferrer">The Met · Paul Klee (1879–1940) ↗</a></li><li><a class="citation" href="https://www.zpk.org/en/paul-klee-biography" target="_blank" rel="noopener noreferrer">Zentrum Paul Klee · Biography ↗</a></li></ul></div>
+  </div><div class="record" data-record="25" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>手势和质地、近物与远山、层层取景、陌生的视角</p>
+    <p class="caption">录音　/　中文 70 段，英文 70 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.okeeffemuseum.org/timeline/" target="_blank" rel="noopener noreferrer">Georgia O’Keeffe Museum · Timeline ↗</a></li><li><a class="citation" href="https://www.okeeffemuseum.org/view-finding-in-nature/" target="_blank" rel="noopener noreferrer">Georgia O’Keeffe Museum · View Finding in Nature ↗</a></li><li><a class="citation" href="https://www.moma.org/audio/playlist/329/4349" target="_blank" rel="noopener noreferrer">MoMA · No. 8 – Special / Blue I ↗</a></li><li><a class="citation" href="https://www.okeeffemuseum.org/exhibitions/georgia-okeeffe-ghost-ranch-views/" target="_blank" rel="noopener noreferrer">Georgia O’Keeffe Museum · Ghost Ranch Views ↗</a></li><li><a class="citation" href="https://www.moma.org/audio/playlist/329/4358" target="_blank" rel="noopener noreferrer">MoMA · Drawing I, 1959 ↗</a></li><li><a class="citation" href="https://access-ok.okeeffemuseum.org/object/10193/" target="_blank" rel="noopener noreferrer">Georgia O’Keeffe Museum · Untitled (Patio Door) ↗</a></li></ul></div>
+  </div><div class="record" data-record="26" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>少一道规矩、尺度与仪式、动线与共用、旧形新接法</p>
+    <p class="caption">录音　/　中文 70 段，英文 70 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://designmuseum.org/designers/ettore-sottsass" target="_blank" rel="noopener noreferrer">Design Museum, London · Ettore Sottsass ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/exhibitions/listings/2017/ettore-sottsass/exhibition-galleries" target="_blank" rel="noopener noreferrer">The Met · Ettore Sottsass, Design Radical, exhibition galleries ↗</a></li><li><a class="citation" href="https://www.metmuseum.org/art/collection/search/739409" target="_blank" rel="noopener noreferrer">The Met · Valentine Portable Typewriter ↗</a></li></ul></div>
+  </div><div class="record" data-record="27" hidden>
+   <div>
+    <h4>四个观察角度</h4>
+    <p>谁在说我、名作的权威、身体与地址、谁得到许可</p>
+    <p class="caption">录音　/　中文 70 段，英文 70 段</p>
+   </div>
+   <div><h4>研究来源</h4><ul><li><a class="citation" href="https://www.moma.org/collection/works/64897" target="_blank" rel="noopener noreferrer">MoMA · I shop therefore I am (1990) ↗</a></li><li><a class="citation" href="https://www.moma.org/collection/works/79334" target="_blank" rel="noopener noreferrer">MoMA · Untitled (You Invest in the Divinity of the Masterpiece) ↗</a></li><li><a class="citation" href="https://www.moma.org/calendar/exhibitions/5394" target="_blank" rel="noopener noreferrer">MoMA · Thinking of You. I Mean Me. I Mean You ↗</a></li><li><a class="citation" href="https://magazine.art21.org/2018/01/26/resisting-reductivism-breaking-the-bubble-an-interview-with-barbara-kruger/" target="_blank" rel="noopener noreferrer">Art21 · Ian Forster interviews Barbara Kruger (2018) ↗</a></li></ul></div>
+  </div>
+  </div>
+ </section>
+ <section id="strategy" class="chapter value">
+  <div class="lead"><div><p class="folio"><span><b>04</b>产品策略</span><small lang="en">Product Strategy</small></p><h2>为什么先让艺术家开口？</h2></div><p>第一次看展的人可能连画名都叫不出来。我优先做了可以直接听的双人导赏，让两种看法引出第一个问题。想深挖时再追问，愿意留下自己的判断时，才需要收藏和布展。</p></div>
+  <div id="contribution" class="tradeoff">
+   <h3>哪一句值得实时生成？</h3>
+   <p>每个人听到的第一段导赏可以复用，追问却因人而异。我想把生成预算花在观众愿意多停留、再问一句的地方。</p>
+  </div>
+  <p class="ledger-note">商业价值　/　已实现的设计与待验证的指标</p>
+  <div class="ledger">
+   <article><h4>先把固定导赏做好</h4><p>我为 28 位角色预先制作了 4,946 段配音，中英文各半。以珍珠为例，同一段开场可以复用，不必每次进场都重新请求模型。</p>
+    <p class="measure">成本指标　/　每次完成导赏的实时生成成本</p></article>
+   <article><h4>把生成留给个人问题</h4><p>追问和自带作品需要新的回答。我把上传确认放在点评之前，原图先留在本机，访客决定是否发送缩小的图像和细节。</p>
+    <p class="measure">参与指标　/　首段导赏后主动追问的访客占比</p></article>
+   <article><h4>给下一次观看留条路</h4><p>看过的作品能带回会客厅，选为展品的作品可以接着布展。上次没聊完的细节和没布完的展，都给了观众再来一次的理由。</p>
+    <p class="measure">回访指标　/　七天内回来继续布展的访客占比</p></article>
+  </div>
+ </section>
+ <section class="chapter" id="architecture">
+  <div class="lead"><div><p class="folio"><span><b>05</b>信息架构</span><small lang="en">Information Architecture</small></p><h2>同一座馆，四种走法</h2></div><p>我把序厅分成艺术家、结伴看展、围桌漫谈和漫游手记四个去处。搜索和上传放在全局导航里，让有明确目标的观众随时换一条路。</p></div>
+  <div class="route-map" data-switch>
+   <div class="tabs" role="group" aria-label="按来意查看路径"><button type="button" data-index="0" aria-pressed="true">只记得颜色</button><button type="button" data-index="1" aria-pressed="false">想有人带看</button><button type="button" data-index="2" aria-pressed="false">带自己的作品</button><button type="button" data-index="3" aria-pressed="false">继续上一次</button></div>
+   <div data-panel >
+    <ol><li>色轮</li><li>青色系</li><li>《杏花》</li><li>近看取色点</li></ol><p>颜色可以代替画名。每个取色点都保留原来的位置，找到作品后，能直接放大记忆里的那一抹颜色。</p>
+   </div><div data-panel hidden>
+    <ol><li>选择同行者</li><li>结伴看展</li><li>作品近看</li><li>引用一句追问</li></ol><p>观众换一件作品时，同行者会留下来。想追问时可以引用刚听到的一句，不必重新输入作品名称和上下文。</p>
+   </div><div data-panel hidden>
+    <ol><li>上传入口</li><li>本地预览</li><li>确认发送</li><li>听取点评</li></ol><p>带着自己的作品来，就可以跳过选展厅。每次换图都先预览，访客决定是否把这张图交给 AI。</p>
+   </div><div data-panel hidden>
+    <ol><li>围桌漫谈</li><li>我的线索</li><li>递给同行者</li><li>继续讨论</li></ol><p>看过详情或收藏过的作品都能回到桌上。只有明确选为展品的作品才进入展墙，让「我想聊」和「我想展」保留各自的含义。</p>
+   </div>
+  </div>
+ </section>
+ <section class="chapter art" id="visual">
+  <div class="lead"><div><p class="folio"><span><b>06</b>视觉方向</span><small lang="en">Art Direction</small></p><h2>为什么把棋盘格织进古典油画？</h2></div><p>馆藏从欧洲古典绘画延伸到现代主义和后现代主义。只用一幅油画开场，很容易让人以为这里只有古典画。我把几何色块和印刷拼贴放进古典风景，让观众在读目录前就看见这段跨度。</p></div>
+  <div class="study" data-switch data-active="0">
+   <figure class="layer-plate">
+  <div class="art-board" role="img" aria-label="指尖和画笔指向中央的标题，逐层叠上圆盘、网点与棋盘格。">
+   <img class="valley" loading="lazy" src="assets/apartment-cases/mv-moments/valley.webp" alt="">
+   <div class="cut-figure left"><svg class="cut-sheet" aria-hidden="true" viewBox="0 0 1402 1122">
+    <defs><pattern id="mv-cyan" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle r="8" cx="11" cy="11" fill="#79e1de"/></pattern></defs>
+    <g class="dots"><circle cx="803" cy="199" r="205" fill="url(#mv-cyan)"/>
+      <path d="M297 572L830 257 811 311 277 691Z" fill="#ff502d"/></g>
+    <g class="cut-ink"><path d="M80.00,263.00L90.54,253.84L101.09,244.76L111.63,235.85L122.18,227.18L113.35,413.09L102.51,423.47L91.68,434.15L80.84,445.02L70.00,456.00ZM122.18,227.18L132.72,218.84L143.26,210.91L153.81,203.45L164.35,196.54L156.71,376.38L145.87,384.67L135.03,393.60L124.19,403.11L113.35,413.09ZM164.35,196.54L174.90,190.23L185.44,184.58L195.99,179.66L206.53,175.49L200.06,351.17L189.22,356.16L178.38,362.07L167.54,368.83L156.71,376.38ZM206.53,175.49L217.07,172.12L227.62,169.58L238.16,167.90L248.71,167.08L243.41,341.10L232.57,342.08L221.74,344.10L210.90,347.14L200.06,351.17ZM248.71,167.08L259.25,167.14L269.79,168.07L280.34,169.88L290.88,172.53L286.76,347.62L275.93,344.44L265.09,342.29L254.25,341.17L243.41,341.10ZM290.88,172.53L301.43,176.00L311.97,180.27L322.51,185.30L333.06,191.04L330.12,369.79L319.28,362.92L308.44,356.90L297.60,351.79L286.76,347.62ZM333.06,191.04L343.60,197.43L354.15,204.42L364.69,211.95L375.24,219.94L373.47,404.42L362.63,394.84L351.79,385.83L340.96,377.45L330.12,369.79ZM375.24,219.94L385.78,228.33L396.32,237.03L406.87,245.97L417.41,255.06L416.82,446.49L405.99,435.60L395.15,424.89L384.31,414.46L373.47,404.42ZM417.41,255.06L427.96,264.23L438.50,273.39L449.04,282.45L459.59,291.33L460.18,489.94L449.34,479.30L438.50,468.44L427.66,457.47L416.82,446.49ZM459.59,291.33L470.13,299.96L480.68,308.24L491.22,316.12L501.76,323.51L503.53,528.48L492.69,519.63L481.85,510.20L471.01,500.27L460.18,489.94ZM501.76,323.51L512.31,330.35L522.85,336.57L533.40,342.12L543.94,346.95L546.88,556.56L536.04,550.78L525.21,544.13L514.37,536.67L503.53,528.48ZM543.94,346.95L554.49,351.01L565.03,354.27L575.57,356.69L586.12,358.26L590.24,570.11L579.40,568.23L568.56,565.33L557.72,561.43L546.88,556.56ZM586.12,358.26L596.66,358.96L607.21,358.78L617.75,357.73L628.29,355.82L633.59,567.19L622.75,569.48L611.91,570.74L601.07,570.95L590.24,570.11ZM628.29,355.82L638.84,353.05L649.38,349.47L659.93,345.09L670.47,339.97L676.94,548.20L666.10,554.34L655.26,559.58L644.43,563.88L633.59,567.19ZM670.47,339.97L681.01,334.14L691.56,327.67L702.10,320.60L712.65,313.01L720.29,515.90L709.46,525.00L698.62,533.46L687.78,541.22L676.94,548.20ZM712.65,313.01L723.19,304.96L733.74,296.52L744.28,287.78L754.82,278.82L763.65,474.95L752.81,485.69L741.97,496.16L731.13,506.26L720.29,515.90ZM754.82,278.82L765.37,269.71L775.91,260.54L786.46,251.39L797.00,242.35L807.00,431.26L796.16,442.09L785.32,453.05L774.49,464.04L763.65,474.95Z" fill="#fff3d8" stroke="#fff3d8" stroke-width="1.6"/><path d="M80.00,263.00L90.54,253.84L101.09,244.76L111.63,235.85L122.18,227.18L119.97,273.66L109.35,282.75L98.74,292.11L88.12,301.63L77.50,311.25ZM75.00,359.50L85.69,349.43L96.38,339.45L107.07,329.66L117.76,320.14L115.56,366.62L104.79,376.57L94.03,386.80L83.26,397.23L72.50,407.75ZM119.97,273.66L130.59,264.91L141.21,256.58L151.82,248.76L162.44,241.50L160.53,286.46L149.84,294.06L139.15,302.26L128.46,310.98L117.76,320.14ZM115.56,366.62L126.32,357.04L137.09,347.93L147.85,339.36L158.62,331.42L156.71,376.38L145.87,384.67L135.03,393.60L124.19,403.11L113.35,413.09ZM164.35,196.54L174.90,190.23L185.44,184.58L195.99,179.66L206.53,175.49L204.91,219.41L194.29,223.78L183.68,228.96L173.06,234.88L162.44,241.50ZM160.53,286.46L171.22,279.53L181.91,273.33L192.60,267.91L203.29,263.33L201.68,307.25L190.91,312.04L180.15,317.70L169.38,324.18L158.62,331.42ZM204.91,219.41L215.53,215.88L226.15,213.21L236.76,211.44L247.38,210.59L246.06,254.09L235.37,254.99L224.68,256.84L213.99,259.63L203.29,263.33ZM201.68,307.25L212.44,303.38L223.21,300.47L233.97,298.53L244.74,297.59L243.41,341.10L232.57,342.08L221.74,344.10L210.90,347.14L200.06,351.17ZM248.71,167.08L259.25,167.14L269.79,168.07L280.34,169.88L290.88,172.53L289.85,216.30L279.24,213.52L268.62,211.63L258.00,210.65L247.38,210.59ZM246.06,254.09L256.75,254.15L267.44,255.18L278.13,257.16L288.82,260.07L287.79,303.85L277.03,300.80L266.26,298.73L255.50,297.66L244.74,297.59ZM289.85,216.30L300.47,219.95L311.09,224.43L321.71,229.71L332.32,235.73L331.59,280.42L320.90,274.11L310.21,268.59L299.51,263.89L288.82,260.07ZM287.79,303.85L298.56,307.84L309.32,312.75L320.09,318.52L330.85,325.11L330.12,369.79L319.28,362.92L308.44,356.90L297.60,351.79L286.76,347.62ZM333.06,191.04L343.60,197.43L354.15,204.42L364.69,211.95L375.24,219.94L374.79,266.06L364.18,257.67L353.56,249.77L342.94,242.44L332.32,235.73ZM331.59,280.42L342.28,287.44L352.97,295.13L363.66,303.40L374.35,312.18L373.91,358.30L363.15,349.12L352.38,340.48L341.62,332.45L330.85,325.11ZM374.79,266.06L385.41,274.86L396.03,283.99L406.65,293.38L417.26,302.92L417.12,350.78L406.43,340.78L395.74,330.96L385.04,321.40L374.35,312.18ZM373.91,358.30L384.68,367.93L395.44,377.92L406.21,388.19L416.97,398.64L416.82,446.49L405.99,435.60L395.15,424.89L384.31,414.46L373.47,404.42ZM417.41,255.06L427.96,264.23L438.50,273.39L449.04,282.45L459.59,291.33L459.74,340.98L449.12,331.66L438.50,322.15L427.88,312.54L417.26,302.92ZM417.12,350.78L427.81,360.85L438.50,370.91L449.19,380.87L459.88,390.64L460.03,440.29L449.26,430.08L438.50,419.68L427.74,409.16L416.97,398.64ZM459.74,340.98L470.35,350.04L480.97,358.73L491.59,367.00L502.21,374.75L502.65,426.00L491.96,417.88L481.26,409.22L470.57,400.11L459.88,390.64ZM460.03,440.29L470.79,450.19L481.56,459.71L492.32,468.75L503.09,477.24L503.53,528.48L492.69,519.63L481.85,510.20L471.01,500.27L460.18,489.94ZM501.76,323.51L512.31,330.35L522.85,336.57L533.40,342.12L543.94,346.95L544.68,399.35L534.06,394.28L523.44,388.46L512.82,381.93L502.21,374.75ZM502.65,426.00L513.34,433.51L524.03,440.35L534.72,446.45L545.41,451.75L546.15,504.16L535.38,498.61L524.62,492.24L513.85,485.09L503.09,477.24ZM544.68,399.35L555.29,403.61L565.91,407.03L576.53,409.58L587.15,411.22L588.18,464.19L577.49,462.46L566.79,459.80L556.10,456.22L545.41,451.75ZM546.15,504.16L556.91,508.82L567.68,512.56L578.44,515.35L589.21,517.15L590.24,570.11L579.40,568.23L568.56,565.33L557.72,561.43L546.88,556.56ZM586.12,358.26L596.66,358.96L607.21,358.78L617.75,357.73L628.29,355.82L629.62,408.66L619.00,410.67L608.38,411.77L597.76,411.96L587.15,411.22ZM588.18,464.19L598.87,464.96L609.56,464.76L620.25,463.61L630.94,461.50L632.26,514.35L621.50,516.55L610.74,517.75L599.97,517.96L589.21,517.15ZM629.62,408.66L640.24,405.76L650.85,402.00L661.47,397.41L672.09,392.03L673.71,444.09L663.01,449.72L652.32,454.53L641.63,458.47L630.94,461.50ZM632.26,514.35L643.03,511.17L653.79,507.05L664.56,502.03L675.32,496.14L676.94,548.20L666.10,554.34L655.26,559.58L644.43,563.88L633.59,567.19ZM670.47,339.97L681.01,334.14L691.56,327.67L702.10,320.60L712.65,313.01L714.56,363.73L703.94,371.70L693.32,379.12L682.71,385.91L672.09,392.03ZM673.71,444.09L684.40,437.68L695.09,430.56L705.78,422.80L716.47,414.45L718.38,465.18L707.62,473.90L696.85,482.01L686.09,489.45L675.32,496.14ZM714.56,363.73L725.18,355.28L735.79,346.43L746.41,337.26L757.03,327.85L759.24,376.88L748.54,386.74L737.85,396.34L727.16,405.61L716.47,414.45ZM718.38,465.18L729.15,455.93L739.91,446.25L750.68,436.21L761.44,425.92L763.65,474.95L752.81,485.69L741.97,496.16L731.13,506.26L720.29,515.90ZM754.82,278.82L765.37,269.71L775.91,260.54L786.46,251.39L797.00,242.35L799.50,289.58L788.88,299.07L778.26,308.67L767.65,318.29L757.03,327.85ZM759.24,376.88L769.93,366.87L780.62,356.80L791.31,346.74L802.00,336.80L804.50,384.03L793.74,394.42L782.97,404.92L772.21,415.46L761.44,425.92Z" fill="#161418"/></g></svg><img loading="lazy" src="assets/apartment-cases/mv-moments/laurel.webp" width="1402" height="1122" alt=""><svg class="cut-sheet" aria-hidden="true" viewBox="0 0 1402 1122">
+    <g class="check"><path d="M82.00,835.00L91.46,825.57L100.93,816.18L110.39,806.87L119.86,797.67L162.95,971.63L154.71,982.58L146.48,993.65L138.24,1004.80L130.00,1016.00ZM119.86,797.67L129.32,788.62L138.79,779.76L148.25,771.12L157.71,762.74L195.90,929.87L187.67,939.93L179.43,950.27L171.19,960.85L162.95,971.63ZM157.71,762.74L167.18,754.65L176.64,746.88L186.11,739.45L195.57,732.39L228.86,893.07L220.62,901.70L212.38,910.72L204.14,920.12L195.90,929.87ZM195.57,732.39L205.04,725.74L214.50,719.50L223.96,713.70L233.43,708.36L261.81,863.13L253.57,869.89L245.33,877.15L237.10,884.88L228.86,893.07ZM233.43,708.36L242.89,703.49L252.36,699.10L261.82,695.19L271.29,691.78L294.76,841.26L286.52,845.93L278.29,851.14L270.05,856.87L261.81,863.13ZM271.29,691.78L280.75,688.87L290.21,686.46L299.68,684.53L309.14,683.09L327.71,827.95L319.48,830.48L311.24,833.54L303.00,837.13L294.76,841.26ZM309.14,683.09L318.61,682.13L328.07,681.64L337.54,681.59L347.00,681.97L360.67,822.84L352.43,823.40L344.19,824.42L335.95,825.94L327.71,827.95ZM347.00,681.97L356.46,682.77L365.93,683.95L375.39,685.49L384.86,687.38L393.62,824.82L385.38,823.75L377.14,823.04L368.90,822.73L360.67,822.84ZM384.86,687.38L394.32,689.57L403.79,692.03L413.25,694.74L422.71,697.65L426.57,832.07L418.33,829.88L410.10,827.92L401.86,826.22L393.62,824.82ZM422.71,697.65L432.18,700.74L441.64,703.97L451.11,707.29L460.57,710.68L459.52,842.31L451.29,839.61L443.05,836.97L434.81,834.45L426.57,832.07ZM460.57,710.68L470.04,714.09L479.50,717.48L488.96,720.82L498.43,724.07L492.48,852.94L484.24,850.39L476.00,847.74L467.76,845.03L459.52,842.31ZM498.43,724.07L507.89,727.19L517.36,730.14L526.82,732.89L536.29,735.41L525.43,861.34L517.19,859.59L508.95,857.58L500.71,855.35L492.48,852.94ZM536.29,735.41L545.75,737.65L555.21,739.60L564.68,741.21L574.14,742.47L558.38,865.11L550.14,864.72L541.90,863.94L533.67,862.81L525.43,861.34ZM574.14,742.47L583.61,743.34L593.07,743.81L602.54,743.85L612.00,743.44L591.33,862.28L583.10,863.69L574.86,864.62L566.62,865.09L558.38,865.11ZM612.00,743.44L621.46,742.57L630.93,741.23L640.39,739.40L649.86,737.09L624.29,851.50L616.05,854.98L607.81,857.94L599.57,860.36L591.33,862.28ZM649.86,737.09L659.32,734.27L668.79,730.96L678.25,727.16L687.71,722.86L657.24,832.18L649.00,837.81L640.76,842.91L632.52,847.47L624.29,851.50ZM687.71,722.86L697.18,718.08L706.64,712.83L716.11,707.12L725.57,700.97L690.19,804.56L681.95,812.20L673.71,819.36L665.48,826.03L657.24,832.18ZM725.57,700.97L735.04,694.40L744.50,687.42L753.96,680.06L763.43,672.36L723.14,769.64L714.90,778.97L706.67,787.92L698.43,796.46L690.19,804.56ZM763.43,672.36L772.89,664.32L782.36,656.00L791.82,647.41L801.29,638.59L756.10,729.14L747.86,739.67L739.62,749.96L731.38,759.96L723.14,769.64ZM801.29,638.59L810.75,629.57L820.21,620.40L829.68,611.11L839.14,601.73L789.05,685.28L780.81,696.42L772.57,707.47L764.33,718.39L756.10,729.14ZM839.14,601.73L848.61,592.31L858.07,582.88L867.54,573.48L877.00,564.15L822.00,640.64L813.76,651.73L805.52,662.90L797.29,674.09L789.05,685.28Z" fill="#fff3d8" stroke="#fff3d8" stroke-width="1.6"/><path d="M82.00,835.00L91.46,825.57L100.93,816.18L110.39,806.87L119.86,797.67L130.63,841.16L121.47,850.80L112.32,860.55L103.16,870.38L94.00,880.25ZM106.00,925.50L114.85,915.19L123.70,904.92L132.55,894.72L141.40,884.65L152.18,928.14L143.63,938.65L135.09,949.28L126.54,960.00L118.00,970.75ZM130.63,841.16L139.79,831.68L148.95,822.39L158.10,813.33L167.26,804.53L176.81,846.31L167.96,855.53L159.11,865.02L150.26,874.74L141.40,884.65ZM152.18,928.14L160.72,917.79L169.27,907.64L177.81,897.73L186.36,888.09L195.90,929.87L187.67,939.93L179.43,950.27L171.19,960.85L162.95,971.63ZM157.71,762.74L167.18,754.65L176.64,746.88L186.11,739.45L195.57,732.39L203.89,772.56L194.74,780.01L185.58,787.84L176.42,796.02L167.26,804.53ZM176.81,846.31L185.66,837.39L194.51,828.80L203.36,820.57L212.21,812.73L220.54,852.90L211.99,861.13L203.45,869.76L194.90,878.76L186.36,888.09ZM203.89,772.56L213.05,765.52L222.21,758.91L231.37,752.75L240.52,747.05L247.62,785.74L238.77,791.80L229.92,798.33L221.07,805.31L212.21,812.73ZM220.54,852.90L229.08,845.10L237.63,837.74L246.17,830.84L254.71,824.43L261.81,863.13L253.57,869.89L245.33,877.15L237.10,884.88L228.86,893.07ZM233.43,708.36L242.89,703.49L252.36,699.10L261.82,695.19L271.29,691.78L277.15,729.15L268.00,732.88L258.84,737.11L249.68,741.83L240.52,747.05ZM247.62,785.74L256.47,780.18L265.32,775.12L274.17,770.56L283.02,766.52L288.89,803.89L280.35,808.25L271.80,813.13L263.26,818.52L254.71,824.43ZM277.15,729.15L286.31,725.94L295.47,723.23L304.63,721.02L313.79,719.31L318.43,755.52L309.58,757.51L300.73,760.00L291.88,763.00L283.02,766.52ZM288.89,803.89L297.44,800.07L305.98,796.77L314.53,793.99L323.07,791.74L327.71,827.95L319.48,830.48L311.24,833.54L303.00,837.13L294.76,841.26ZM309.14,683.09L318.61,682.13L328.07,681.64L337.54,681.59L347.00,681.97L350.42,717.19L341.26,717.04L332.10,717.33L322.94,718.08L313.79,719.31ZM318.43,755.52L327.28,754.03L336.13,753.03L344.98,752.49L353.83,752.41L357.25,787.63L348.71,787.95L340.16,788.73L331.62,789.98L323.07,791.74ZM350.42,717.19L359.57,717.76L368.73,718.72L377.89,720.06L387.05,721.74L389.24,756.10L380.39,754.62L371.54,753.50L362.68,752.75L353.83,752.41ZM357.25,787.63L365.79,787.74L374.34,788.27L382.88,789.18L391.43,790.46L393.62,824.82L385.38,823.75L377.14,823.04L368.90,822.73L360.67,822.84ZM384.86,687.38L394.32,689.57L403.79,692.03L413.25,694.74L422.71,697.65L423.68,731.26L414.52,728.52L405.36,726.00L396.21,723.73L387.05,721.74ZM389.24,756.10L398.09,757.89L406.94,759.97L415.79,762.31L424.64,764.86L425.61,798.47L417.06,796.10L408.52,793.95L399.97,792.06L391.43,790.46ZM423.68,731.26L432.84,734.17L441.99,737.22L451.15,740.37L460.31,743.58L460.05,776.49L451.20,773.45L442.35,770.47L433.49,767.60L424.64,764.86ZM425.61,798.47L434.15,801.02L442.70,803.72L451.24,806.53L459.79,809.40L459.52,842.31L451.29,839.61L443.05,836.97L434.81,834.45L426.57,832.07ZM460.57,710.68L470.04,714.09L479.50,717.48L488.96,720.82L498.43,724.07L496.94,756.29L487.78,753.21L478.62,750.04L469.47,746.82L460.31,743.58ZM460.05,776.49L468.90,779.56L477.75,782.61L486.60,785.60L495.45,788.50L493.96,820.72L485.42,818.00L476.87,815.17L468.33,812.29L459.79,809.40ZM496.94,756.29L506.10,759.23L515.26,762.00L524.41,764.56L533.57,766.89L530.86,798.37L522.01,796.24L513.15,793.86L504.30,791.27L495.45,788.50ZM493.96,820.72L502.51,823.31L511.05,825.72L519.60,827.91L528.14,829.86L525.43,861.34L517.19,859.59L508.95,857.58L500.71,855.35L492.48,852.94ZM536.29,735.41L545.75,737.65L555.21,739.60L564.68,741.21L574.14,742.47L570.20,773.13L561.04,772.09L551.89,770.68L542.73,768.94L533.57,766.89ZM530.86,798.37L539.71,800.23L548.56,801.77L557.41,802.97L566.26,803.79L562.32,834.45L553.78,833.84L545.23,832.86L536.69,831.52L528.14,829.86ZM570.20,773.13L579.36,773.78L588.52,774.01L597.68,773.81L606.83,773.15L601.67,802.86L592.82,803.77L583.96,804.22L575.11,804.22L566.26,803.79ZM562.32,834.45L570.87,834.65L579.41,834.42L587.96,833.73L596.50,832.57L591.33,862.28L583.10,863.69L574.86,864.62L566.62,865.09L558.38,865.11ZM612.00,743.44L621.46,742.57L630.93,741.23L640.39,739.40L649.86,737.09L643.46,765.69L634.31,768.30L625.15,770.41L615.99,772.02L606.83,773.15ZM601.67,802.86L610.52,801.47L619.37,799.58L628.22,797.19L637.07,794.29L630.68,822.89L622.13,826.09L613.59,828.76L605.04,830.92L596.50,832.57ZM643.46,765.69L652.62,762.57L661.78,758.95L670.94,754.82L680.10,750.19L672.48,777.52L663.63,782.48L654.77,786.94L645.92,790.87L637.07,794.29ZM630.68,822.89L639.22,819.17L647.77,814.92L656.31,810.15L664.86,804.85L657.24,832.18L649.00,837.81L640.76,842.91L632.52,847.47L624.29,851.50ZM687.71,722.86L697.18,718.08L706.64,712.83L716.11,707.12L725.57,700.97L716.73,726.87L707.57,733.39L698.41,739.46L689.25,745.07L680.10,750.19ZM672.48,777.52L681.33,772.06L690.18,766.10L699.03,759.66L707.88,752.77L699.04,778.66L690.49,785.93L681.95,792.73L673.40,799.04L664.86,804.85ZM716.73,726.87L725.88,719.91L735.04,712.54L744.20,704.79L753.36,696.68L743.29,721.00L734.43,729.52L725.58,737.67L716.73,745.43L707.88,752.77ZM699.04,778.66L707.58,770.94L716.13,762.80L724.67,754.25L733.21,745.32L723.14,769.64L714.90,778.97L706.67,787.92L698.43,796.46L690.19,804.56ZM763.43,672.36L772.89,664.32L782.36,656.00L791.82,647.41L801.29,638.59L789.99,661.23L780.83,670.47L771.67,679.49L762.51,688.23L753.36,696.68ZM743.29,721.00L752.14,712.14L760.99,702.98L769.84,693.54L778.69,683.86L767.39,706.50L758.85,716.61L750.30,726.47L741.76,736.05L733.21,745.32ZM789.99,661.23L799.15,651.78L808.30,642.17L817.46,632.44L826.62,622.62L814.10,643.51L805.24,653.77L796.39,663.94L787.54,673.98L778.69,683.86ZM767.39,706.50L775.94,696.19L784.48,685.71L793.03,675.10L801.57,664.40L789.05,685.28L780.81,696.42L772.57,707.47L764.33,718.39L756.10,729.14ZM839.14,601.73L848.61,592.31L858.07,582.88L867.54,573.48L877.00,564.15L863.25,583.27L854.09,593.04L844.93,602.88L835.78,612.75L826.62,622.62ZM814.10,643.51L822.95,633.20L831.80,622.89L840.65,612.60L849.50,602.39L835.75,621.52L827.21,632.17L818.66,642.89L810.12,653.65L801.57,664.40Z" fill="#161418"/></g></svg></div><div class="cut-figure right"><svg class="cut-sheet" aria-hidden="true" viewBox="0 0 1402 1122">
+    <defs><pattern id="mv-dots" width="24" height="24" patternUnits="userSpaceOnUse" patternTransform="rotate(30)">
+      <circle cx="12" cy="12" r="8" fill="#161418"/></pattern></defs>
+    <g class="disc"><circle cx="640" cy="220" r="341" fill="#ffbf12"/>
+      <path d="M640 -121A341 341 0 0 1 640 561Z" fill="url(#mv-dots)"/>
+      <path d="M618 -149H658V254H618Z" fill="#ff4829"/></g>
+    <g class="dots"><path d="M721 107L1328 -101 1392 53 802 264Z" fill="#fa492c"/>
+      <circle fill="url(#mv-dots)" cx="991" cy="566" r="277"/></g></svg><img loading="lazy" src="assets/apartment-cases/mv-moments/painter.webp" width="1402" height="1122" alt=""><svg class="cut-sheet" aria-hidden="true" viewBox="0 0 1402 1122">
+    <g class="cut-ink"><path d="M941 402L1435 101 1453 255 1006 476Z" fill="#fff3d8"/>
+      <path d="M941 402L1435 101 1453 255 1006 476Z" fill="url(#mv-dots)"/>
+      <path d="M820 571L1358 278 1401 347 874 616Z" fill="#ff4327"/>
+      <circle cx="1054" cy="467" r="95" fill="#ffc118"/></g></svg></div>
+   <div class="little-type" aria-hidden="true"><strong>Art <em>in</em><br>Dialogue</strong>
+    <span>艺术家　<br>结伴看展<br>围桌漫谈<br>漫游手记</span>
+   </div>
+   <div class="bare"><img loading="lazy" src="assets/apartment-cases/mv-vermeer.jpg" alt=""></div>
+  </div>
+  <figcaption class="layer-tools">
+   <label><span>原画</span><input type="range" min="0" max="100" value="0" aria-label="拖动叠加几何与拼贴"><span>拼贴</span></label>
+   <button type="button" data-base aria-pressed="false">对照底图</button>
+   <a href="#leaf-3">试着遮住一笔 ↓</a>
+  </figcaption>
+ </figure>
+   <div class="studio">
+    <div role="group" aria-label="拆看序厅设计"><button type="button" data-index="0" aria-pressed="true">古典油画与视线</button><button type="button" data-index="1" aria-pressed="false">现代主义与几何</button><button type="button" data-index="2" aria-pressed="false">后现代拼贴</button><button type="button" data-index="3" aria-pressed="false">近看时的取舍</button></div>
+    <p data-panel>我用云层和远山拉开景深，让两个人物一高一低。右边的笔尖指向标题，左边的手指把视线引到菜单。中央留出一片暗天，白字直接落在风景里。</p>
+    <p data-panel hidden>油画里的云层和衣褶都有柔和的明暗。我借用现代主义的几何构成，用一个亮黄的圆衬出画家的侧脸。红色斜线与手臂呼应，又把视线带回标题。</p>
+    <p data-panel hidden>我把棋盘格穿进裙摆，却让印刷网点平贴在人物身后。一处顺着衣褶走，一处故意露出拼贴的痕迹。拖动滑杆，看看棋盘格怎样嵌进衣褶，再按住「对照底图」比较两版。</p>
+    <p data-panel hidden>到了「近看」，观众要判断珍珠的轮廓究竟画了几笔。我撤掉拼贴与想象分镜，把对白放回说话者身边。放大、取色和 AI 解说共用同一份馆藏图像，观众可以直接核对每句话。</p>
+   </div>
+
+  </div>
+  <div class="cast-study" id="characters">
+   <div>
+    <h3>缩成头像，还认得出来吗？</h3>
+    <p>看展时，观众能靠向日葵、南瓜和调色板认人。到了会客厅，气泡旁只放得下一个小头像。于是我把辨认人物的线索也放到脸旁，梵高的卷发像旋转的笔触，草间弥生的圆点从裙子延伸到红发上。</p>
+    <p>我给 28 位同行者统一了头身比例，保留各自的轮廓。缩小以后，莫奈的宽檐帽和蒙德里安眼镜上的色块依然能帮观众分清谁在说话。</p>
+   </div>
+   <div class="cast-plates">
+    <figure>
+     <img src="assets/apartment-cases/mv-cast-vangogh.png" loading="lazy" alt="梵高 · 看展时的全身形象" width="288" height="480">
+     <figcaption><img src="assets/apartment-cases/mv-vangogh.png" loading="lazy" alt="头像" width="200" height="200">梵高</figcaption>
+    </figure><figure>
+     <img src="assets/apartment-cases/mv-cast-kusama.png" loading="lazy" alt="草间弥生 · 看展时的全身形象" width="288" height="480">
+     <figcaption><img src="assets/apartment-cases/mv-kusama.png" loading="lazy" alt="头像" width="200" height="200">草间弥生</figcaption>
+    </figure><figure>
+     <img src="assets/apartment-cases/mv-cast-monet.png" loading="lazy" alt="莫奈 · 看展时的全身形象" width="288" height="480">
+     <figcaption><img src="assets/apartment-cases/mv-monet.png" loading="lazy" alt="头像" width="200" height="200">莫奈</figcaption>
+    </figure><figure>
+     <img src="assets/apartment-cases/mv-cast-mondrian.png" loading="lazy" alt="蒙德里安 · 看展时的全身形象" width="288" height="480">
+     <figcaption><img src="assets/apartment-cases/mv-mondrian.png" loading="lazy" alt="头像" width="200" height="200">蒙德里安</figcaption>
+    </figure>
+   </div>
+  </div>
+ </section>
+ <section id="system" class="chapter">
+  <div class="lead"><div><p class="folio"><span><b>07</b>设计系统</span><small lang="en">Design System</small></p><h2>换了展厅，什么应该保持不变？</h2></div><p>展厅的色彩跟着作品走。我把作品名、操作文字和选择反馈放进同一套规则，让观众切换作品或语言时也能认出下一步。</p></div>
+  <div class="mv-specimen">
+  <ul aria-label="界面色板"><li style="background:#F2F0E5"><b>纸张底色</b><code>#F2F0E5</code></li><li style="background:#2B2A21"><b>正文与图标</b><code>#2B2A21</code></li><li style="background:#E2D8BD"><b>选中底色</b><code>#E2D8BD</code></li><li style="background:#8C321E"><b>确认标记</b><code>#8C321E</code></li></ul>
+  <div class="mv-type">
+   <h3>区分作品与操作</h3>
+   <p>中文作品名用宋体，英文用衬线体，像展墙上的铭牌。操作文字则用无衬线体，方便观众快速找到可以点的地方。</p>
+   <div class="mv-font-line mv-font-name" role="group" aria-label="作品名"><div lang="zh"><span>戴珍珠耳环的少女</span><small>宋体</small></div><div lang="en"><span>Girl with a Pearl Earring</span><small>Cormorant Garamond</small></div></div><div class="mv-font-line mv-font-ui" role="group" aria-label="操作文字"><div lang="zh"><span>作品导赏</span><small>苹方</small></div><div lang="en"><span>Art guide</span><small>Instrument Sans</small></div></div>
+  </div>
+  <div class="mv-selection">
+   <h3>用形状确认选择</h3>
+   <p>选同行者时，我把加号换成勾，同时让头像背后亮起一圈暖色。即使看不出底色变化，也能从符号判断谁已加入。</p>
+   <label class="mv-selector">
+    <input type="checkbox" aria-label="选择同行者示例，梵高">
+    <span class="mv-disc"><img src="assets/apartment-cases/mv-vangogh.png" alt="" loading="lazy" width="200" height="200"><i aria-hidden="true"></i></span>
+    <span class="mv-feedback" aria-hidden="true"><b>梵高</b><span>未选中</span><span>已选中</span></span>
+   </label>
+   <p class="caption">点一下头像，试试两种状态。</p>
+  </div>
+ </div>
+ </section>
+ <section class="chapter" id="experience">
+  <div class="lead"><div><p class="folio"><span><b>08</b>核心体验</span><small lang="en">Core Experience</small></p><h2>从听人讲画到自己布展</h2></div><p>我用一件作品串起四个动作。同行者提出第一种看法，观众决定在哪儿停、和谁继续聊，以及最后把它放在谁的旁边。</p></div>
+  <div class="walk" data-switch data-active="0">
+   <div class="tabs" role="group" aria-label="看展过程"><button type="button" data-index="0" aria-pressed="true">挑同行者</button><button type="button" data-index="1" aria-pressed="false">跟着近看</button><button type="button" data-index="2" aria-pressed="false">带去会客厅</button><button type="button" data-index="3" aria-pressed="false">自己布展</button></div>
+   <div class="passage spread">
+    <div class="copy"><article data-panel >
+     <h3>想和谁一起看？</h3><p>观众能从 28 位艺术家中邀请一到五位。我把人物放在作品之前，让第一次来的人也能凭好奇心做选择。选梵高和草间弥生，就能听到两个人怎样看同一颗珍珠。</p>
+    </article><article data-panel hidden>
+     <h3>把一句话对回一笔画</h3><p>镜头走到耳饰，发言跟着人物出现。观众可以暂停、换人，或选一个预设之外的细节，把原本安排好的导赏变成自己的问题。</p>
+    </article><article data-panel hidden>
+     <h3>没想通的，也值得留下</h3><p>梵高想给珍珠勾一道深蓝的边，草间弥生想在旁边再放一个点。我把同一颗珍珠做成能递出去的线索，让观众决定想接着聊哪种猜想。这里可以试试两段预写回应。</p>
+    </article><article data-panel hidden>
+     <h3>下一件该让人看什么？</h3><p>在这组示例里，我把少女放在《星月夜》和青花双狮头罐之间，给展览取名「光落下的三种方式」。观众可以调整高度、大小和顺序，再邀请同行者沿展墙看。</p>
+    </article></div>
+    <figure class="encounter">
+  <div class="scene-box">
+   <div class="table-light"><img loading="lazy" src="assets/apartment-cases/mv-moments/salon-tall.webp" alt=""></div>
+   <div class="wall-items" aria-hidden="true">
+    <span>光落下的三种方式</span>
+    <img src="assets/apartment-cases/mv-moments/vangogh.jpg" alt="" loading="lazy">
+    <img src="assets/apartment-cases/mv-moments/cma_137198-sm.jpg" alt="" loading="lazy">
+   </div>
+   <div class="keepsake"><img src="assets/apartment-cases/mv-vermeer.jpg" loading="lazy" draggable="false" alt="戴珍珠耳环的少女"></div>
+   <div class="meet-pair">
+    <button type="button" data-first="0" aria-pressed="true"><img src="assets/apartment-cases/mv-cast-vangogh.png" loading="lazy" alt=""><span>梵高</span></button><button type="button" data-first="1" aria-pressed="false"><img src="assets/apartment-cases/mv-cast-kusama.png" loading="lazy" alt=""><span>草间弥生</span></button>
+   </div>
+   <button class="pearl-clue" type="button" aria-pressed="false" hidden><span>珍珠</span></button>
+   <div class="reading-pair" hidden>
+    <div class="reflection" aria-live="polite"><span data-remark="0" hidden><b>梵高</b><span class="remark-art">我在耳边找到一点亮，又在白领上找到它的回声。</span><span class="remark-clue">换成深蓝的轮廓，它还会这么轻轻地晃吗？</span></span><span data-remark="1" hidden><b>草间弥生</b><span class="remark-art">离近一点。白点和下面那道弧，中间隔了多远？</span><span class="remark-clue">如果再添一颗一样的圆点，你的目光还会停在耳边吗？</span></span></div>
+    <div class="receivers"><button type="button" data-receiver="0" aria-pressed="false"><img src="assets/apartment-cases/mv-vangogh.png" loading="lazy" alt=""><span>梵高</span></button><button type="button" data-receiver="1" aria-pressed="false"><img src="assets/apartment-cases/mv-kusama.png" loading="lazy" alt=""><span>草间弥生</span></button></div>
+   </div>
+  </div>
+  <figcaption class="move-tools">
+   <span class="scene-hint" aria-live="polite"><span data-hint="0" >选谁先开口？</span><span data-hint="1" hidden>点头像或左右滑动换人</span><span data-hint="2" hidden>把珍珠拖给一位同行者，或轻点头像</span><span data-hint="3" hidden>调整少女的位置</span></span>
+   <button type="button" class="carry"><span data-go="0" >近看珍珠 →</span><span data-go="1" hidden>带走珍珠 →</span><span data-go="2" hidden>挂上展墙 →</span><span data-go="3" hidden>↺ 再走一次</span></button>
+   <div class="hang" hidden><button type="button" data-move="-1" aria-label="左移">←</button><button type="button" data-move="1" aria-label="右移">→</button></div>
+  </figcaption>
+ </figure>
+   </div>
+  </div>
+  <div id="leaf-5" class="object">
+  <div class="object-plate" data-switch>
+   <div class="copy">
+    <h3>换成雕塑，镜头该看哪里？</h3>
+    <p>在杜尚的《自行车轮》前，我把镜头从能转动的部分移向固定的部分。按顺序切换三个观察点，试着找出两个日常物件是怎样连在一起的。</p>
+    <div class="path" role="group" aria-label="镜头路径"><button type="button" data-index="0" aria-pressed="true">轮轴与辐条</button><button type="button" data-index="1" aria-pressed="false">车叉与凳面</button><button type="button" data-index="2" aria-pressed="false">凳脚与地面</button></div>
+    <p class="question" data-panel>想象车轮转起来。辐条都在动，哪里保持不动？</p>
+    <p class="question" data-panel hidden>原本用来坐的凳面，现在承担了什么作用？</p>
+    <p class="question" data-panel hidden>顺着凳脚看向地面，车轮的重量最后落在哪里？</p>
+    <p class="coverage">我把这种按结构安排镜头的方法用在 72 件立体作品与建筑上，共编排 216 个观察点。</p>
+   </div>
+   <figure><div class="wheel"><img src="assets/apartment-cases/mv-wheel-study.jpg" width="1500" height="2250" loading="lazy" alt="杜尚的自行车轮立在厨房凳上"><i aria-hidden="true"></i></div><figcaption><a class="source" href="https://www.moma.org/explore/inside_out/2016/01/15/marcel-duchamps-readymades-celebrating-the-centennial/" target="_blank" rel="noreferrer">作品研究 · MoMA ↗</a>　<a class="source" href="https://commons.wikimedia.org/wiki/File%3ABicycle_wheel_by_Marcel_Duchamp%2C_1913%2C_this_version_1964_-_Galleria_nazionale_d%27arte_moderna_-_Rome%2C_Italy_-_DSC05467.jpg" target="_blank" rel="noreferrer">1964 年版本 · 摄影 Daderot ↗</a></figcaption></figure>
+  </div>
+  </div>
+ </section>
+ <section class="chapter gestures-study" id="interaction">
+  <div class="lead">
+   <div><p class="folio"><span><b>09</b>交互设计</span><small lang="en">Interaction Design</small></p><h2>动手以后，<br>能多看见什么？</h2></div>
+   <p>每个展厅都能往下滚动，换了展厅也不用重新学怎么走。停下来细看时，手指拖动的对象才随作品改变。在蒙德里安的展厅里移一根线，到了罗丹的雕塑前，就移一盏灯。</p>
+  </div>
+  <div class="examples mv-hands" data-switch>
+   <div class="tabs" role="group" aria-label="选择展厅交互"><button type="button" data-index="0" aria-pressed="true">拉远书架</button><button type="button" data-index="1" aria-pressed="false">移动黑线</button><button type="button" data-index="2" aria-pressed="false">移动光源</button><button type="button" data-index="3" aria-pressed="false">决定展出</button></div>
+   <article data-panel class="spread" >
+    <div class="copy"><h3>书架怎么变成了城市？</h3><p>如果我直接介绍后现代主义的「多重含义」，观众得先理解一个术语。换一个参照物就直观多了。刚才还托着书的斜板，放到街上，像不像屋顶？</p><p>我让卡尔顿书架留在原位。拉远时，台灯和盆栽换成街道、楼房与小车。我还留了「室内／城市」切换键，方便观众反复核对同一块斜板。</p></div>
+    <figure class="mh-demo mh-carlton">
+    <div class="mh-stage" role="img" aria-label="卡尔顿书架从室内家具变成街道上的楼房">
+     <svg width="0" height="0" aria-hidden="true"><defs><clipPath id="mh-contour" clipPathUnits="objectBoundingBox"><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="372,24 510,22 510,65 373,66"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="373,64 389,65 389,128 373,134"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="503,64 510,65 511,132 503,132"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="373,128 511,126 511,134 504,157 382,159 373,135"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="431,133 453,133 454,252 432,252"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="284,158 306,158 324,179 325,252 284,252"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="567,178 579,157 601,157 601,252 567,252"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="284,249 601,248 601,271 584,281 303,281 284,272"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="377,271 509,271 480,324 467,347 417,348 404,324"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="308,462 443,272 580,462 551,462 443,311 336,462"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="87,276 112,276 151,284 246,452 218,465 193,463"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="649,450 744,281 780,272 803,272 697,462 673,462"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="133,463 162,410 192,463"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="698,462 727,409 757,463"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="52,431 109,424 109,462 52,462"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="787,423 841,429 841,461 787,461"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="29,462 52,458 109,455 169,452 245,451 317,452 309,461 337,461 346,457 443,455 546,457 551,461 580,461 571,451 647,450 782,453 841,456 865,462 865,484 29,484"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="397,483 492,483 457,518 433,519"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="433,483 455,483 456,618 433,618"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="151,483 215,483 278,588 256,618 235,628"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="680,483 739,483 656,628 628,617 617,588"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="276,588 618,588 636,617 630,638 261,638 254,615"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="61,603 118,568 172,656 118,696"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="730,655 778,570 835,606 779,699"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="110,699 255,615 261,638 121,717"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="635,615 786,704 775,722 630,638"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="158,696 212,665 278,770 254,820 229,817"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="684,671 738,702 663,823 639,821 622,772"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="335,637 555,637 555,820 533,820 533,750 358,749 358,818 337,818"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="358,748 379,748 402,773 396,815 358,817"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="518,749 533,749 533,817 496,816 493,774"/><polygon transform="scale(0.0011363636363636363 0.0011111111111111111)" points="228,820 253,816 265,788 337,788 338,818 396,815 397,807 496,807 496,816 555,820 555,789 629,789 640,820 663,820 666,830 667,886 227,884"/></clipPath><pattern id="mh-dots" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="2.4" fill="#15182e"/><circle cx="12" cy="12" r="2.4" fill="#15182e"/></pattern><pattern id="mh-stripes" width="19" height="19" patternUnits="userSpaceOnUse" patternTransform="rotate(36)"><rect width="8" height="19" fill="#15182e"/></pattern><pattern id="mh-pane" width="30" height="36" patternUnits="userSpaceOnUse"><path fill="#15182e" d="M3 3h13v22H3z"/><path fill="#fff7e2" d="M5 5h9v5H5z"/></pattern></defs></svg><svg class="mh-road" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 1H600M0 16H600M0 39H600M3 0L-90 60M69 0L-3 60M135 0L83 60M201 0L170 60M267 0L257 60M333 0L343 60M399 0L430 60M465 0L517 60M531 0L603 60M597 0L690 60" stroke="#15182e" stroke-width="1.6"/>
+     </svg>
+     <div class="mh-model"><svg aria-hidden="true" class="mh-shapes" viewBox="0 0 880 900" fill="#15182e">
+  <circle cx="430" cy="378" r="367" fill="#ffdc48"/>
+  <circle cx="103" cy="225" r="147" fill="url(#mh-dots)"/>
+  <path d="M625 115l215 67-165 152z" fill="#53cfad"/>
+  <path d="M639 73l215 67-165 152z" fill="url(#mh-stripes)"/>
+  <path d="M-115 74l38-30 38 40 38-30 38 40 38-30" fill="none" stroke="#15182e" stroke-width="13"/>
+  <circle cx="829" cy="390" r="42" fill="#f25339"/><circle cx="791" cy="379" r="26" fill="none" stroke="#15182e" stroke-width="6"/>
+  <path d="M80 307a207 207 0 1 0 0 414z" fill="#fa583f"/>
+  <path d="M103 385a194 194 0 0 0 0 388" fill="url(#mh-stripes)"/>
+  <path fill="none" stroke="#15182e" stroke-width="8" d="M910 144v48m-24-24h48M181 36v43m-21-21h43"/>
+  <path d="M808 514l38-30 38 40 38-30 38 40 38-30" fill="none" stroke="#15182e" stroke-width="12"/>
+ </svg><svg aria-hidden="true" class="mh-buildings" viewBox="0 0 880 900" fill="#15182e">
+  <path d="M-1080 905V617h180V527h135v165h70V389h69V294h51v95h65v274h245V487h61V345h106v156h40v100h143v-145h92v-89h80v152h356V451h131V322h25V196h77v125h34v190h136V323h141v194h134V368h280v537Z" fill="#9098dd"/>
+  <g transform="translate(-570,555)" stroke="#15182e" stroke-width="4">
+    <path fill="#15182e" d="M0 0L32 -19H266v365l-32 19H0z"/>
+    <path fill="#ff806f" d="M0 0H234V365H0Z"/>
+    <rect x="12" y="17" width="210" height="325" fill="url(#mh-pane)" stroke="none"/>
+    <path d="M-6 0v-12h246V0Z" fill="#fff7e2"/>
+   </g>
+  <g transform="translate(-328,305)" stroke="#15182e" stroke-width="4">
+    <path fill="#15182e" d="M0 0L32 -19H221v615l-32 19H0z"/>
+    <path d="M12-12v-93H177v93Z" fill="#53cfad"/><circle cx="95" cy="-60" r="28" fill="#ffdc48"/><path d="M95 -81v21l11 16" fill="none"/><path fill="#fff7e2" d="M0 0H189V615H0Z"/>
+    <rect x="12" y="17" width="165" height="575" fill="url(#mh-pane)" stroke="none"/>
+    <path d="M-6 0v-12h201V0Z" fill="#fff7e2"/>
+   </g>
+  <g transform="translate(-150,599)" stroke="#15182e" stroke-width="4">
+    <path fill="#15182e" d="M0 0L32 -19H174v321l-32 19H0z"/>
+    <path fill="#ffdc48" d="M0 0H142V321H0Z"/>
+    <rect x="12" y="17" width="118" height="281" fill="url(#mh-pane)" stroke="none"/>
+    <path d="M-6 0v-12h154V0Z" fill="#fff7e2"/>
+   </g>
+  <g transform="translate(-35,710)" stroke="#15182e" stroke-width="4">
+    <path fill="#15182e" d="M0 0L32 -19H219v210l-32 19H0z"/>
+    <path fill="#53cfad" d="M0 0H187V210H0Z"/>
+    <rect x="12" y="17" width="163" height="170" fill="url(#mh-pane)" stroke="none"/>
+    <path d="M-6 0v-12h199V0Z" fill="#fff7e2"/>
+   </g>
+  <g transform="translate(711,714)" stroke="#15182e" stroke-width="4">
+    <path fill="#15182e" d="M0 0L32 -19H180v206l-32 19H0z"/>
+    <path fill="#fff7e2" d="M0 0H148V206H0Z"/>
+    <rect x="12" y="17" width="124" height="166" fill="url(#mh-pane)" stroke="none"/>
+    <path d="M-6 0v-12h160V0Z" fill="#fff7e2"/>
+   </g>
+  <g transform="translate(842,483)" stroke="#15182e" stroke-width="4">
+    <path fill="#15182e" d="M0 0L32 -19H220v437l-32 19H0z"/>
+    <path d="M0-12l94-134 94 134z" fill="#fff7e2"/><circle cx="94" cy="-58" r="26"/><path fill="#ff806f" d="M0 0H188V437H0Z"/>
+    <rect x="12" y="17" width="164" height="397" fill="url(#mh-pane)" stroke="none"/>
+    <path d="M-6 0v-12h200V0Z" fill="#fff7e2"/>
+   </g>
+  <g transform="translate(1050,297)" stroke="#15182e" stroke-width="4">
+    <path fill="#15182e" d="M0 0L32 -19H199v623l-32 19H0z"/>
+    <path fill="#53cfad" d="M0 0H167V623H0Z"/>
+    <rect x="12" y="17" width="143" height="583" fill="url(#mh-pane)" stroke="none"/>
+    <path d="M-6 0v-12h179V0Z" fill="#fff7e2"/>
+   </g>
+  <g transform="translate(1155,641)" stroke="#15182e" stroke-width="4">
+    <path fill="#15182e" d="M0 0L32 -19H247v279l-32 19H0z"/>
+    <path fill="#ffdc48" d="M0 0H215V279H0Z"/>
+    <rect x="12" y="17" width="191" height="239" fill="url(#mh-pane)" stroke="none"/>
+    <path d="M-6 0v-12h227V0Z" fill="#fff7e2"/>
+   </g>
+  <path fill="#fff7e2" d="M-464 135q8-37 56-30c6-82 110-83 130-16q68-6 70 46ZM769 132q11-40 55-36c19-73 109-70 131 7q35-2 48 29Z"/>
+  <path fill="none" stroke="#15182e" stroke-width="5" d="M49 167q29 0 40 23q11-23 40-23M137 105q20 0 30 17q11-17 30-17"/>
+ </svg><svg aria-hidden="true" class="mh-home" viewBox="0 0 880 900" fill="#15182e">
+  <ellipse cx="444" cy="890" rx="417" ry="18" fill="#15182e" opacity=".27"/>
+  <g stroke="#15182e" stroke-width="5">
+   <path fill="none" d="M96 810 Q40 705-55 648 M95 810Q80 582 28 533 M94 818Q148 717 174 707"/>
+   <path fill="#53cfad" d="M66 672Q-39 614-4 493Q88 533 66 672ZM60 748Q-38 752-98 620Q5 620 60 748ZM111 791Q114 683 202 695Q195 770 111 791Z"/>
+   <path d="M-53 663l110 81M15 543l51 129m47 113l55-60"/>
+   <path fill="#fff7e2" d="M9 795H174Q158 894 93 894Q24 894 9 795Z"/>
+   <path fill="url(#mh-dots)" d="M9 795H174Q158 894 93 894Q24 894 9 795Z"/>
+   <path d="M811 889h154l-7-13H823Z"/><path stroke-width="10" d="M890 873V609"/>
+   <circle cx="890" cy="682" r="29" fill="#ffdc48"/>
+   <path d="M788 676l64-108h74l64 108z" fill="#ff806f"/>
+   <path d="M825 676l50-108M920 677l-17-109M890 555v13M944 677v57"/><circle cx="944" cy="737" r="8"/>
+  </g>
+ </svg><svg aria-hidden="true" class="mh-glass" viewBox="0 0 880 900" fill="#15182e">
+   <path fill="#15182e" d="M426 23l14-92 14 92Z"/><circle cx="440" cy="-67" r="9" fill="#f43930"/>
+   <path stroke="#15182e" stroke-width="5" fill="#fff7e2" d="M380 129V30H503V129Z M362 455V343H523V455Z M282 590V483H616V590Z M376 804V738H512V804Z"/>
+   <path fill="url(#mh-pane)" d="M390 116V36H493V116Z M370 446V355H512V446Z M296 584V502H601V584Z M389 800V750H499V800Z"/>
+   <path fill="#15182e" d="M406 240v-82h74v82Z"/>
+   <path fill="#53cfad" d="M414 240v-74h26v74Zm34 0v-74h25v74Z"/>
+   <path fill="#ea6f65" d="M361 456v-46l82-97 80 97v46Z"/>
+   <circle cx="443" cy="407" r="32" fill="#fff7e2" stroke="#15182e" stroke-width="6"/>
+   <path fill="none" stroke="#15182e" stroke-width="5" d="M443 385v22l17 9"/>
+ </svg><div class="mh-object"><img loading="lazy" src="assets/apartment-cases/mv-hands/carlton.jpg" alt="" draggable="false"></div><svg aria-hidden="true" class="mh-books" viewBox="0 0 880 900" fill="#15182e"><g stroke="#15182e" stroke-width="4">
+    <path fill="#fff7e2" d="M253 451V338h24v113z"/><path d="M256 356h21m-21 9h21m-21 76h21"/>
+    <path fill="#ff806f" d="M277 451v-93h29v93z"/>
+    <path fill="#5069e8" d="M308 348l27-10 34 95-27 10z" transform="translate(-5 0) rotate(32 326 396)"/>
+    <path fill="#15182e" d="M511 576h100v12H511z"/><path fill="#fff7e2" d="M500 558h103v18H500z"/>
+    <path fill="#ff806f" d="M520 540h92v18h-92z"/>
+    <path d="M530 520a22 22 0 1 1 44 0v18h-44z" fill="#53cfad"/>
+   </g></svg><svg aria-hidden="true" class="mh-street" viewBox="0 0 880 900" fill="#15182e">
+  <g transform="translate(94 899) scale(0.86)" stroke="#15182e" stroke-width="5"><path fill="#53cfad" d="M0-61C-59-61-51-177 0-205C48-177 59-61 0-61Z"/><path d="M0 0V-161M0-103l23-29M0-118l-20-22" fill="none"/></g><g transform="translate(158 899) scale(0.55)" stroke="#15182e" stroke-width="5"><path fill="#53cfad" d="M0-61C-59-61-51-177 0-205C48-177 59-61 0-61Z"/><path d="M0 0V-161M0-103l23-29M0-118l-20-22" fill="none"/></g><g transform="translate(821 899) scale(1)" stroke="#15182e" stroke-width="5"><path fill="#53cfad" d="M0-61C-59-61-51-177 0-205C48-177 59-61 0-61Z"/><path d="M0 0V-161M0-103l23-29M0-118l-20-22" fill="none"/></g><g transform="translate(1052 899) scale(0.7)" stroke="#15182e" stroke-width="5"><path fill="#53cfad" d="M0-61C-59-61-51-177 0-205C48-177 59-61 0-61Z"/><path d="M0 0V-161M0-103l23-29M0-118l-20-22" fill="none"/></g><g transform="translate(-164 899) scale(1)" stroke="#15182e" stroke-width="5"><path fill="#53cfad" d="M0-61C-59-61-51-177 0-205C48-177 59-61 0-61Z"/><path d="M0 0V-161M0-103l23-29M0-118l-20-22" fill="none"/></g>
+  <path d="M-1800 901H2600" stroke="#15182e" stroke-width="6"/>
+  <g transform="translate(249 902) scale(0.82)"><path d="M-7-32l-7 32h7l7-22 5 22h8L5-33Z"/><circle cy="-62" r="8"/><path fill="#ff806f" stroke="#15182e" stroke-width="3" d="M-14-31l5-21H6l10 21Z"/></g><g transform="translate(283 902) scale(0.62)"><path d="M-7-32l-7 32h7l7-22 5 22h8L5-33Z"/><circle cy="-62" r="8"/><path fill="#ffdc48" stroke="#15182e" stroke-width="3" d="M-14-31l5-21H6l10 21Z"/></g><g transform="translate(724 902) scale(0.75)"><path d="M-7-32l-7 32h7l7-22 5 22h8L5-33Z"/><circle cy="-62" r="8"/><path fill="#fff7e2" stroke="#15182e" stroke-width="3" d="M-14-31l5-21H6l10 21Z"/></g><g transform="translate(745 902) scale(0.82)"><path d="M-7-32l-7 32h7l7-22 5 22h8L5-33Z"/><circle cy="-62" r="8"/><path fill="#53cfad" stroke="#15182e" stroke-width="3" d="M-14-31l5-21H6l10 21Z"/></g><g transform="translate(-39 902) scale(0.91)"><path d="M-7-32l-7 32h7l7-22 5 22h8L5-33Z"/><circle cy="-62" r="8"/><path fill="#ffdc48" stroke="#15182e" stroke-width="3" d="M-14-31l5-21H6l10 21Z"/></g>
+  <path fill="#15182e" d="M368 893v-66h141v66z"/><path fill="#ffdc48" d="M380 893v-54h53v54Zm63 0v-54h53v54Z"/>
+  <path stroke="#15182e" stroke-width="4" d="M687 898V730h61"/><path d="M729 746a24 23 0 0 1 48 0z"/>
+  <circle cx="754" cy="748" r="10" fill="#ffdc48"/>
+ </svg><svg aria-hidden="true" class="mh-taxi" viewBox="0 0 880 900" fill="#15182e">
+  <g transform="translate(287 893)" stroke="#15182e" stroke-width="5">
+   <path fill="#ffdc48" d="M0 13V-17h27l22-33h63l24 32 24 7v24z"/>
+   <path fill="#fff7e2" d="M123-18H42l15-24h44z"/><path d="M81-42v24M68-57h21"/>
+   <circle cx="30" cy="12" r="14"/><circle cx="125" cy="12" r="14"/>
+   <circle fill="#fff7e2" cx="30" cy="12" r="4"/><circle fill="#fff7e2" cx="125" cy="12" r="4"/>
+   <path stroke-dasharray="7" d="M49-3h60"/>
+  </g></svg></div>
+    </div>
+    <figcaption><button type="button" data-value="0">室内</button><input type="range" min="0" max="100" value="0" aria-label="拉远卡尔顿书架"><button type="button" data-value="100">城市</button></figcaption>
+   </figure>
+   </article><article data-panel class="spread" hidden>
+    <div class="copy"><h3>一根线能有多重？</h3><p>看蒙德里安时，「画面很平衡」这句话很容易说出口。可把竖线往左移一点，红色和留白之间的关系还一样吗？</p><p>我让倾斜的画框随滚动转正，接着切到一张独立的构成练习。观众可以拖动一根黑线，也可以用方向键微调，再一键复位。每次只改一个变量，才看得出它的分量。</p></div>
+    <figure class="mh-demo mh-composition">
+    <div class="mh-stage">
+     <div class="mh-study" aria-hidden="true">
+      <i class="mh-red"></i><i class="mh-yellow"></i><i class="mh-blue"></i><i class="mh-mid"></i><i class="mh-rule"></i>
+      <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="19" fill="#171716"/><path d="M15 14l-6 6 6 6m10-12 6 6-6 6M9 20h22" fill="none" stroke="#fff7df" stroke-width="2"/></svg>
+     </div>
+     <input type="range" min="13" max="76" value="30" aria-label="黑线距左边缘的距离">
+    </div>
+    <figcaption><span>左右拖动黑线</span><output></output><button type="button" data-value="30">复位 ↺</button></figcaption>
+   </figure>
+   </article><article data-panel class="spread" hidden>
+    <div class="copy"><h3>隔着屏幕，怎么看出体积？</h3><p>屏幕前的人没法绕到《思想者》背后。我让雕塑留在原位，把原本固定的展厅灯光交给观众。</p><p>沿弧线移动光源，盯住肩膀和手臂交接的地方。亮边移走时，哪一块向前凸、哪一块向里收，会比只看一张照片更容易分辨。弧线也提示了手指可以往哪儿走。</p></div>
+    <figure class="mh-demo mh-light">
+    <div class="mh-stage">
+     <img class="mh-bronze" loading="lazy" src="assets/apartment-cases/mv-hands/thinker.jpg" alt="罗丹《思想者》">
+     <canvas width="384" height="768" role="img" hidden aria-label="根据《思想者》的照片模拟肩膀和手臂的受光变化"></canvas>
+     <svg class="mh-arc" viewBox="0 0 360 56" aria-hidden="true">
+      <path d="M24 40Q180 -14 336 40" fill="none" stroke="#fef5d0" stroke-width=".8"/>
+      <path d="M24 35v10m156-37v10m156 17v10" stroke="#fef5d0"/>
+      <g><circle r="14" fill="#ffe9aa" opacity=".24"/><circle r="8" fill="#ffedb8" stroke="#fff7e2" stroke-width="2"/></g>
+     </svg>
+     <input type="range" min="-75" max="75" value="-50" aria-label="移动灯光角度">
+    </div>
+    <figcaption><button type="button" data-value="-75">左侧</button><output></output><button type="button" data-value="0">正面</button><button type="button" data-value="75">右侧</button></figcaption>
+   </figure>
+   </article><article data-panel class="spread" hidden>
+    <div class="copy"><h3>谁能决定《泉》该不该展？</h3><p>先讲完 1917 年的争议，再请观众表态，历史的结局很容易变成标准答案。我把做决定的时刻放在了前面。</p><p>我把展签做成一张待盖章的评审单。选「展出」或「不展出」，印章落下，才揭开当年的处理。选择可以改，观众有机会再想一次，自己评判的究竟是物件，还是杜尚的选择。</p></div>
+    <figure class="mh-demo mh-vote">
+    <div class="mh-stage">
+     <div class="mh-print"><img loading="lazy" src="assets/apartment-cases/mv-hands/fountain.jpg" alt="杜尚《泉》，斯蒂格利茨摄于 1917 年"><small>R. MUTT · 1917</small></div>
+     <div class="mh-slip">
+      <small>纽约 <span>1917</span></small>
+      <strong>展出这件作品吗？</strong>
+      <div class="mh-ballot"><button type="button" aria-pressed="false" data-vote="0">展出</button><button type="button" aria-pressed="false" data-vote="1">不展出</button></div>
+      <b class="mh-seal" aria-hidden="true" hidden></b>
+     </div>
+    </div>
+    <figcaption aria-live="polite">
+     <span>投下一票，看看 1917 年的决定。</span>
+     <span hidden>你投了展出。1917 年，独立艺术家协会没有展出《泉》。</span>
+     <span hidden>你和当年的协会做了相同的选择。1917 年，《泉》未获展出。</span>
+    </figcaption>
+   </figure>
+   </article>
+  </div>
+ </section>
+ <section class="chapter research" id="leaf-3">
+  <div class="lead"><div><p class="folio"><span><b>10</b>人机协作</span><small lang="en">Human–AI Collaboration</small></p><h2>AI 提出看法，谁来判断？</h2></div><p>我先用馆藏资料限定讨论的细节，再让两位虚拟艺术家从各自的创作经验出发。观众能暂停、打开对照作品、遮住一笔试试看，也能引用某句话，提出完全不同的解释。</p></div>
+  <div class="ai-intro">
+   <h3>同一颗珍珠，四次重看</h3><p>我固定画作、局部和两位说话者，连续检查四轮 AI 对话。每一轮我只追问两件事。第二个人接住了哪句话？观众现在能回到画上验证什么？</p>
+  </div>
+  <div class="duet" data-switch data-active="0">
+   <div id="leaf-4">
+  <label class="pearl"><input type="checkbox">
+   <span class="crop"><span class="sheet">
+    <img src="assets/apartment-cases/mv-vermeer.jpg" width="1920" height="2273" loading="lazy" alt="耳饰与脸部细节">
+    <svg viewBox="0 0 1920 2273" aria-hidden="true" class="marks">
+     <g class="hook"><ellipse cx="1194" cy="1158" rx="32" ry="46"/></g>
+     <path class="collar" d="M819 1529 Q866 1366 1190 1296 Q1330 1246 1504 1262 L1504 1322 Q1250 1335 1050 1442 L870 1595Z"/>
+     <path class="measure" d="M645 1240H811 M645 1225v30m166-30v30 M1157 1303H1253 M1157 1288v30m96-30v30"/>
+    </svg>
+   </span></span>
+   <span class="slip"><span data-task="0" ><span>遮住灰弧</span><span>移开纸片</span></span><span data-task="1" hidden><span>标出空隙</span><span>隐藏标记</span></span><span data-task="2" hidden><span>挡住白领</span><span>露出白领</span></span><span data-task="3" hidden><span>对照唇宽</span><span>收起标尺</span></span></span>
+  </label>
+  <p class="caption" aria-live="polite"><span data-task="0" >01　/　盖住下面那一笔，珍珠还圆吗？</span><span data-task="1" hidden>02　/　沿着耳垂向下找，你看得到它挂在哪里吗？</span><span data-task="2" hidden>03　/　遮住白领后，珍珠下缘那一笔看起来有变化吗？</span><span data-task="3" hidden>04　/　回到整张脸。嘴唇有几颗珍珠那么宽？</span></p>
+ </div>
+   <div class="study-log">
+    <p class="legend">AI 对话复测笔记 · 虚构对话摘要</p>
+    <div class="tabs" role="group" aria-label="四轮复测"><button type="button" data-index="0" aria-pressed="true">看轮廓</button><button type="button" data-index="1" aria-pressed="false">找挂钩</button><button type="button" data-index="2" aria-pressed="false">比反光</button><button type="button" data-index="3" aria-pressed="false">量大小</button></div>
+    <div data-panel ><h3>两笔之间的空隙</h3>
+     <p class="speaker"><img src="assets/apartment-cases/mv-vangogh.png" width="60" height="60" loading="lazy" alt="">梵高从《卧室》里省去的投影谈起，追问没有完整轮廓的珍珠怎么会这么圆。</p>
+     <p class="speaker"><img src="assets/apartment-cases/mv-kusama.png" width="60" height="60" loading="lazy" alt="">草间弥生让人靠近再退后，看看分开的白点和灰弧何时连成一个形。</p></div><div data-panel hidden><h3>看不见的挂钩</h3>
+     <p class="speaker"><img src="assets/apartment-cases/mv-vangogh.png" width="60" height="60" loading="lazy" alt="">顺着消失在暗处的下缘，梵高把注意力移到耳垂。重量落在哪里？</p>
+     <p class="speaker"><img src="assets/apartment-cases/mv-kusama.png" width="60" height="60" loading="lazy" alt="">草间弥生从软雕塑谈到身体记忆。挂钩没有出现，我们却自动补出了悬挂关系。</p></div><div data-panel hidden><h3>是谁的反光？</h3>
+     <p class="speaker"><img src="assets/apartment-cases/mv-vangogh.png" width="60" height="60" loading="lazy" alt="">梵高把耳饰下缘和白领的弧线连在一起，猜测那一笔借了领口的光。</p>
+     <p class="speaker"><img src="assets/apartment-cases/mv-kusama.png" width="60" height="60" loading="lazy" alt="">草间弥生借镜屋里的光源和倒影，提醒观众分别看上方的亮点和下方的弧线。</p></div><div data-panel hidden><h3>放大以后，还算大吗？</h3>
+     <p class="speaker"><img src="assets/apartment-cases/mv-vangogh.png" width="60" height="60" loading="lazy" alt="">梵高想到《播种者》里衬得人物很小的太阳，转而拿嘴唇的宽度衡量耳饰。</p>
+     <p class="speaker"><img src="assets/apartment-cases/mv-kusama.png" width="60" height="60" loading="lazy" alt="">草间弥生把视线拉回整张脸，比较头巾、嘴唇和耳饰各自吸引目光的程度。</p></div>
+   </div>
+  </div>
+  <p class="takeaway">同一颗珍珠，四次对话里出现了四种可以动手验证的猜想。我把它们做成了上面这组小实验。遮住一笔或换个距离，观众就有了反驳同行者的依据。</p>
+  <details class="studio-sources">
+   <summary>两位同行者的说法从哪里来？</summary>
+   <ol class="references"><ol class="references">
+  <li><h3>先核对作品</h3><div><p>莫瑞泰斯皇家美术馆的显微研究区分了颈部暗影上的薄层和上方厚涂的亮点。我据此选定珍珠的上下两笔，作为两人共同的观察对象。</p><a class="citation" href="https://www.mauritshuis.nl/en/our-collection/restoration-and-research/closer-to-vermeer-and-the-girl/girl-with-a-blog/up-close-and-personal-with-the-girl-with-a-pearl-earring-vermeer" target="_blank" rel="noopener noreferrer">Mauritshuis · Up Close and Personal ↗</a></div></li><li><h3>再找创作经验</h3><div><p>梵高在《卧室》中有意省略家具的投影。我把这段经验写成一个问题。维米尔省去了一段轮廓，为什么我们还是会看到一颗圆珠？</p><a class="citation" href="https://www.vangoghmuseum.nl/en/collection/s0047V1962" target="_blank" rel="noopener noreferrer">Van Gogh Museum · The Bedroom ↗</a></div></li><li><h3>让回应能被验证</h3><div><p>M+ 的资料里，草间弥生把航空邮件贴纸密集排列。我让第二位角色建议换个距离看，试着找出两笔连成一颗珠子的那一刻。</p><a class="citation" href="https://www.mplus.org.hk/en/magazine/repetition-and-the-artwork-of-yayoi-kusama/" target="_blank" rel="noopener noreferrer">M+ · Repetition and Replication in Yayoi Kusama’s Artwork ↗</a></div></li>
+  </ol>
+ </details>
+ </section>
+ <section class="chapter revision" id="iterations">
+  <div class="lead"><div><p class="folio"><span><b>11</b>设计迭代</span><small lang="en">Design Iterations</small></p><h2>从试用反馈到五个设计决定</h2></div><p>我请人试用，也自己反复切换作品、语言和同行者。回看反馈和版本记录，我把改动归成五个设计问题。</p></div>
+  <div class="revisions" data-switch>
+   <div class="tabs" role="group" aria-label="按问题看迭代"><button type="button" data-index="0" aria-pressed="true">跟不上讲解</button><button type="button" data-index="1" aria-pressed="false">分不清说话者</button><button type="button" data-index="2" aria-pressed="false">说法总在重复</button><button type="button" data-index="3" aria-pressed="false">看错了对象</button><button type="button" data-index="4" aria-pressed="false">想聊的作品找不到</button></div>
+   <article class="spread" data-panel >
+    <div class="copy"><h3>让镜头等人看完</h3><h4>原来的问题</h4><p>原来每换一个细节都要点箭头。读完对白再低头找按钮，刚才说的是哪一笔，很容易忘。</p><h4>我的调整</h4><p>我把镜头和对白排进同一条时间线。讲到耳饰，画面移到珍珠，气泡留在说话者头顶。想多看一眼，随时可以暂停或退回。</p></div>
+    <figure class="proof"><img src="assets/apartment-cases/mv-pearl-zh.jpg" width="1440" height="900" loading="lazy" alt="镜头停在珍珠上，梵高的对白留在画面下方。"><figcaption>镜头停在珍珠上，梵高的对白留在画面下方。</figcaption></figure>
+   </article><article class="spread" data-panel hidden>
+    <div class="copy"><h3>闭上眼，也该认出梵高</h3><h4>原来的问题</h4><p>中文梵高听起来像个小女孩，英文同一角色有时又像换了一个人。声音和头像给出了互相矛盾的信号。</p><h4>我的调整</h4><p>我为 28 位角色设定声龄和语气，用同一句台词做中英文盲听对照。选定后，我把音色绑定到人物，换作品、换语言都沿用这个选择。</p></div>
+    <figure class="proof"><img src="assets/apartment-cases/mv-pair-zh.jpg" width="1440" height="900" loading="lazy" alt="从选人到看展，声音也承担认出同行者的任务。"><figcaption>从选人到看展，声音也承担认出同行者的任务。</figcaption><div class="audition">
+  <h4>选角试听　/　同一句话，两种性格</h4>
+  <div class="take">
+    <img alt="" src="assets/apartment-cases/mv-vangogh.png" width="44" height="44" loading="lazy">
+    <div><strong>梵高</strong><span>急切，略带沙感</span></div>
+    <button type="button" data-sample="assets/apartment-cases/mv-vangogh-zh.m4a" data-lang="zh" aria-label="梵高 · 中文" aria-pressed="false">中文</button><button type="button" data-sample="assets/apartment-cases/mv-vangogh-en.m4a" data-lang="en" aria-label="梵高 · 英文" aria-pressed="false">英文</button>
+   </div><div class="take">
+    <img alt="" src="assets/apartment-cases/mv-kusama.png" width="44" height="44" loading="lazy">
+    <div><strong>草间弥生</strong><span>清朗，重音分明</span></div>
+    <button type="button" data-sample="assets/apartment-cases/mv-kusama-zh.m4a" data-lang="zh" aria-label="草间弥生 · 中文" aria-pressed="false">中文</button><button type="button" data-sample="assets/apartment-cases/mv-kusama-en.m4a" data-lang="en" aria-label="草间弥生 · 英文" aria-pressed="false">英文</button>
+   </div>
+  <audio preload="none"></audio>
+  <p class="caption" role="status" lang="zh-CN">再看一眼，这里的影子很有意思。</p>
+ </div></figure>
+   </article><article class="spread" data-panel hidden>
+    <div class="copy"><h3>给第二个人一个接话的理由</h3><h4>原来的问题</h4><p>只给草间弥生一个「重复」的标签，换了鉴赏点，她还是绕回同一种说法。两个人像在分别背展签。</p><h4>我的调整</h4><p>我为 28 位艺术家整理了 112 个鉴赏角度。每段先选作品证据，再挑一段创作经验。第二位要回应前一句里的疑问，提到的作品可以打开对照。</p></div>
+    <figure class="proof"><img src="assets/apartment-cases/mv-compare-zh.jpg" width="1440" height="900" loading="lazy" alt="把《卧室》和维米尔的原作并排，让观众核对两种处理阴影的方式。"><figcaption>把《卧室》和维米尔的原作并排，让观众核对两种处理阴影的方式。</figcaption></figure>
+   </article><article class="spread" data-panel hidden>
+    <div class="copy"><h3>车轮的重点怎么成了背景墙？</h3><h4>原来的问题</h4><p>用分析绘画的方法看《自行车轮》，导览花了几句话比较照片里墙面的蓝色和明暗，却跳过了车轮与凳子的连接。</p><h4>我的调整</h4><p>我把绘画与立体作品的导赏路径分开。给器物、雕塑和建筑安排观察顺序，让镜头沿着连接、支撑和使用方式走。</p></div>
+    <figure class="proof"><img src="assets/apartment-cases/mv-joint-zh.jpg" width="1440" height="900" loading="lazy" alt="新镜头对准前叉插入凳面的连接处。"><figcaption>新镜头对准前叉插入凳面的连接处。</figcaption></figure>
+   </article><article class="spread" data-panel hidden>
+    <div class="copy"><h3>看过一件作品，就能带它去聊</h3><h4>原来的问题</h4><p>我曾让会客厅跟着选展清单走。可一件让人困惑的作品，即使没被选进展览，也值得拿出来聊。</p><h4>我的调整</h4><p>我把看过或收藏的作品做成线索。想和谁聊，就把线索拖给谁，也可以依次点线索和头像。只有明确选择「展出」，作品才会上墙。</p></div>
+    <figure class="proof"><img src="assets/apartment-cases/mv-salon2-zh.jpg" width="1440" height="900" loading="lazy" alt="不知道怎么开口时，桌上的咖啡、信笺和手机各自藏着一个话题。"><figcaption>不知道怎么开口时，桌上的咖啡、信笺和手机各自藏着一个话题。</figcaption></figure>
+   </article>
+  </div>
+ </section>
+ <section id="checks" class="chapter">
+  <div class="lead"><div><p class="folio"><span><b>12</b>验证与反思</span><small lang="en">Validation & Reflection</small></p><h2>从色轮原型<br>到双语美术馆</h2></div><p>我从凭颜色找画的原型做起，完成了《画外》的视觉与交互设计、AI 对话设计和前端开发。网站已在电脑和手机端上线，观众可以邀请 28 位虚拟艺术家中的一到五位，走进 12 个展厅，近看 72 件主线作品。</p></div>
+  <dl class="release-notes">
+   <div>
+    <dt>试用反馈</dt>
+    <dd>试用中，找下一步的箭头很容易让人看丢刚才的细节。我让镜头跟随对白移动，把暂停和回看留在说话者身边。</dd>
+   </div>
+   <div>
+    <dt>作品上传实测</dt>
+    <dd>我隐去 4 件作品的标题和作者，保留了 9 组回答，逐句比对 AI 提到的纹样、结构和图像里的实际位置。</dd>
+   </div>
+   <div>
+    <dt>双语交付</dt>
+    <dd>中英文各 2,473 段配音通过文件核验，合计约 21.3 小时。导览、对话、上传和音色绑定等 39 项自动化测试全部通过。</dd>
+   </div>
+  </dl>
+  <details class="audit">
+   <summary>查看上传样例、配音核验与数据来源</summary>
+   <div class="spread upload-check">
+    <div class="copy">
+     <h3>隐去作品信息之后</h3>
+     <p>在青花双狮头罐的测试里，滨田庄司沿器肩追踪纹带，石涛从卷纹的疏密谈轮廓。我把两段回答放回同一张图上核对，检查两位同行者是否各自指出了能看见的细节。</p>
+     <p class="caption">9 组回答来自项目测试，无法据此推算整体识别准确率。</p>
+     <a class="citation" href="https://www.clevelandart.org/art/1962.154" target="_blank" rel="noopener noreferrer">比对藏品 · 克利夫兰艺术博物馆 ↗</a>
+    </div>
+    <figure class="proof"><img src="assets/apartment-cases/mv-upload-zh.jpg" width="1440" height="900" loading="lazy" alt="上传界面的图像与发送确认流程"><figcaption>访客先预览，再决定是否发送图像供 AI 分析。</figcaption></figure>
+   </div>
+   <table><caption>中英文配音文件核验 · 合计约 21.3 小时</caption>
+    <thead><tr><th scope="col">语言</th><th scope="col">录音数</th><th scope="col">通过检查</th><th scope="col">总时长</th></tr></thead>
+    <tbody><tr><th scope="row">中文</th><td>2,473</td><td>2,473</td><td>12.05 小时</td></tr><tr><th scope="row">英文</th><td>2,473</td><td>2,473</td><td>9.26 小时</td></tr></tbody>
+   </table>
+    <dl class="fields"><div><dt>色轮</dt><dd>从项目取色表按作品编号统计图像。逐点校验 35,131 组颜色值和坐标，确认取色与原图像素相符。</dd></div><div><dt>导览素材</dt><dd>在《戴珍珠耳环的少女》《自行车轮》和青花双狮头罐中各选 3 个细节，每处准备 4 组事实与追问，共 36 组双语素材。</dd></div><div><dt>立体作品</dt><dd>按《立体作品鉴赏手册》逐件计算。72 件作品各 3 个观察点，合计 216 个。</dd></div><div><dt>技术检查</dt><dd>配音时长取自录音清单和文件核验报告。自动化测试覆盖导览、对话、上传和音色绑定。试用反馈与界面调整记录在第 11 章。</dd></div></dl>
+  </details>
+  <div class="final-show" id="final-show">
+   <figure>
+    <img src="assets/apartment-cases/mv-exhibition-zh.jpg" width="1710" height="1055" loading="lazy" alt="成展界面《光落下的三种方式》。星月夜、戴珍珠耳环的少女和青花双狮头罐并排陈列，梵高与草间弥生是受邀的同行者。">
+    <figcaption>我的策展示例　/　《光落下的三种方式》</figcaption>
+   </figure>
+   <div class="closing-copy">
+    <h3>轮到我带他们看展了。</h3>
+    <p>我把《星月夜》《戴珍珠耳环的少女》和一只青花罐放在同一面展墙上。星光在夜空里一圈圈散开，到了少女耳边，收成两笔。再往右看，光顺着罐肩转了个弯。</p>
+    <p>这也是我把「邀请同行者逛我的展」留到最后的原因。进馆时，梵高和草间弥生带我看一颗珍珠。离开前，我用一面展墙告诉他们，我还在哪里看见了光。</p>
+    <div class="actions"><a class="out" href="https://aurorasun1008.github.io/MuseoVivo/" target="_blank" rel="noopener noreferrer">体验《画外》 ↗</a></div>
+   </div>
+  </div>
+ </section>
+</main>
+<footer style="padding-top:36px"><a href="work-zh.html#museo">← 全部作品</a></footer></body></html>

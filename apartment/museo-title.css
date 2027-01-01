@@ -1,0 +1,18 @@
+/* Shared only by the apartment's paper transition and the project heading. */
+.mv-title{
+ display:block;width:max-content;margin:0;padding:0;white-space:nowrap;
+ font:500 clamp(63px,7.05vw,126px)/1.1 Georgia,"Songti SC",STSong,serif;
+ color:#231f1b;letter-spacing:-.055em;text-align:left;text-transform:none
+}
+.mv-title:lang(zh){font-size:clamp(78px,9vw,153px);font-weight:600;letter-spacing:.01em}
+.mv-title i:lang(en){font:italic 400 .45em/1 Georgia,serif;letter-spacing:-.048em;margin-left:-.16em}
+.mv-title i:lang(zh){font:500 .43em/1 "Songti SC",STSong,serif;letter-spacing:0}
+.mv-paper{
+ position:fixed;inset:0;z-index:300;display:grid;place-items:center;pointer-events:none;
+ background-color:#f8f5ed;transform-origin:center bottom;will-change:transform
+}
+@media(max-width:680px){
+ .mv-title{font-size:12.7vw}
+ .mv-title:lang(zh){font-size:17.8vw}
+ .mv-title i:lang(en){font-size:.49em}
+}
