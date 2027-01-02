@@ -222,59 +222,25 @@
  }
 })()
 
-// Keep the glint registered to the artwork, even after a tab change or resize.
+// Reveal each chapter as it enters the viewport.
 ;(()=>{
- const q=s=>document.querySelector(s), motion=matchMedia('(prefers-reduced-motion: reduce)')
- const pearl=document.createElement('i')
- pearl.className='travelling-pearl'
- pearl.setAttribute('aria-hidden','true')
- document.body.append(pearl)
- const board=q('.art-board'), walk=q('.walk'), scene=q('.scene-box'), crop=q('.crop'), wall=q('.final-show img')
- const anchors=[board,scene,crop,wall]
+ const motion=matchMedia('(prefers-reduced-motion: reduce)')
  const rows=[...document.querySelectorAll('main .chapter .lead, .cast-study, .object-plate, .revisions, .final-show')]
  const clamp=v=>Math.min(1,Math.max(0,v))
  const smooth=v=>{const n=clamp(v);return n*n*(3-2*n)}
- let frame,until=0
+ let frame
  function draw(){
   frame=0
-  if(motion.matches){pearl.hidden=true;return}
-  const H=innerHeight,W=document.documentElement.clientWidth
-  const rects=anchors.map(el=>el.getBoundingClientRect())
-  const gap=W>=1060&&H>=560?W-28:Math.min(34,W*.025)
-  let x=gap,y=H*.52,opacity=0,scale=.7
-  const reach=rects.map(r=>r.top+r.height/2)
-  const blend=smooth((H*.52-reach[0])/(reach[3]-reach[0]))
-  y+=H*.06*Math.sin(blend*Math.PI*4)
-  opacity=smooth((H*.8-reach[0])/(H*.25))*smooth((reach[3]-H*.17)/(H*.28))
-  for(let i=0;i<anchors.length;i++){
-   const r=rects[i],mid=reach[i]
-   const dock=smooth(1-Math.abs(mid-H*.52)/(H*.39))
-   if(!dock)continue
-   const image=i===1?q('.keepsake img'):i===2?q('.sheet img'):null
-   const b=image?image.getBoundingClientRect():r
-   const [u,v]=image?[.625,.55]:i===3?[.53,.59]:q('.study').dataset.active==='3'?[.592,.516]:[.36,.58]
-   const targetX=Math.max(r.left,Math.min(r.right,b.left+b.width*u))
-   const targetY=Math.max(r.top,Math.min(r.bottom,b.top+b.height*v))
-   x+=(targetX-x)*dock
-   y+=(targetY-y)*dock-Math.sin(dock*Math.PI)*H*.095
-   scale+=dock*.55
-   opacity*=1-smooth((dock-.80)/.2)
-  }
-  pearl.hidden=opacity<.01
-  pearl.style.opacity=opacity
-  pearl.style.transform='translate3d('+x+'px,'+y+'px,0) translate(-50%,-50%) scale('+scale+')'
+  const H=innerHeight
   for(const row of rows){
    const r=row.getBoundingClientRect()
    if(r.bottom<0||r.top>H+80)continue
    row.style.setProperty('--unfold',smooth((H-r.top)/Math.min(180,H*.23)))
   }
-  if(performance.now()<until)queue()
  }
- function queue(){if(!frame)frame=requestAnimationFrame(draw)}
- function track(){until=performance.now()+920;queue()}
+ function queue(){if(!motion.matches&&!frame)frame=requestAnimationFrame(draw)}
  for(const type of ['scroll','resize','pageshow'])addEventListener(type,queue,{passive:true})
- document.addEventListener('mvchange',track,true)
- walk.addEventListener('click',track)
+ document.addEventListener('mvchange',queue,true)
  motion.addEventListener('change',queue)
  new ResizeObserver(queue).observe(document.body)
  queue()

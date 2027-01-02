@@ -139,11 +139,9 @@
  .walk .hang button{text-align:center}
  .layer-tools{margin-top:7px}
 }
-.travelling-pearl{position:fixed;top:0;left:0;pointer-events:none;z-index:4;width:clamp(9px,1.12vw,18px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle at 32% 24%,white 8%,#ffefcc 27%,#ae8463 67%,#fff1d8 84%);box-shadow:0 0 0 1px #78432350,0 0 13px #f5bf6fbb;opacity:0}
 @media(prefers-reduced-motion:no-preference){
  :is(.chapter .lead,.cast-study,.object-plate,.revisions,.final-show)>:first-child{
   translate:0 calc(19px * (1 - var(--unfold,1)));opacity:calc(.52 + .48 * var(--unfold,1))
  }
  .chapter .lead>p{translate:0 calc(30px * (1 - var(--unfold,1)))}
 }
-@media(prefers-reduced-motion:reduce){.travelling-pearl{display:none}}
