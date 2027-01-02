@@ -1,10 +1,10 @@
 import {makeRail} from './plantpal-rail.js?v=75'
-import {makeIntro} from './plantpal-intro.js?v=75'
+import {makeIntro} from './plantpal-intro.js?v=77'
 import {makeProof} from './plantpal-proof.js?v=75'
 import {makeMap} from './plantpal-map.js?v=75'
 import {makeScenes} from './plantpal-scenes.js?v=75'
 
-import {setupVideos} from './plantpal-videos.js?v=75'
+import {setupVideos} from './plantpal-videos.js?v=77'
 
 const $=s=>document.querySelector(s)
 const all=s=>[...document.querySelectorAll(s)]

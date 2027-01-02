@@ -208,7 +208,10 @@ function setState(next){
  room?.motion(next==='intro'||next==='entering')
  walk.reset(next==='inside'?eye:null,room)
  guide.removeAttribute('data-walk')
- if(state==='intro'&&next!=='intro')finishLift()
+ if(state==='intro'&&next!=='intro'){
+  finishLift()
+  document.dispatchEvent(new Event('lift-stop'))
+ }
  state=next;body.className=state
  updateDirections()
  if(state!=='inside')spots.forEach(b=>b.hidden=true)
@@ -265,7 +268,12 @@ function finishLift(){
  if(!arrived)document.dispatchEvent(new Event('lift-end'))
  arrived=true
 }
+// Sound follows rendered camera time, including the worker's head start.
+function openingPosition(ms){
+ document.dispatchEvent(new CustomEvent('lift-position',{detail:ms}))
+}
 function openingFrame(t){
+ openingPosition(t*11000)
  if(t>=.735)finishLift()
  if(t<.735){
   room.fly(t/.735)
@@ -572,7 +580,9 @@ function startLift(){
     clearTimeout(timer)
     cancelStart=null
     if(!start){stopStreet();resolve();return}
-    resolve(()=>Math.min(4550,Math.max(0,performance.timeOrigin+performance.now()-start)))
+    const lead=()=>Math.min(4550,Math.max(0,performance.timeOrigin+performance.now()-start))
+    if(state==='intro')openingPosition(lead())
+    resolve(lead)
    }
    const canvas=lift.transferControlToOffscreen()
    street.postMessage({canvas,...streetSize()},[canvas])

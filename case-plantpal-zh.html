@@ -10,7 +10,7 @@
 <link rel="stylesheet" href="plantpal-case.css?v=75">
 <script defer src="plantpal-case.js?v=75"></script>
 <script defer data-sound-control src="apartment/elevator.js?v=75"></script>
-<link rel="stylesheet" href="case-shelf.css?v=56"><script defer src="case-rooms.js?v=18"></script><link rel="stylesheet" href="plantpal-expo.css?v=75"><script type="module" src="plantpal-expo.js?v=75"></script><link rel="stylesheet" href="plantpal-intro.css?v=75">
+<link rel="stylesheet" href="case-shelf.css?v=56"><script defer src="case-rooms.js?v=18"></script><link rel="stylesheet" href="plantpal-expo.css?v=75"><script type="module" src="plantpal-expo.js?v=77"></script><link rel="stylesheet" href="plantpal-intro.css?v=77">
 <link rel="stylesheet" href="plantpal-tour.css?v=75">
 <link rel="stylesheet" href="plantpal-proof.css?v=75">
 <link rel="stylesheet" href="plantpal-map.css?v=75">
@@ -46,22 +46,29 @@
 <dialog id="section-menu" aria-label="项目章节"><button type="button" aria-label="关闭">×</button></dialog>
 <main>
 <section id="overview">
-<div class="cover">
-<h1>Plant<em>Pal</em></h1>
-<div class="lead">
-<small><i></i> SCAD MVP LAB　 /　 产品设计</small>
-
-<p>哪一盆该浇水了？<br>拍照识别植物，记录每次养护。</p>
-<div class="actions"><a class="cta" href="https://grounded-stack-321448.framer.app/" target="_blank" rel="noopener">体验 PlantPal　↗</a><a href="#tour">产品演示　↓</a></div>
-</div>
-<a class="phone hero" href="#tour"><img src="assets/plantpal-current/garden.png" alt="查看花园演示"></a>
-</div>
-<div id="contribution">
-<div><small>我的角色</small>独立产品设计师</div>
-<div><small>项目周期</small>8 周</div>
-<div><small>产品平台</small>移动端网页</div>
-<div><small>设计与开发</small>Figma · Framer · Supabase · OpenAI</div>
-</div>
+ <div class="intro-copy">
+  <h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+   <circle cx="16" cy="16" r="15" fill="#b8dbae"/>
+   <path d="M14 27C14 16 17 10 26 7C26 15 22 19 15 19M14 23C14 14 10 11 4 11C4 17 8 21 14 21" fill="none" stroke="#133e2d" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>PlantPal</h1>
+  <h2>从第一次浇水<br>到第一片新叶</h2>
+  <p>窗边的吊兰今天该浇水，客厅的龟背竹还不急。PlantPal 的每条提醒都带着照片，让你一眼就能认出要浇的那一盆。</p>
+  <div class="actions">
+   <a href="https://grounded-stack-321448.framer.app/" target="_blank" rel="noopener">体验 PlantPal<svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M4 3h9v9"/></svg></a>
+   <a href="#tour">产品演示</a>
+  </div>
+  <div id="contribution">SCAD MVP Lab · 独立产品设计师 · 8 周 · 移动端网页<br>Figma · Framer · Supabase · OpenAI</div>
+  <button class="intro-tour" type="button" aria-haspopup="dialog" aria-label="播放添加植物和浇水的完整演示，17 秒">
+   <svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><path d="M16 12 28 20 16 28Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+   <span>0:17</span>
+  </button>
+ </div>
+ <div class="intro-film">
+  <div class="preview-display"></div>
+  <div class="preview-controls" role="group" aria-label="切换手机演示">
+   <button type="button" class="preview-toggle"></button>
+  </div>
+ </div>
 </section>
 <div class="paper-source"><div id="paper-content">
 <div class="story" id="product-story">

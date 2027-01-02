@@ -19,6 +19,7 @@
  const homePage=/\/(?:index(?:-zh)?(?:\.html)?)?$/.test(here.pathname)
  const soundControl=homePage||document.currentScript?.hasAttribute('data-sound-control')
  const pref='apt-sun-city-muted'
+ let syncArrival
  let mixer,volume,music,button,away=false,muted=false,ascending=false,transferring=false
  const buffers=new Map()
  function readMute(){try{muted=localStorage.getItem(pref)==='yes'}catch{}}
@@ -27,10 +28,14 @@
   if(!button)return
   const on=!muted&&mixer?.state==='running'
   button.setAttribute('aria-pressed',String(!!on))
+  if(homePage){
+   button.toggleAttribute('data-invite',!on&&!muted)
+   button.setAttribute('aria-label',root.lang.startsWith('zh')?(on?'静音':'开启声音'):(on?'Mute':'Turn on sound'))
+  }
   button.querySelector('path:last-child').setAttribute('d',on?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6')
  }
  function level(){
-  if(volume)volume.gain.setTargetAtTime(muted||away?0:ascending||transferring ? .075 : .2,mixer.currentTime,.16)
+  if(volume)volume.gain.setTargetAtTime(muted||away?0:ascending ? .034 : transferring ? .075 : .2,mixer.currentTime,.16)
   sync()
  }
  function start(){
@@ -38,7 +43,7 @@
   try{
    if(!mixer){
     mixer=new AudioContext()
-    mixer.onstatechange=sync
+    mixer.onstatechange=()=>{sync();syncArrival?.()}
     if(homePage&&!reduced.matches){
      for(const id of ['signal-glitch','signal-warp'])sample(id).catch(()=>{})
     }
@@ -52,6 +57,7 @@
      track.buffer=buffer;track.loop=true;track.connect(volume);track.start()
     }).catch(()=>{music=false})
    }
+   syncArrival?.()
    level()
   }catch{}
  }
@@ -59,7 +65,7 @@
   if(!buffers.has(id))buffers.set(id,fetch('apartment/'+id+'.mp3').then(r=>r.arrayBuffer()).then(b=>mixer.decodeAudioData(b)).catch(e=>{buffers.delete(id);throw e}))
   return buffers.get(id)
  }
- async function cue(id,long=false){
+ async function cue(id){
   readMute()
   if(muted||document.hidden)return
   start()
@@ -69,10 +75,10 @@
    if(muted||document.hidden||performance.now()-time>900||mixer.state!=='running')return
    const node=mixer.createBufferSource(),gain=mixer.createGain(),now=mixer.currentTime
    node.buffer=buffer;node.connect(gain);gain.connect(mixer.destination)
-   const bell=id==='bell',duration=bell?buffer.duration:long?3:1.12
+   const bell=id==='bell',duration=bell?buffer.duration:1.12
    gain.gain.value=bell ? .32 : .37
    gain.gain.setTargetAtTime(0,now+duration-.25,.07)
-   node.start(now,bell||long?0:.45,duration)
+   node.start(now,bell?0:.45,duration)
   }catch{}
  }
  function depart(){
@@ -93,7 +99,8 @@
    button.onclick=()=>{
     muted=button.getAttribute('aria-pressed')==='true'
     try{localStorage.setItem(pref,muted?'yes':'no')}catch{}
-    if(!muted)start()
+    if(muted)syncArrival?.()
+    else start()
     level()
     if(muted)setTimeout(()=>{if(muted)mixer?.suspend()},400)
    }
@@ -131,8 +138,58 @@
     },{once:true})
    }catch(error){console.warn('Project sound unavailable',error)}
   })
-  document.addEventListener('lift-start',()=>{ascending=true;cue('ride',true)})
-  document.addEventListener('lift-end',()=>{if(ascending&&!away)cue('bell');ascending=false;level()})
+  // The exterior tracking shot has its own sound. Door rides between pages
+  // still use the short mechanical cue and the landing bell.
+  let opening=false,loading=false,bed,origin,voice
+  function fadeArrival(){
+   if(!voice)return
+   const now=mixer.currentTime
+   voice.gain.gain.setTargetAtTime(0,now,.025)
+   voice.node.stop(now+.14)
+   voice=null
+  }
+  syncArrival=()=>{
+   if(!opening||away||muted||document.hidden){fadeArrival();return}
+   if(!mixer)return
+   if(!loading){
+    loading=true
+    sample('arrival').then(buffer=>{
+     if(opening){bed=buffer;syncArrival()}
+    }).catch(()=>{}) // An unavailable effect must never block the camera.
+   }
+   if(!bed||origin==null||mixer.state!=='running')return
+   const offset=(performance.now()-origin)/1000
+   const now=mixer.currentTime
+   // Unblocking sound partway through the flight joins the current shot.
+   if(voice&&Math.abs(now-voice.origin-offset)<.4)return
+   fadeArrival()
+   if(offset>=bed.duration-.1)return
+   const node=mixer.createBufferSource(),gain=mixer.createGain()
+   node.buffer=bed
+   node.connect(gain);gain.connect(mixer.destination)
+   gain.gain.value=0
+   gain.gain.setTargetAtTime(.65,now,.035)
+   node.start(now,Math.max(0,offset))
+   voice={node,gain,origin:now-offset}
+  }
+  document.addEventListener('lift-start',()=>{
+   opening=ascending=true
+   level()
+   syncArrival()
+  },{once:true})
+  document.addEventListener('lift-position',event=>{
+   origin=performance.now()-event.detail
+   syncArrival()
+  })
+  document.addEventListener('visibilitychange',()=>{
+   if(document.hidden){origin=null;fadeArrival()}
+  })
+  document.addEventListener('lift-end',()=>{ascending=false;level()})
+  document.addEventListener('lift-stop',()=>{
+   opening=false;origin=bed=null;fadeArrival()
+   buffers.delete('arrival')
+  })
+  addEventListener('pagehide',fadeArrival)
  }
  document.addEventListener('visibilitychange',()=>{
   if(document.hidden)mixer?.suspend().catch(()=>{})
