@@ -19,7 +19,7 @@ body>header{position:absolute;z-index:3;color:#151413}
  :root[data-theme=museo]{--sheet:calc(100vw - 96px)}
 }
 @media(max-width:990px){
- :root[data-theme=museo]{--mast-end:calc(var(--mast-y) + 168px);--heading:26px;--body:14px}
+ :root[data-theme=museo]{--mast-end:calc(var(--mast-y) + 56px);--heading:26px;--body:14px}
 }
 @media(max-width:760px){
  :root[data-theme=museo]{--sheet:calc(100vw - 48px);--body:15px}
@@ -223,25 +223,37 @@ main .chapter .lead>p{margin:14px auto 0;max-width:42em;text-wrap:balance}
  #visual .layer-plate{width:min(100%,74svh)}
 }
 
-/* A quiet rose masthead and one chapter list, docked or folded. */
-body>header{color:#ad3466}
-body>header #logo{font:600 clamp(21px,2.3vw,38px)/1 Arial,sans-serif;letter-spacing:-.045em}
-body>header nav{font-size:clamp(12px,1vw,14px)}
-body>header nav>*{opacity:1;padding-block:4px}
-body>header nav a,body>header #home-sound{color:inherit}
-body>header :is(a,#home-sound):is(:hover,:focus-visible){color:#851141}
-body>header nav .mv-contact{display:flex;align-items:center;margin-right:-5px;padding:0}
-.mv-contact a{display:grid;place-items:center;width:28px;height:30px}
+/* A compact masthead and one chapter list, docked or folded. */
+body>header{color:#252422;align-items:center}
+body>header #logo{font:600 clamp(21px,2.3vw,38px)/1 Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+body>header nav{flex-flow:row nowrap;align-items:center;gap:clamp(12px,1.15vw,20px);font-size:clamp(12px,1vw,14px)}
+body>header nav>*{opacity:1;padding-block:0}
+body>header nav a,body>header #home-sound{color:inherit;display:grid;place-items:center;min-height:34px}
+body>header #home-sound{min-width:30px;margin:0 -5px 0 0;padding:0}
+body>header #lang{margin:0;font-size:.92em}
+body>header :is(a,#home-sound):is(:hover,:focus-visible){color:#545350}
+body>header nav .mv-contact{display:flex;align-items:center;gap:4px}
+.mv-contact a{width:28px}
+@media(max-width:480px){
+ body>header nav{gap:7px}
+ body>header nav .mv-contact{gap:0}
+ body>header #home-sound{min-width:27px}
+}
+@media(max-width:365px){
+ body>header #logo{font-size:18px}
+ body>header nav{font-size:11px;gap:4px}
+ .mv-contact a{width:25px}
+}
 #mv-drawer{position:fixed;inset:0 auto 0 0;margin:0;padding:16px 22px;width:min(220px,82vw);height:100dvh;max-height:100dvh;overscroll-behavior:contain;color:var(--ink);background:var(--paper);border:none}
 #mv-drawer::backdrop{background:#10201e58}
 #mv-drawer form{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 #mv-drawer button{font-size:22px;width:40px;height:40px}
 body:has(#mv-drawer[open]){overflow:hidden}
-.mv-edge{position:fixed;left:0;top:50%;z-index:5;display:grid;place-items:center;width:23px;height:42px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:var(--paper);color:#ad3466}
+.mv-edge{position:fixed;left:0;top:50%;z-index:5;display:grid;place-items:center;width:23px;height:42px;border:1px solid var(--line);border-left:0;border-radius:0 8px 8px 0;background:var(--paper);color:#252422}
 .mv-rail{font:400 14px/1.28 var(--text);color:var(--muted)}
 .mv-rail a{display:flex;align-items:center;gap:9px;min-height:42px}
 .mv-rail b{font-weight:500;font-variant-numeric:tabular-nums}
-.mv-rail a:is([aria-current],:hover,:focus-visible){color:#aa315e;font-weight:650}
+.mv-rail a:is([aria-current],:hover,:focus-visible){color:var(--copper);font-weight:650}
 .arriving .mv-rail,.arriving .mv-edge{visibility:hidden}
 @media(min-width:1060px) and (min-height:560px){
  :root[data-theme=museo]{

@@ -2,14 +2,26 @@
 .reading .paper-source{padding-bottom:0}
 #paper-content,#paper-content #product-story{--gap:0px;gap:0}
 
-body>header{color:#ad3466}
-body>header #logo{font:600 clamp(21px,2.3vw,38px)/1 Arial,sans-serif;letter-spacing:-.045em}
-body>header nav{font-size:clamp(12px,1vw,14px)}
-body>header nav>*{opacity:1;padding-block:4px}
-body>header nav a,body>header #home-sound{color:inherit}
-body>header :is(a,#home-sound):is(:hover,:focus-visible){color:#851141}
-body>header nav .pp-contact{display:flex;align-items:center;margin-right:-5px;padding:0}
-.pp-contact a{display:grid;place-items:center;width:28px;height:30px}
+body>header{color:#252422;align-items:center}
+body>header #logo{font:600 clamp(21px,2.3vw,38px)/1 Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap}
+body>header nav{flex-flow:row nowrap;align-items:center;gap:clamp(12px,1.15vw,20px);font-size:clamp(12px,1vw,14px)}
+body>header nav>*{opacity:1;padding-block:0}
+body>header nav a,body>header #home-sound{color:inherit;display:grid;place-items:center;min-height:34px}
+body>header #home-sound{min-width:30px;margin:0 -5px 0 0;padding:0}
+body>header #lang{margin:0;font-size:.92em}
+body>header :is(a,#home-sound):is(:hover,:focus-visible){color:#545350}
+body>header nav .pp-contact{display:flex;align-items:center;gap:4px}
+.pp-contact a{width:28px}
+@media(max-width:480px){
+ body>header nav{gap:7px}
+ body>header nav .pp-contact{gap:0}
+ body>header #home-sound{min-width:27px}
+}
+@media(max-width:365px){
+ body>header #logo{font-size:18px}
+ body>header nav{font-size:11px;gap:4px}
+ .pp-contact a{width:25px}
+}
 
 /* The page centre excludes the chapter rail. Keep the colour bands full bleed. */
 @media(min-width:1060px) and (min-height:531px){
