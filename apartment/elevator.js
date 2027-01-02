@@ -20,7 +20,7 @@
  const soundControl=homePage||document.currentScript?.hasAttribute('data-sound-control')
  const pref='apt-sun-city-muted'
  let syncArrival
- let mixer,volume,music,button,away=false,muted=false,ascending=false,transferring=false
+ let mixer,volume,music,button,away=false,muted=false,ascending=false,transferring=false,filmOpen=false
  const buffers=new Map()
  function readMute(){try{muted=localStorage.getItem(pref)==='yes'}catch{}}
  readMute()
@@ -35,7 +35,7 @@
   button.querySelector('path:last-child').setAttribute('d',on?'M16 8q4 4 0 8M19 5q7 7 0 14':'M16 9l6 6m0-6-6 6')
  }
  function level(){
-  if(volume)volume.gain.setTargetAtTime(muted||away?0:ascending ? .034 : transferring ? .075 : .2,mixer.currentTime,.16)
+  if(volume)volume.gain.setTargetAtTime(muted||away||filmOpen?0:ascending ? .034 : transferring ? .075 : .2,mixer.currentTime,filmOpen ? .025 : .16)
   sync()
  }
  function start(){
@@ -89,6 +89,12 @@
   readMute();away=false;start();level()
  }
  if(soundControl){
+  // The film has its own controls. Keep the apartment preference intact.
+  if(!homePage)document.addEventListener('apartment-film',({detail:player})=>{
+   filmOpen=!!player
+   if(player){readMute();player.muted=muted}
+   level()
+  })
   document.addEventListener('DOMContentLoaded',()=>{
    button=document.createElement('button')
    button.id='home-sound'

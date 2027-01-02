@@ -36,18 +36,24 @@
  font:400 clamp(12px,1.13vw,14px)/1.7 var(--text);color:var(--intro-muted)
 }
 #overview .intro-tour{
- display:grid;place-items:center;position:relative;overflow:hidden;margin-top:calc(1.35 * var(--intro-gap));
- width:clamp(144px,21svh,210px);aspect-ratio:16/9;border-radius:12px;
- background:#37533d url(assets/plantpal-current/journal-gallery.png) center 32%/112% auto no-repeat
+ display:block;position:relative;margin-top:calc(1.35 * var(--intro-gap));
+ width:clamp(168px,21svh,210px);border-radius:12px;background:transparent;color:white
 }
-#overview .intro-tour svg{
- width:22%;height:auto;border-radius:22%;background:var(--paper);color:#363931;
- box-shadow:0 3px 12px #13230a26;transition:transform .23s
+#overview .film-frame{
+ display:grid;place-items:center;position:relative;overflow:hidden;
+ aspect-ratio:16/9;background:#37533d;border-radius:inherit
 }
-#overview .intro-tour span{
- position:absolute;bottom:6px;right:7px;
- background:#10170dc4;color:white;font:500 11px/1.4 var(--text);padding:1px 5px;border-radius:4px
+#overview .film-frame img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#overview .film-frame svg{
+ position:relative;width:20%;height:auto;border-radius:24%;background:var(--paper);
+ color:#263e34;box-shadow:0 3px 12px #13230a26;transition:transform .23s
 }
+#overview .film-caption{
+ display:flex;align-items:center;justify-content:space-between;gap:10px;
+ position:absolute;inset:auto 0 0;padding:15px 10px 7px;border-radius:0 0 12px 12px;
+ background:linear-gradient(transparent,#07170cd9);font:550 12px/1.25 var(--text)
+}
+#overview .film-caption time{font-size:11px;font-variant-numeric:tabular-nums}
 #overview .intro-film{
  width:min(100%,clamp(270px,min(71svh,var(--page) - 96px),742px) * 390 / 844);
  justify-self:center
@@ -83,17 +89,19 @@
 }
 @media(max-height:740px) and (min-width:701px){
  #overview{--intro-gap:15px}
- #overview .intro-tour{width:136px}
+ #overview .intro-tour{width:150px}
  #overview .intro-copy p{font-size:15px;line-height:1.55}
  #overview #contribution{font-size:12px}
 }
 @media(max-width:700px), (max-height:650px){
  #overview .intro-tour{
-  display:inline-flex;gap:7px;width:auto;min-height:32px;aspect-ratio:auto;
-  margin-top:6px;background:none;color:var(--intro-muted);border-radius:4px
+  display:flex;align-items:center;gap:10px;width:max-content;min-height:44px;
+  margin-top:6px;color:var(--ink);border-radius:7px
  }
- #overview .intro-tour svg{width:24px;background:#e6e5dd;border-radius:50%;box-shadow:none}
- #overview .intro-tour span{position:static;background:none;color:inherit;font-size:12px;padding:0}
+ #overview .film-frame{width:64px}
+ #overview .film-frame svg{width:21px}
+ #overview .film-caption{position:static;padding:0;background:none}
+ #overview .film-caption time{color:var(--intro-muted)}
 }
 /* The compact, single-row masthead leaves more space for the phone.
    Clip its backdrop on the cover only, keeping article anchor offsets stable. */
@@ -112,19 +120,16 @@
  #overview h1{font-size:19px;gap:6px}
  #overview h2,#overview h2:lang(zh){font-size:clamp(28px,8.2vw,36px)}
  #overview .intro-copy p,#overview .intro-copy p:lang(zh){font-size:14px;line-height:1.55}
- #overview .intro-copy{display:grid;grid-template-columns:1fr auto;align-items:center}
- #overview .intro-copy :is(h1,h2,p,#contribution){grid-column:1/-1}
  #overview .actions{gap:8px;flex-wrap:wrap}
- #overview .intro-tour{grid-area:4 / 2;margin-top:var(--intro-gap);gap:4px}
+ #overview .intro-tour{margin-top:8px}
  #overview .actions a{min-height:37px;padding:8px 12px;gap:6px;font-size:13px}
  #overview #contribution{font-size:11.5px}
- #overview .intro-film{width:calc(clamp(282px,var(--page) - 367px,446px) * 390 / 844)}
+ #overview .intro-film{width:calc(clamp(264px,var(--page) - 419px,420px) * 390 / 844)}
  #overview .preview-controls{margin-top:3px;gap:1px}
  #overview .preview-controls button{width:30px;height:34px}
 }
 @media(max-width:370px){
  #overview{width:calc(100% - 68px);margin-left:41px}
- #overview .intro-tour span{display:none}
  #overview .actions a{padding-inline:9px;font-size:12px}
 }
 @media(max-height:530px){

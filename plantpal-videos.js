@@ -55,12 +55,18 @@ export function setupVideos(zh) {
    update(group)
   }
  }
- function enlarge(src,name){
+ const tour=document.querySelector('.intro-tour')
+ function enlarge(src,name,film=false){
   viewer.setAttribute('aria-label',name)
+  viewer.classList.toggle('is-film',film)
+  if(film)player.poster=tour.querySelector('img').src
+  else player.removeAttribute('poster')
   if(player.src!==src)player.src=src
-  player.muted=true
+  player.loop=!film
+  player.defaultMuted=player.muted=!film
   player.currentTime=0
   viewer.showModal()
+  if(film)document.dispatchEvent(new CustomEvent('apartment-film',{detail:player}))
   refresh()
   player.play().catch(()=>{}) // Native controls remain available in low power mode.
  }
@@ -68,11 +74,19 @@ export function setupVideos(zh) {
   const button=clip.closest('button')
   button.onclick=()=>enlarge(clip.src,button.getAttribute('aria-label'))
  }
- const tour=document.querySelector('.intro-tour')
- tour.onclick=()=>enlarge(demo.src,tour.getAttribute('aria-label'))
+ tour.onclick=()=>enlarge(tour.dataset.film,tour.getAttribute('aria-label'),true)
  viewer.onclick=e=>{if(e.target!==player)viewer.close()}
- viewer.onclose=()=>{player.pause();refresh()}
- const dialogs=new MutationObserver(refresh)
+ const dialogs=new MutationObserver(()=>{
+  // Pause in the same turn as dismissal, before a visible phone demo resumes.
+  if(!viewer.open){
+   player.pause()
+   if(viewer.classList.contains('is-film')){
+    viewer.classList.remove('is-film')
+    document.dispatchEvent(new CustomEvent('apartment-film'))
+   }
+  }
+  refresh()
+ })
  for(const node of document.querySelectorAll('dialog'))dialogs.observe(node,{attributes:true,attributeFilter:['open']})
  // Some browsers defer even silent playback until the first gesture.
  function retry(event){

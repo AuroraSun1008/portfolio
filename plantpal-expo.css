@@ -3,6 +3,11 @@
 #movie{padding:0;border:none;background:transparent;margin:auto}
 #movie::backdrop{background:#050713e8}
 #movie video{display:block;width:min(90vw,41svh);border-radius:18px}
+#movie.is-film{max-width:none;max-height:none}
+#movie.is-film video{
+ width:min(92vw,calc((100svh - 128px) * 16 / 9),1280px);aspect-ratio:16/9;
+ object-fit:contain;background:#0e110e;border-radius:clamp(8px,1.4vw,18px)
+}
 #movie button{position:fixed;top:16px;right:16px;background:white;color:black;border-radius:50%;width:44px;height:44px;font-size:24px}
 body:has(#movie[open]){overflow:hidden}
 
