@@ -1,156 +1,78 @@
 <!doctype html>
-<html lang="en" data-theme="cafe" style="--tint:#eee2d6" >
-<head>
- <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
- <title>Sun Café | Aurora Sun</title><meta name="description" content="Where would you reach first at an espresso bar? I used the apartment’s coffee corner to sketch a sequence where each tool gives a clue about what to do next.">
- <link rel="icon" href="assets/voyage/home.webp"><link rel="alternate" hreflang="en" href="case-cafe.html"><link rel="alternate" hreflang="zh-CN" href="case-cafe-zh.html">
- <link rel="stylesheet" href="assets/fonts/figtree/font.css"><link rel="stylesheet" href="case-book.css?v=17">
- <script src="case-book.js?v=19" defer></script>
- <link rel="stylesheet" href="case-evidence.css?v=19"><script src="case-evidence.js?v=19" defer></script>
- <link rel="stylesheet" href="case-rooms.css?v=18"><script src="case-rooms.js?v=18" defer></script>
- <link rel="stylesheet" href="./apartment/elevator.css?v=75"><script src="./apartment/elevator.js?v=75"></script></head><body>
- <header><div class="bar"><a class="brand" href="index.html?intro=0" aria-label="Back to apartment"><svg class="apt-sun" aria-hidden="true" viewBox="0 0 40 40" width="32" height="32"><g stroke="#ed671f" stroke-width="2.2" stroke-linecap="round"><path transform="rotate(0 20 20)" d="M20 2v4"/><path transform="rotate(36 20 20)" d="M20 2v4"/><path transform="rotate(72 20 20)" d="M20 2v4"/><path transform="rotate(108 20 20)" d="M20 2v4"/><path transform="rotate(144 20 20)" d="M20 2v4"/><path transform="rotate(180 20 20)" d="M20 2v4"/><path transform="rotate(216 20 20)" d="M20 2v4"/><path transform="rotate(252 20 20)" d="M20 2v4"/><path transform="rotate(288 20 20)" d="M20 2v4"/><path transform="rotate(324 20 20)" d="M20 2v4"/></g><circle cx="20" cy="20" r="11.5" fill="#ff9138"/><g fill="#492313"><circle cx="16.5" cy="18" r="1.4"/><circle cx="23.5" cy="18" r="1.4"/></g><path d="M16.8 22q3.2 4 6.4 0" fill="none" stroke="#492313" stroke-linecap="round" stroke-width="1.6"/></svg> AURORA SUN</a>
- <details><summary>Chapters</summary><nav><a href="#cover">Sun Café</a><a href="#contribution">My contribution & business rationale</a><a href="#leaf-2"><span>01</span>Context</a><a href="#leaf-3"><span>02</span>Observations</a><a href="#leaf-4"><span>03</span>Design choices</a><a href="#leaf-5"><span>04</span>Experience</a><a href="#leaf-6"><span>05</span>Reflection</a><a href="#shelf">All projects</a></nav></details>
- <a href="#shelf" class="catalog">All work</a><a href="about.html" class="about">About</a>
- <a id="lang" href="case-cafe-zh.html">中文</a></div><div class="progress"></div></header>
- <main><section id="cover">
- <div class="intro"><a class="location" href="index.html?intro=0&amp;room=cafe">APT. SUN <span> / </span> Kitchen · Espresso bar ↗</a>
- <h1>Sun Café</h1><p>Where would you reach first at an espresso bar? I used the apartment’s coffee corner to sketch a sequence where each tool gives a clue about what to do next.</p><dl><div><dt>Platform</dt><dd>Web experience · Virtual coffee bar</dd></div><div><dt>My role</dt><dd>Bar scene, interaction sequence and feedback sketch</dd></div><div><dt>Scope</dt><dd>Concept · Three-step interaction sketch</dd></div></dl>
- <div class="actions"><a class="primary" href="#leaf-2">Read case study ↓</a><a href="#leaf-5">Try sketch ↓</a></div></div>
- <div id="case-stage" class="stage "><div class="apt-view"><img src="assets/apartment-rooms/cafe.jpg" alt="" fetchpriority="high"></div><div class="apt-work"><a class="enlarge" href="./assets/apartment-cases/c-bar.jpg" aria-label="Enlarge · Sun Café"><img style="aspect-ratio:auto 2250 / 1440"  src="./assets/apartment-cases/c-bar.jpg" alt="Sun Café"></a></div><div class="apt-tools"><button id="room-toggle" aria-controls="case-stage" aria-pressed="false" data-alt="Show room">View screens</button><a class="visit" href="index.html?intro=0&amp;room=cafe">Enter room ↗</a></div></div></section>
- <div class="route"><a href="#leaf-2"><span>01</span>Context</a><a href="#leaf-3"><span>02</span>Observations</a><a href="#leaf-4"><span>03</span>Design choices</a><a href="#leaf-5"><span>04</span>Experience</a><a href="#leaf-6"><span>05</span>Reflection</a></div>
- <section class="spread" id="leaf-2" data-part="0">
-   <div class="words">
-    <div class="kicker"><span>01</span>Context</div>
-    <h2>Where does the first cup start?</h2>
-    <p>The twin gauges catch my eye as I approach the counter. For the first interaction, though, I want someone to find the grinder on the right. That gap between what draws attention and what comes first gave me a brief.</p>
-
-
-   </div>
-   <div class="gallery">
-
-   <figure id="item-0-0" ><div class="plate"><a class="enlarge" href="./assets/apartment-cases/c-side.jpg" aria-label="Enlarge · The two machines from the side"><img style="aspect-ratio:auto 2025 / 1296" loading="lazy" src="./assets/apartment-cases/c-side.jpg" alt="The two machines from the side"></a></div><figcaption><b>FIG. 01</b> The two machines from the side</figcaption></figure>
-   </div><div class="case-value" id="contribution"><div><h3>Testing a lesson in three moves</h3><p>I made a sequence sketch of the apartment café, using changes in the portafilter basket to cue each action.</p></div><div><h3>Business rationale</h3><p>A small sketch can reveal where beginners need instruction before committing to a full 3D simulation.</p></div><div><h3>How I’d measure value</h3><p>I’d observe where beginners pause, how often they ask for help and whether they can repeat the sequence independently.</p></div></div></section>
-<section class="spread" id="leaf-3" data-part="1">
-   <div class="words">
-    <div class="kicker"><span>02</span>Observations</div>
-    <h2>Follow the portafilter</h2>
-    <p>The grinder, tamping area and group head are separate stations. One thing travels through all three, the basket in the portafilter. Keeping it in view would let someone read their progress from the coffee inside.</p>
-
-
-   </div>
-   <div class="gallery">
-   <div class="steps" role="group" aria-label="Select view"><button aria-pressed="true" aria-controls="item-1-0">Grinder and dosing cup</button><button aria-pressed="false" aria-controls="item-1-1">Group heads and handles</button></div>
-   <figure id="item-1-0" ><div class="plate"><a class="enlarge" href="./assets/apartment-cases/c-grinder.jpg" aria-label="Enlarge · Grinder and dosing cup"><img style="aspect-ratio:auto 2025 / 1296" loading="lazy" src="./assets/apartment-cases/c-grinder.jpg" alt="Grinder and dosing cup"></a></div><figcaption><b>FIG. 02 / 01</b> Grinder and dosing cup</figcaption></figure><figure id="item-1-1" hidden><div class="plate"><a class="enlarge" href="./assets/apartment-cases/c-machine.jpg" aria-label="Enlarge · Group heads and handles"><img style="aspect-ratio:auto 2250 / 1440" loading="lazy" src="./assets/apartment-cases/c-machine.jpg" alt="Group heads and handles"></a></div><figcaption><b>FIG. 02 / 02</b> Group heads and handles</figcaption></figure>
-   </div></section>
-<section class="spread" id="leaf-4" data-part="2">
-   <div class="words">
-    <div class="kicker"><span>03</span>Design choices</div>
-    <h2>Make the result of each action visible</h2>
-    <p>A mound of grounds appears after grinding. Tamping leaves a level surface. Only during extraction does the eye move to the cup. I sketched these changes first, leaving weight, timing and pressure for a later iteration.</p>
-
-
-   </div>
-   <div class="gallery">
-
-   <figure id="item-2-0" ><div class="plate"><div class="sequence"><div><svg viewBox="0 0 220 195" aria-hidden="true" stroke="#392d25" stroke-width="3" stroke-linejoin="round">
- <path fill="#47352c" d="M144 62h62a7 7 0 0 1 0 14h-62z"/>
- <path fill="#faf6ef" d="M66 56h88l-9 39H75zM101 95h18v9h-18z"/>
- <path fill="#82482f" d="M72 62q17 -8 24 -8t14 -4t12 2t26 10l-6 26H78z"/>
- <path d="M59 56h102" stroke-linecap="round"/>
-
-
- <path fill="none" d="M140 134q28 -4 17 11q-5 6 -20 5M66 169h88"/>
- <path fill="#fffefa" d="M76 128h68q0 38 -24 41h-20q-24 -3 -24 -41z"/>
-
- </svg>01 · Grind</div><div><svg viewBox="0 0 220 195" aria-hidden="true" stroke="#392d25" stroke-width="3" stroke-linejoin="round">
- <path fill="#47352c" d="M144 62h62a7 7 0 0 1 0 14h-62z"/>
- <path fill="#faf6ef" d="M66 56h88l-9 39H75zM101 95h18v9h-18z"/>
- <path fill="#82482f" d="M72 62h76l-6 26H78z"/>
- <path d="M59 56h102" stroke-linecap="round"/>
- <path fill="#a85831" d="M100 12q10 -8 20 0l-3 26h-14z"/><rect x="81" y="38" width="58" height="12" rx="2" fill="#e5d6be"/>
-
- <path fill="none" d="M140 134q28 -4 17 11q-5 6 -20 5M66 169h88"/>
- <path fill="#fffefa" d="M76 128h68q0 38 -24 41h-20q-24 -3 -24 -41z"/>
-
- </svg>02 · Tamp</div><div><svg viewBox="0 0 220 195" aria-hidden="true" stroke="#392d25" stroke-width="3" stroke-linejoin="round">
- <path fill="#47352c" d="M144 62h62a7 7 0 0 1 0 14h-62z"/>
- <path fill="#faf6ef" d="M66 56h88l-9 39H75zM101 95h18v9h-18z"/>
- <path fill="#82482f" d="M72 62h76l-6 26H78z"/>
- <path d="M59 56h102" stroke-linecap="round"/>
-
- <path d="M110 105v37" stroke="#c27843" stroke-width="5"/>
- <path fill="none" d="M140 134q28 -4 17 11q-5 6 -20 5M66 169h88"/>
- <path fill="#fffefa" d="M76 128h68q0 38 -24 41h-20q-24 -3 -24 -41z"/>
- <ellipse cx="110" cy="130" rx="29" ry="4" fill="#9b5531" stroke="#dda856"/>
- </svg>03 · Extract</div></div></div><figcaption><b>FIG. 03</b> Three stages of the basket</figcaption></figure>
-   </div></section>
-<section class="spread" id="leaf-5" data-part="3">
-   <div class="words">
-    <div class="kicker"><span>04</span>Experience</div>
-    <h2>Try the first cup</h2>
-    <p>This sketch offers one action at a time. Try it and look for what changed before moving on. Start over after the first cup to compare loose grounds with a tamped puck.</p>
-
-
-   </div>
-   <div class="gallery">
-
-   <figure id="item-3-0" ><div class="plate"><div class="brew"><div aria-live="polite"><div ><svg viewBox="0 0 220 195" aria-hidden="true" stroke="#392d25" stroke-width="3" stroke-linejoin="round">
- <path fill="#47352c" d="M144 62h62a7 7 0 0 1 0 14h-62z"/>
- <path fill="#faf6ef" d="M66 56h88l-9 39H75zM101 95h18v9h-18z"/>
-
- <path d="M59 56h102" stroke-linecap="round"/>
-
-
- <path fill="none" d="M140 134q28 -4 17 11q-5 6 -20 5M66 169h88"/>
- <path fill="#fffefa" d="M76 128h68q0 38 -24 41h-20q-24 -3 -24 -41z"/>
-
- </svg>0 / 3　The basket is empty.</div><div hidden><svg viewBox="0 0 220 195" aria-hidden="true" stroke="#392d25" stroke-width="3" stroke-linejoin="round">
- <path fill="#47352c" d="M144 62h62a7 7 0 0 1 0 14h-62z"/>
- <path fill="#faf6ef" d="M66 56h88l-9 39H75zM101 95h18v9h-18z"/>
- <path fill="#82482f" d="M72 62q17 -8 24 -8t14 -4t12 2t26 10l-6 26H78z"/>
- <path d="M59 56h102" stroke-linecap="round"/>
-
-
- <path fill="none" d="M140 134q28 -4 17 11q-5 6 -20 5M66 169h88"/>
- <path fill="#fffefa" d="M76 128h68q0 38 -24 41h-20q-24 -3 -24 -41z"/>
-
- </svg>1 / 3　Loose grounds form a mound.</div><div hidden><svg viewBox="0 0 220 195" aria-hidden="true" stroke="#392d25" stroke-width="3" stroke-linejoin="round">
- <path fill="#47352c" d="M144 62h62a7 7 0 0 1 0 14h-62z"/>
- <path fill="#faf6ef" d="M66 56h88l-9 39H75zM101 95h18v9h-18z"/>
- <path fill="#82482f" d="M72 62h76l-6 26H78z"/>
- <path d="M59 56h102" stroke-linecap="round"/>
- <path fill="#a85831" d="M100 12q10 -8 20 0l-3 26h-14z"/><rect x="81" y="38" width="58" height="12" rx="2" fill="#e5d6be"/>
-
- <path fill="none" d="M140 134q28 -4 17 11q-5 6 -20 5M66 169h88"/>
- <path fill="#fffefa" d="M76 128h68q0 38 -24 41h-20q-24 -3 -24 -41z"/>
-
- </svg>2 / 3　The surface is level.</div><div hidden><svg viewBox="0 0 220 195" aria-hidden="true" stroke="#392d25" stroke-width="3" stroke-linejoin="round">
- <path fill="#47352c" d="M144 62h62a7 7 0 0 1 0 14h-62z"/>
- <path fill="#faf6ef" d="M66 56h88l-9 39H75zM101 95h18v9h-18z"/>
- <path fill="#82482f" d="M72 62h76l-6 26H78z"/>
- <path d="M59 56h102" stroke-linecap="round"/>
-
- <path d="M110 105v37" stroke="#c27843" stroke-width="5"/>
- <path fill="none" d="M140 134q28 -4 17 11q-5 6 -20 5M66 169h88"/>
- <path fill="#fffefa" d="M76 128h68q0 38 -24 41h-20q-24 -3 -24 -41z"/>
- <ellipse cx="110" cy="130" rx="29" ry="4" fill="#9b5531" stroke="#dda856"/>
- </svg>3 / 3　Espresso flows into the cup.</div></div><button data-labels="Grind|Tamp|Extract|Start again">Grind</button></div></div><figcaption><b>FIG. 04</b> Interactive sketch</figcaption></figure>
-   </div></section>
-<section class="spread" id="leaf-6" data-part="4">
-   <div class="words">
-    <div class="kicker"><span>05</span>Reflection</div>
-    <h2>What happens without the prompts?</h2>
-    <p>You can walk up to the bar in the apartment. The sketch here tests the sequence only. Next I would let first-time visitors choose tools directly and watch for the first point where a written hint would help.</p>
-    <aside><strong>Next check</strong><p>Watch where the empty portafilter goes first. Does the visitor reach for the grinder or attach it to the espresso machine?</p></aside>
-
-   </div>
-   <div class="gallery">
-
-   <figure id="item-4-0" ><div class="plate"><a class="enlarge" href="./assets/apartment-cases/c-last.jpg" aria-label="Enlarge · The apartment counter at night"><img style="aspect-ratio:auto 2025 / 1296" loading="lazy" src="./assets/apartment-cases/c-last.jpg" alt="The apartment counter at night"></a></div><figcaption><b>FIG. 05</b> The apartment counter at night</figcaption></figure>
-   </div></section></main>
- <footer id="shelf"><a class="next" href="case-museo.html"><span>Next project</span><strong>MuseoVivo ↗</strong></a>
- <h2>All projects</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="Apartment floor plan"><a href="case-plantpal.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" ><i></i></a><a href="case-skillswap.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" ><i></i></a><a href="case-fleura.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" ><i></i></a><a href="case-cafe.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="Sun Café" aria-current="page"><i></i></a><a href="case-museo.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="MuseoVivo" ><i></i></a><a href="case-parfums.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index.html?intro=0">↖ Back to floor plan</a></div><div class="shelves"><div><h3>Everyday products</h3><a href="case-plantpal.html">PlantPal <span aria-hidden="true">↗</span></a><a href="case-skillswap.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>Services & systems</h3><a href="case-kohler.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>Interactive experiments</h3><a href="case-sway.html">SWAY <span aria-hidden="true">↗</span></a><a href="case-fleura.html">Fleura <span aria-hidden="true">↗</span></a><a aria-current="page" href="case-cafe.html">Sun Café <span aria-hidden="true">●</span></a><a href="case-museo.html">MuseoVivo <span aria-hidden="true">↗</span></a><a href="case-parfums.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
+<html lang="en" data-theme="cafe"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FORM · Interactive coffee guide | Aurora Sun</title>
+<meta name="description" content="I designed and built FORM for people who want to know what’s in their cup. Follow a cherry from the farm, take apart a moka pot or compare two drinks before you order."><meta name="theme-color" content="#faf9f5">
+<meta property="og:image" content="https://aurorasun1008.github.io/portfolio/assets/form/cover-en.webp">
+<link rel="alternate" hreflang="en" href="case-cafe.html"><link rel="alternate" hreflang="zh-CN" href="case-cafe-zh.html">
+<link rel="icon" href="assets/voyage/home.webp">
+<link rel="stylesheet" href="assets/fonts/figtree/font.css">
+<link rel="stylesheet" href="form-case.css?v=1">
+<link rel="stylesheet" href="case-shelf.css?v=56">
+<link rel="stylesheet" href="./apartment/elevator.css?v=75"><script src="./apartment/elevator.js?v=75"></script>
+<script defer src="case-rooms.js?v=18"></script><script type="module" src="form-case.js?v=1"></script>
+</head><body>
+<header class="wrap top"><a id="logo" href="index.html?intro=0">AURORA SUN</a>
+<nav><a class="work" href="#shelf">Projects</a><a href="about.html">About</a>
+<a class="contact" href="mailto:qiuqisun@gmail.com">Contact ↗</a><a id="lang" href="case-cafe-zh.html" lang="zh-CN">中文</a></nav></header>
+<div class="contents"><div class="wrap bar"><div><a href="index.html?intro=0&amp;room=cafe">Kitchen</a> <span>/</span> FORM</div>
+<details><summary>Explore this project <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="m5 9 7 7 7-7"/></svg></summary>
+<nav><a href="#contribution">Overview ↘</a><a href="#experience">Inside FORM ↘</a><a href="#studies">Design process ↘</a><a href="#motion">Scroll and motion ↘</a><a href="#aromas">Aroma illustrations ↘</a><a href="#guide">AI and privacy ↘</a><a href="#release">Live website ↘</a><a href="#shelf">All projects ↘</a></nav></details></div></div>
+<main>
+<section class="wrap" id="cover">
+<div class="intro"><div><img class="word" src="assets/form/mark.svg" width="95" height="30" alt="FORM"><h1>A coffee guide you<br>can play with</h1></div><div><p>I designed and built FORM for people who want to know what’s in their cup. Follow a cherry from the farm, take apart a moka pot or compare two drinks before you order.</p><div class="actions"><a class="btn" href="https://aurorasun1008.github.io/form-coffee/?lang=en" target="_blank" rel="noopener">Open FORM <span aria-hidden="true">↗</span></a><a class="btn alt" href="#contribution">Read the case study ↓</a></div></div></div>
+<div class="panels" aria-label="Explore six scenes">
+<a class="photo current" data-id="journey" href="#experience" aria-label="Journey · One cup turns into a globe"><img src="assets/form/scene-journey.webp" alt="" fetchpriority="high"><span class="name">Journey</span><span class="insight">One cup turns into a globe</span><i><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></i></a>
+<a class="photo " data-id="origins" href="#experience" aria-label="Origins · Six regions, two ways to explore"><img src="assets/form/scene-origins.webp" alt="" ><span class="name">Origins</span><span class="insight">Six regions, two ways to explore</span><i><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></i></a>
+<a class="photo " data-id="field" href="#experience" aria-label="Harvest · Two cherries, two shades of ripe"><img src="assets/form/scene-field.webp" alt="" ><span class="name">Harvest</span><span class="insight">Two cherries, two shades of ripe</span><i><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></i></a>
+<a class="photo " data-id="tools" href="#experience" aria-label="Brewing · A moka pot, piece by piece"><img src="assets/form/scene-tools.webp" alt="" ><span class="name">Brewing</span><span class="insight">A moka pot, piece by piece</span><i><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></i></a>
+<a class="photo " data-id="aroma" href="#experience" aria-label="Aroma · A blueberry on two wheels"><img src="assets/form/scene-aroma.webp" alt="" ><span class="name">Aroma</span><span class="insight">A blueberry on two wheels</span><i><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></i></a>
+<a class="photo " data-id="drinks" href="#experience" aria-label="Drinks · What changes when you add milk?"><img src="assets/form/scene-drinks.webp" alt="" ><span class="name">Drinks</span><span class="insight">What changes when you add milk?</span><i><svg aria-hidden="true" width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></i></a>
+</div>
+<div class="facts"><span><b>6</b>growing regions</span><span><b>12</b>sample coffees</span><span><b>9</b>aroma families</span><span><b>16</b>drinks to explore</span></div>
+</section>
+<section class="light" id="contribution"><div class="wrap pad">
+<div class="duo"><h2>How much time do you have for coffee?</h2><p>Some mornings you have time to follow a cherry through harvest and roasting. Some mornings you’re next in line. I wanted FORM to work for both.</p></div>
+<div class="cols"><div><h3>My role</h3><p>I designed the routes, drew out the motion sequences and built the bilingual site, including the 3D interactions and AI guide.</p></div><div><h3>The first version</h3><p>I could watch a bean turn into coffee, but I had to sit through the sequence to find a drink. The menu stopped at three.</p></div><div><h3>A reason to return</h3><p>A comparison helps with today’s order. Saving a recipe and a tasting note gives you something to check the next time you brew.</p></div></div></div></section>
+<section class="wrap pad" id="experience">
+<div class="center"><svg class="sketch" aria-hidden="true" viewBox="0 0 96 82" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 37c-3-8 57-13 59-5 2 6-54 12-59 5zm0 0q4 34 24 34c19 0 29-7 35-39m-4 10c27-22 28 9-4 14M6 65q-6 3 6 7c15 5 56 8 72-11q2-3-12-1M23 36q12-5 40-3"/><path class="steam" d="M30 24c2-7-9-7-3-14M44 20c-9-10 4-10 1-17m11 17c6-8-6-7 1-12" stroke="#bb4c24"/></svg><h2>Six ways into one cup</h2></div>
+<div class="tabs" role="tablist" aria-label="Product views">
+<button role="tab" id="tab-journey" aria-selected="true" aria-controls="screen-journey" tabindex="0"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h15v4a7 7 0 0 1-7 7h-1a7 7 0 0 1-7-7zM18 10h1a3 3 0 1 1-2 5M7 6 6 3m6 3-1-3"/></svg>Journey</button><button role="tab" id="tab-origins" aria-selected="false" aria-controls="screen-origins" tabindex="-1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20"/></svg>Origins</button><button role="tab" id="tab-field" aria-selected="false" aria-controls="screen-field" tabindex="-1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M11 21C4 20 3 9 9 9s8 12 2 12Zm1-10q1-7 7-8m-5 4q-6 0-8-5 7 0 8 5Zm2 6q5-5 5 0t-5 6"/></svg>Harvest</button><button role="tab" id="tab-tools" aria-selected="false" aria-controls="screen-tools" tabindex="-1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h12l-2 9H7L4 8Zm2 9-2 6h12l-2-6M17 7h4v6M5 6l5-3h2l5 3m-6-3V1"/></svg>Brewing</button><button role="tab" id="tab-aroma" aria-selected="false" aria-controls="screen-aroma" tabindex="-1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 3v18M3 12h18M5.7 5.7l12.6 12.6M18.3 5.7 5.7 18.3"/></svg>Aroma</button><button role="tab" id="tab-drinks" aria-selected="false" aria-controls="screen-drinks" tabindex="-1"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h8l-1 13H3ZM14 3h8l-1 17h-6ZM3 11h6M15 7h6"/></svg>Drinks</button></div>
+<div class="demo" id="screen-journey" role="tabpanel" aria-labelledby="tab-journey" >
+<div class="mat"><button class="zoom" aria-label="View larger · One cup turns into a globe"><img src="assets/form/cover-en.webp" alt="Scroll from the cup to the map" loading="lazy" width="1800" height="1230"><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H3v7M3 3l7 7m11 4v7h-7m0-7 7 7"/></svg></i></button></div>
+<div class="duo copy"><h3>Scroll from the cup to the map</h3><div><p>I matched the rim of the cup to the edge of the globe. Scroll a little and the coffee starts to curve. Scroll back and the continents sink into the crema.</p><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#spaces" target="_blank" rel="noopener">Try the transition <span aria-hidden="true">↗</span></a></div></div></div>
+<div class="demo" id="screen-origins" role="tabpanel" aria-labelledby="tab-origins" hidden>
+<div class="mat"><button class="zoom" aria-label="View larger · Six regions, two ways to explore"><img src="assets/form/atlas-en.webp" alt="Find Yunnan by name or by location" loading="lazy" width="1800" height="1230"><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H3v7M3 3l7 7m11 4v7h-7m0-7 7 7"/></svg></i></button></div>
+<div class="duo copy"><h3>Find Yunnan by name or by location</h3><div><p>Spinning a globe works for wandering. A list works when you already know the name. I linked the two so choosing a row turns the right region toward you.</p><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#origins/atlas" target="_blank" rel="noopener">Spin the globe <span aria-hidden="true">↗</span></a></div></div></div>
+<div class="demo" id="screen-field" role="tabpanel" aria-labelledby="tab-field" hidden>
+<div class="mat"><button class="zoom" aria-label="View larger · Two cherries, two shades of ripe"><img src="assets/form/field-en.webp" alt="What does a ripe cherry look like?" loading="lazy" width="1800" height="1230"><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H3v7M3 3l7 7m11 4v7h-7m0-7 7 7"/></svg></i></button></div>
+<div class="duo copy"><h3>What does a ripe cherry look like?</h3><div><p>At Tarrazú, red and yellow Catuaí appear side by side. As you move closer, the skin opens to reveal the seeds. The field note explains what stays on the seed during honey processing.</p><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#origins/tarrazu" target="_blank" rel="noopener">Read the field note <span aria-hidden="true">↗</span></a></div></div></div>
+<div class="demo" id="screen-tools" role="tabpanel" aria-labelledby="tab-tools" hidden>
+<div class="mat"><button class="zoom" aria-label="View larger · A moka pot, piece by piece"><img src="assets/form/tools-en.webp" alt="Start with the pot you recognise" loading="lazy" width="1800" height="1230"><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H3v7M3 3l7 7m11 4v7h-7m0-7 7 7"/></svg></i></button></div>
+<div class="duo copy"><h3>Start with the pot you recognise</h3><div><p>The first view shows a whole pot brewing. Tap it to separate the chambers, filter and basket, then drag to look underneath. The recipe stays in view as you turn the pot.</p><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#origins/tools/tarrazu-honey" target="_blank" rel="noopener">Take it apart <span aria-hidden="true">↗</span></a></div></div></div>
+<div class="demo" id="screen-aroma" role="tabpanel" aria-labelledby="tab-aroma" hidden>
+<div class="mat"><button class="zoom" aria-label="View larger · A blueberry on two wheels"><img src="assets/form/flavour-en.webp" alt="Give each aroma a small gesture" loading="lazy" width="1800" height="1230"><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H3v7M3 3l7 7m11 4v7h-7m0-7 7 7"/></svg></i></button></div>
+<div class="duo copy"><h3>Give each aroma a small gesture</h3><div><p>I replaced glossy fruit images with nine paper illustrations. Hover over the blueberries and the wheels turn. Pick a family to move from a familiar smell to coffees worth trying.</p><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#flavour" target="_blank" rel="noopener">Explore the wheel <span aria-hidden="true">↗</span></a></div></div></div>
+<div class="demo" id="screen-drinks" role="tabpanel" aria-labelledby="tab-drinks" hidden>
+<div class="mat"><button class="zoom" aria-label="View larger · What changes when you add milk?"><img src="assets/form/compare-en.webp" alt="Compare a flat white with a latte" loading="lazy" width="1800" height="1230"><i aria-hidden="true"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3H3v7M3 3l7 7m11 4v7h-7m0-7 7 7"/></svg></i></button></div>
+<div class="duo copy"><h3>Compare a flat white with a latte</h3><div><p>Both examples use 36 g of espresso. With the coffee held constant, 110 g of milk beside 180 g makes the difference easier to spot. These are practice recipes. Cafés vary.</p><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#compare/flat-white/latte" target="_blank" rel="noopener">Compare two cups <span aria-hidden="true">↗</span></a></div></div></div></section>
+<section class="light" id="studies"><div class="wrap pad">
+<div class="duo"><h2>Three sketches for the first click</h2><p>I explored three opening screens before separating the cinematic introduction from the directory. Visitors can follow the camera or jump straight to a tool from the top menu.</p></div>
+<div class="cols studies"><div><button class="zoom" aria-label="View larger · A living cover"><img width="1110" height="624" loading="lazy" src="assets/form/study-0.webp" alt="A living cover"></button><h3>A living cover</h3><p>The cherry makes a strong first impression, but the links are easy to miss.</p></div><div><button class="zoom" aria-label="View larger · A tabletop"><img width="1110" height="624" loading="lazy" src="assets/form/study-1.webp" alt="A tabletop"></button><h3>A tabletop</h3><p>Objects hint at what you can do. The cup competes with the book and the bean.</p></div><div><button class="zoom" aria-label="View larger · A type index"><img width="1110" height="624" loading="lazy" src="assets/form/study-2.webp" alt="A type index"></button><h3>A type index</h3><p>The five routes read clearly. I kept that clarity and paired each name with a question.</p></div></div></div></section>
+<section class="wrap pad" id="motion"><div class="duo"><h2>The scroll sets the pace</h2><p>An early swipe played the whole transition. I tied the camera to scroll distance so you can pause on the continents forming, then reverse the same move. The footage below follows one cup to Tarrazú.</p></div>
+<figure><video controls muted playsinline preload="none" width="1280" height="800" aria-label="Screen recording from the coffee cup to Tarrazú" poster="assets/form/poster.webp" src="assets/form/journey.mp4"></video>
+<figcaption>Cup to field · 18 seconds <a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#spaces" target="_blank" rel="noopener">Control it yourself <span aria-hidden="true">↗</span></a></figcaption></figure></section>
+<section id="aromas"><div class="wrap pad"><div class="center">
+<h2>Why put blueberries on wheels?</h2><p>A tasting wheel can feel like a test. I took nine AI-generated illustrations apart and animated the pieces, giving each scent a gesture of its own. Pick one to see what it brings to mind.</p></div>
+<div class="aromas"><button data-key="花茶" data-scent="Jasmine tea" aria-pressed="false"><span></span>Floral</button><button data-key="梨果" data-scent="A crisp pear" aria-pressed="false"><span></span>Pome fruit</button><button data-key="柑橘" data-scent="A twist of lemon peel" aria-pressed="false"><span></span>Citrus</button><button data-key="核果" data-scent="A ripe peach" aria-pressed="false"><span></span>Stone fruit</button><button data-key="浆果" data-scent="Fresh blueberries" aria-pressed="true"><span></span>Berry</button><button data-key="可可" data-scent="Dark chocolate" aria-pressed="false"><span></span>Cocoa</button><button data-key="坚果" data-scent="A cracked hazelnut" aria-pressed="false"><span></span>Nutty</button><button data-key="糖香" data-scent="Melted caramel" aria-pressed="false"><span></span>Sweet</button><button data-key="奶香" data-scent="Warm milk" aria-pressed="false"><span></span>Milky</button></div>
+<div class="scent"><output aria-live="polite">Fresh blueberries</output><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#flavour" target="_blank" rel="noopener">Open the flavour wheel <span aria-hidden="true">↗</span></a></div></div></section>
+<section class="wrap pad" id="guide"><div class="duo question"><div><h2>What shaped the guide</h2><p>I compared how other tools teach a single idea, checked farm sources and decided where to draw the line between chat and private notes.</p></div><div>
+<details open><summary>What did I learn from other interactive guides? <i></i></summary><p>I walked through five coffee tools and five interactive explainers, saving a pair of screens for each. In Ground & Gauge, changing spout height at the same flow made a white mark appear or disappear. I used that principle in FORM’s pouring practice. These observations came from my own walkthroughs.</p><div><a class="link" href="https://groundandgauge.com/tools/latte-art/" target="_blank" rel="noopener">Ground & Gauge ↗</a><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#studio" target="_blank" rel="noopener">Try pouring <span aria-hidden="true">↗</span></a></div></details><details ><summary>Where do the field notes come from? <i></i></summary><p>The notes draw on public farm and importer accounts. I paired them with illustrative scenes, including AI-generated landscapes and people. Each region links to its sources. The sample coffees are teaching examples, and a particular lot may taste different.</p><div><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#origins/tarrazu" target="_blank" rel="noopener">Tarrazú sources <span aria-hidden="true">↗</span></a><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#origins/yunnan" target="_blank" rel="noopener">Yunnan sources <span aria-hidden="true">↗</span></a></div></details><details ><summary>What can you ask FORM? <i></i></summary><p>Try “I like chocolate, but I don’t have an espresso machine. Where should I start?” Then tell it which brewer you own. The guide uses the last three exchanges for follow-ups and falls back to the site’s reference material if the model is unavailable.</p><div><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#ask" target="_blank" rel="noopener">Ask FORM <span aria-hidden="true">↗</span></a></div></details><details ><summary>What stays in the browser? <i></i></summary><p>Tasting notes, saved items and preferences stay in this browser. The receipt counts those records locally. The assistant receives your question and recent chat context. It has no access to your private journal.</p><div><a class="link" href="https://aurorasun1008.github.io/form-coffee/?lang=en#mine" target="_blank" rel="noopener">Open My Coffee <span aria-hidden="true">↗</span></a></div></details></div></div></section>
+<section class="light" id="release"><div class="wrap pad"><div class="duo final"><div><h2>The last page is yours</h2><p>FORM is live in English and Chinese. The trip ends with a receipt made from your own tasting notes, saved items and favourite aromas. I tested the path from the map to a region, and the return from the receipt to the journal, in Chrome and WebKit.</p>
+<div class="actions"><a class="btn" href="https://aurorasun1008.github.io/form-coffee/?lang=en" target="_blank" rel="noopener">Open FORM <span aria-hidden="true">↗</span></a><a class="btn alt" href="https://aurorasun1008.github.io/form-coffee/?lang=en#mine" target="_blank" rel="noopener">My Coffee <span aria-hidden="true">↗</span></a></div></div>
+<button class="zoom" aria-label="View larger"><img loading="lazy" src="assets/form/slip-en.webp" width="1400" height="957" alt="My Coffee receipt before the first note"></button></div></div></section>
+</main>
+<footer id="shelf"><a class="next" href="case-museo.html"><span>Next project</span><strong>Museo Vivo ↗</strong></a>
+ <h2>All projects</h2><div class="apt-index"><div class="apt-directory"><div class="apt-map"><img src="assets/apartment-rooms/plan.jpg" width="2112" height="1392" loading="lazy" alt="Apartment floor plan"><a href="case-plantpal.html" data-room="plantpal" style="left:71.51%;top:43.8%" aria-label="PlantPal" ><i></i></a><a href="case-skillswap.html" data-room="skillswap" style="left:80.65%;top:46.9%" aria-label="SkillSwap" ><i></i></a><a href="case-nightshift.html" data-room="nightshift" style="left:12.22%;top:68.12%" aria-label="NightShift" ><i></i></a><a href="case-kohler.html" data-room="kohler" style="left:20.6%;top:47.98%" aria-label="Kohler Konnect" ><i></i></a><a href="case-deafconnect.html" data-room="deafconnect" style="left:80.57%;top:52.25%" aria-label="Deaf Connect" ><i></i></a><a href="case-peloton.html" data-room="peloton" style="left:13.91%;top:83.34%" aria-label="Peloton Reimagined" ><i></i></a><a href="case-sway.html" data-room="sway" style="left:57.43%;top:68.62%" aria-label="SWAY" ><i></i></a><a href="case-fleura.html" data-room="fleura" style="left:40.01%;top:52.21%" aria-label="Fleura" ><i></i></a><a href="case-cafe.html" data-room="cafe" style="left:31.83%;top:32.13%" aria-label="FORM" aria-current="page"><i></i></a><a href="case-museo.html" data-room="museo" style="left:67.18%;top:69.32%" aria-label="Museo Vivo" ><i></i></a><a href="case-parfums.html" data-room="parfums" style="left:11.78%;top:76.03%" aria-label="Parfums" ><i></i></a><span aria-hidden="true" class="map-tag"></span></div><a href="index.html?intro=0">↖ Back to floor plan</a></div><div class="shelves"><div><h3>Everyday products</h3><a href="case-plantpal.html">PlantPal <span aria-hidden="true">↗</span></a><a href="case-skillswap.html">SkillSwap <span aria-hidden="true">↗</span></a><a href="case-nightshift.html">NightShift <span aria-hidden="true">↗</span></a></div><div><h3>Services & systems</h3><a href="case-kohler.html">Kohler Konnect <span aria-hidden="true">↗</span></a><a href="case-deafconnect.html">Deaf Connect <span aria-hidden="true">↗</span></a><a href="case-peloton.html">Peloton Reimagined <span aria-hidden="true">↗</span></a></div><div><h3>Interactive experiments</h3><a href="case-sway.html">SWAY <span aria-hidden="true">↗</span></a><a href="case-fleura.html">Fleura <span aria-hidden="true">↗</span></a><a aria-current="page" href="case-cafe.html">FORM <span aria-hidden="true">●</span></a><a href="case-museo.html">Museo Vivo <span aria-hidden="true">↗</span></a><a href="case-parfums.html">Parfums <span aria-hidden="true">↗</span></a></div></div></div>
  <div class="end"><a href="index.html?intro=0">↖ APT. SUN</a><a href="mailto:qiuqisun@gmail.com">Email</a><a href="https://www.linkedin.com/in/qiuqisun1008">LinkedIn</a><a href="#cover">↑ Top</a></div></footer>
- <dialog aria-label="Image viewer"><button aria-label="Close">×</button><div class="viewer"><button class="zoom" aria-label="Toggle zoom" aria-pressed="false"><img alt=""></button></div><a class="original" target="_blank" rel="noopener">Open original ↗</a></dialog>
- </body></html>
+<dialog id="viewer" aria-label="View larger"><form method="dialog"><button aria-label="Close">×</button></form><img alt=""></dialog></body></html>

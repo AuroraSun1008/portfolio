@@ -42,10 +42,10 @@ export const copy={
   'Digital floral studio · Product design and development',
   'What if all you know is their favorite painting? I turned AI flower suggestions into a 3D arrangement the sender can edit, stem by stem.'],
  cafe:[
-  '咖啡交互概念 · 筹备中',
-  '我计划用一个虚拟吧台，把意式咖啡的制作步骤变成可以亲手尝试的交互体验。',
-  'Coffee interaction concept · In planning',
-  'I’m planning a virtual espresso bar where visitors can explore each step of making coffee through hands-on interactions.'],
+  '咖啡互动指南 · 设计与开发',
+  '我让杯口随着滚动变成地球。选一个产区，就能比较咖啡豆、调整冲煮配方，还可以向 AI 追问。',
+  'Interactive coffee guide · Design & build',
+  'I built a bilingual guide where a coffee cup becomes a globe as you scroll. Pick a region, compare beans, adjust a recipe or ask the AI guide a question.'],
  museo:[
   '画外 · AI 艺术导览',
   '从一只找画的色轮，到一座有 28 位艺术家同行的美术馆。我如何用试用反馈改写看展体验？',

@@ -6,8 +6,8 @@
     <link rel="canonical" href="./index-zh.html#projects" />
     <script>
       // Preserve bookmarks to individual projects from the former Work page.
-      const project = location.hash.slice(1).replace(/-title$/, "").replace(/^deaf$/, "deafconnect");
-      const known = ["plantpal", "skillswap", "kohler", "nightshift", "peloton", "deafconnect", "sway", "fleura"];
+      const project = location.hash.slice(1).replace(/-title$/, "").replace(/^deaf$/, "deafconnect").replace(/^form$/i, "cafe");
+      const known = ["plantpal", "skillswap", "kohler", "nightshift", "peloton", "deafconnect", "sway", "fleura", "cafe", "museo", "parfums"];
       const target = known.includes(project) ? "#project-" + project : "#projects";
       location.replace("./index-zh.html" + location.search + target);
     </script>

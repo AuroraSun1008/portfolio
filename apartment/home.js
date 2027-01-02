@@ -1,7 +1,7 @@
 import {transfer} from './project-transfer.js?studio=50'
 import {viewport} from './viewport.js?studio=16'
 import {doorWalk} from './walk.js?studio=16'
-import {projectNotes,interiorNotes,copy} from './notes.js?studio=23'
+import {projectNotes,interiorNotes,copy} from './notes.js?studio=24'
 import {planLabels} from './labels.js?studio=14'
 const $=s=>document.querySelector(s),body=document.body
 let zh=document.documentElement.lang.startsWith('zh')
@@ -17,7 +17,7 @@ const projects=[
  ['skillswap','SkillSwap',13.557,1.57,4.287],
  ['sway','SWAY',9.49,.96,6.7],
  ['fleura','Fleura',6.41,1.24,4.85],
- ['cafe','Sun Café',4.93,1.44,2.56],
+ ['cafe','FORM',4.93,1.44,2.56],
  ['museo','Museo Vivo',11.16,1.24,6.88],
  ['parfums','Parfums',1.44,.79,7.58]
 ]
@@ -78,9 +78,11 @@ const categories=[
 const section={plantpal:1,skillswap:1,nightshift:1,kohler:2,deafconnect:2,peloton:2,sway:3,fleura:3,cafe:3,museo:3,parfums:3}
 const filters=$('#filters'),preview=$('#preview')
 let category=0,selected
-const workShot=id=>id==='museo'
- ? 'assets/apartment-cases/mv-lobby'+(zh?'-zh':'')+'.jpg'
- : 'assets/apartment-rooms/work-'+id+'.webp'
+function workShot(id){
+ if(id==='cafe')return 'assets/form/cover-'+l('en','zh')+'.webp'
+ if(id==='museo')return 'assets/apartment-cases/mv-lobby'+(zh?'-zh':'')+'.jpg'
+ return 'assets/apartment-rooms/work-'+id+'.webp'
+}
 function showWork(id){
  if(id===selected)return
  selected=id
